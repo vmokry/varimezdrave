@@ -1,0 +1,741 @@
+/* Vaříme zdravě: jediný soubor se styly pro celý web */
+
+
+/* ---------- Písmo ---------- */
+
+@font-face {
+  font-family: "Plex";
+  src: url("pisma/IBMPlexSans-Regular.woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plex";
+  src: url("pisma/IBMPlexSans-Italic.woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plex";
+  src: url("pisma/IBMPlexSans-SemiBold.woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+
+/* ---------- Barvy a rozměry: tady se mění vzhled celého webu ---------- */
+
+:root {
+  color-scheme: light;
+
+  --bezova: #faf5ea;
+  --bezova-tmavsi: #f0e7d3;
+  --bezova-linka: #ddcfb1;
+  --zelena: #3f6a2c;
+  --zelena-tmava: #2b4a1e;
+  --zelena-svetla: #dcebc8;      /* fazolky z obálky knihy */
+  --mrkvova: #e2622a;            /* mrkev z obálky knihy */
+  --cihlova: #a63a1e;            /* všechny odkazy */
+  --cihlova-tmava: #7d2912;
+  --salvejova: #e6ebda;          /* rámeček info */
+  --text: #2c2a24;
+  --text-slaby: #655e4e;
+
+  --sirka-stranky: 62rem;
+  --okraj: max(1.25rem, calc(50% - var(--sirka-stranky) / 2));
+  --zlaty-rez: 1.618fr 1fr;
+}
+
+
+/* ---------- Základ ---------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bezova);
+  color: var(--text);
+  font-family: "Plex", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  margin: 2.25rem 0 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { margin-top: 0; font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.0625rem; }
+
+aside h2 {
+  font-size: 1.25rem;
+}
+
+p, ul, ol, figure, address {
+  margin: 0 0 1.1rem;
+  font-style: normal;
+}
+
+/* Prohlížeč láme odstavce tak, aby na posledním řádku nezůstalo jediné slovo */
+p, li {
+  text-wrap: pretty;
+}
+
+ul, ol {
+  padding-left: 1.3rem;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* Každý odkaz je cihlový a podtržený, podtržení má poloviční sílu */
+a {
+  color: var(--cihlova);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--cihlova-tmava);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--zelena);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* Malé fotky z původního webu se neroztahují, aby nebyly rozmazané */
+figure img:is([width="130"], [width="150"], [width="200"], [width="250"]) {
+  width: auto;
+}
+
+figure img + img {
+  margin-top: 0.75rem;
+}
+
+/* Tlačítko: dost velké na prst. Tlačítko, které je odkaz, je cihlové. */
+.tlacitko,
+button {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--zelena);
+  color: var(--bezova);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--zelena-tmava);
+}
+
+.tlacitko {
+  background: var(--cihlova);
+}
+
+.tlacitko:hover {
+  background: var(--cihlova-tmava);
+  color: var(--bezova);
+}
+
+/* Drobný údaj */
+.udaj {
+  color: var(--text-slaby);
+  font-size: 0.9375rem;
+}
+
+
+/* ---------- Hlavička webu ---------- */
+
+/* Bílé logo na zeleném ubrusu. Fotka se měkce prolíná s barvou pozadí. */
+body > header > a {
+  display: flex;
+  align-items: center;
+  height: 9.25rem;
+  padding: 0 var(--okraj);
+  background: #315620 url("obrazky/ubrus.jpg") 50% 24% / cover;
+  background-blend-mode: soft-light;
+  border-bottom: 0.3rem solid var(--mrkvova);
+}
+
+/* Stín kopíruje tvar loga */
+body > header > a img {
+  width: 19.8rem;
+  height: auto;
+  filter: drop-shadow(0 1px 2px rgb(20 40 12 / 55%));
+}
+
+@media (max-width: 43.99rem) {
+  body > header > a {
+    height: 8.25rem;
+    background-size: 44rem auto;
+  }
+}
+
+body > header > a:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--bezova);
+}
+
+body > header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  min-height: 4.5rem;
+  padding: 0.25rem var(--okraj);
+}
+
+body > header nav a {
+  padding: 0.35rem 0;
+}
+
+/* Stránka, na které právě jsme */
+body > header a[aria-current] {
+  font-weight: 600;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+
+/* ---------- Hledání ---------- */
+
+.hledani {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 1rem var(--okraj);
+  background: var(--bezova-tmavsi);
+  border-top: 1px solid var(--bezova-linka);
+  border-bottom: 1px solid var(--bezova-linka);
+}
+
+.hledani input[type="search"] {
+  flex: 1 1 100%;
+  height: 3.25rem;
+  margin: 0;
+  padding: 0 1rem 0 3.1rem;
+  border: 2px solid var(--zelena);
+  border-radius: 0.5rem;
+  background: white url("obrazky/ikony/hledat.svg") 0.8rem center / 1.6rem no-repeat;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+  appearance: none;
+}
+
+.hledani input::placeholder {
+  color: var(--text-slaby);
+  opacity: 1;
+}
+
+/* Štítky, které jdou zapnout a vypnout */
+.hledani label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 2px solid var(--zelena);
+  border-radius: 2rem;
+  background: var(--bezova);
+  color: var(--zelena-tmava);
+  font-size: 0.9375rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Stejné ikonky jako u receptů */
+.hledani label img {
+  flex: none;
+  width: 1.5rem;
+  margin-right: 0.4rem;
+}
+
+/* Na telefonu je ikonka nad textem, aby se tři štítky vešly vedle sebe. Nejdelší má text na dvou řádcích. */
+@media (max-width: 43.99rem) {
+  .hledani { gap: 0.6rem 0.4rem; }
+
+  .hledani label {
+    position: relative;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.4rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .hledani label img { margin: 0; }
+
+  .hledani label span {
+    width: min-content;
+    white-space: normal;
+  }
+}
+
+/* Na zeleném zapnutém štítku je ikonka bílá */
+.hledani label:has(:checked) img {
+  filter: brightness(0) invert(1);
+}
+
+.hledani label:has(:checked) {
+  background: var(--zelena);
+  color: white;
+  font-weight: 600;
+}
+
+.hledani label:has(:focus-visible) {
+  outline: 3px solid var(--zelena);
+  outline-offset: 2px;
+}
+
+.hledani input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.hledani label:has(:checked)::before {
+  content: "✓";
+  margin-right: 0.35rem;
+}
+
+/* Na telefonu je fajfka v rohu, aby štítky zůstaly na jednom řádku */
+@media (max-width: 43.99rem) {
+  .hledani label:has(:checked) { font-weight: 400; }
+
+  .hledani label:has(:checked)::before {
+    position: absolute;
+    top: -0.55rem;
+    right: 0;
+    width: 1.2rem;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--zelena-svetla);
+    color: var(--zelena-tmava);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2rem;
+    text-align: center;
+  }
+}
+
+#vysledky {
+  min-height: 60vh;
+  padding: 1.5rem var(--okraj) 4rem;
+}
+
+#vysledky h2 {
+  margin-top: 0;
+}
+
+
+/* Rubriky nad výsledky: jedna řada, na telefonu se posouvá do strany */
+.rubriky-vysledku {
+  display: flex;
+  gap: 0.6rem;
+  margin: -0.4rem calc(-1 * var(--okraj)) 1rem;
+  padding: 0.4rem var(--okraj);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.rubriky-vysledku button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  background: var(--bezova-tmavsi);
+  color: var(--zelena-tmava);
+  font-weight: 400;
+}
+
+.rubriky-vysledku button:hover {
+  background: var(--zelena-svetla);
+}
+
+.podobne-hledani {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.podobne-hledani button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  background: var(--bezova-tmavsi);
+  color: var(--zelena-tmava);
+  font-weight: 400;
+}
+
+.podobne-hledani button:hover {
+  background: var(--zelena-svetla);
+}
+
+.rubriky-vysledku button[aria-pressed="true"] {
+  background: var(--zelena);
+  color: white;
+}
+
+.rubriky-vysledku button[aria-pressed="true"] .udaj {
+  color: inherit;
+}
+
+
+/* ---------- Rozvržení: na telefonu pod sebou, na iPadu vedle sebe ve zlatém řezu ---------- */
+
+main {
+  padding: 1.75rem var(--okraj) 3.5rem;
+}
+
+main > aside {
+  margin-top: 2.5rem;
+}
+
+main > aside h2:first-child {
+  margin-top: 0;
+}
+
+main > aside section + section {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 44rem) {
+  main {
+    display: grid;
+    grid-template-columns: var(--zlaty-rez);
+    gap: 0 3rem;
+    align-items: start;
+    padding-top: 2.5rem;
+  }
+
+  main > aside {
+    margin-top: 0;
+  }
+
+  h1 { font-size: 2.375rem; }
+  h2 { font-size: 1.625rem; }
+
+  .hledani input[type="search"] { flex: 1 1 12rem; }
+}
+
+
+/* ---------- Výpis receptů a článků: malá fotka, název a údaje ---------- */
+
+/* Stejně vypadá v hledání, v rubrikách, v podobných receptech i v postranním sloupci */
+.vypis {
+  max-width: 46rem;
+  margin-top: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vypis > li {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--bezova-linka);
+}
+
+.vypis > li > img {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 0.5rem;
+}
+
+/* Recept nebo článek, který fotku nemá */
+.vypis > li > .bez-fotky {
+  padding: 1.75rem;
+  background: var(--zelena-svetla);
+  opacity: 0.55;
+}
+
+.vypis a {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.vypis p {
+  margin: 0.2rem 0 0;
+}
+
+.vypis .udaje {
+  gap: 0.15rem 1rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.vypis .udaje img {
+  width: 1.25rem;
+}
+
+.vypis > li:first-child {
+  padding-top: 0;
+}
+
+/* V úzkém sloupci je fotka menší */
+aside .vypis > li {
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.8rem;
+}
+
+aside .vypis > li > img {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+aside .vypis > li > .bez-fotky {
+  padding: 1.3rem;
+}
+
+aside .vypis a {
+  font-size: 1rem;
+}
+
+
+/* ---------- Rubriky ---------- */
+
+.rubriky ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rubriky li {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--bezova-tmavsi);
+}
+
+/* Rubrika, ve které právě jsme */
+.rubriky li:has([aria-current]) {
+  background: var(--zelena-svetla);
+}
+
+/* Klepnout jde na celé políčko, ne jen na text */
+.rubriky a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+
+/* ---------- Recept ---------- */
+
+.perex {
+  font-size: 1.1875rem;
+}
+
+/* Porce, čas, teplota trouby a štítky s ikonkami */
+.udaje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.udaje li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.udaje img {
+  flex: none;
+  width: 1.75rem;
+}
+
+.suroviny {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--bezova-tmavsi);
+}
+
+.suroviny h2,
+.suroviny > h3:first-child,
+.recept article > h2:first-child {
+  margin-top: 0;
+}
+
+.suroviny h3:not(:first-child) {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.suroviny ul {
+  margin: 0;
+}
+
+.suroviny li {
+  margin-bottom: 0.4rem;
+}
+
+.suroviny li::marker {
+  color: var(--mrkvova);
+}
+
+@media (min-width: 44rem) {
+  .recept > * { grid-column: 1; }
+
+  /* Ingredience zůstávají při vaření vidět vedle postupu */
+  .recept > .suroviny {
+    position: sticky;
+    top: 1.25rem;
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    max-height: calc(100vh - 2.5rem);
+    margin: 0;
+    overflow-y: auto;
+  }
+}
+
+
+/* ---------- Informace k receptu: rady k dietám a osobní zkušenost ---------- */
+
+.info {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--zelena);
+  border-radius: 0.5rem;
+  background: var(--salvejova);
+}
+
+/* Popisek přímo u fotky */
+figcaption.info {
+  margin: 0.75rem 0 0;
+}
+
+.info p {
+  margin: 0;
+}
+
+.info p + p {
+  margin-top: 0.6rem;
+}
+
+
+/* ---------- Upozornění u zdravotních článků ---------- */
+
+.upozorneni {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.9rem;
+  margin: 0 0 1.75rem;
+  padding: 1.1rem;
+  border: 2px solid var(--zelena);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+.upozorneni p {
+  margin: 0;
+}
+
+
+/* ---------- Rozklikávací části a archiv komentářů ---------- */
+
+details {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--bezova-linka);
+  border-bottom: 1px solid var(--bezova-linka);
+}
+
+summary {
+  padding: 0.9rem 0;
+  color: var(--zelena);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details > :last-child {
+  margin-bottom: 1.5rem;
+}
+
+.komentare article {
+  margin: 1rem 0 1.75rem;
+}
+
+.komentare h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.komentare .udaj {
+  margin-bottom: 0.4rem;
+}
+
+.komentare .odpoved {
+  margin-left: 1.25rem;
+}
+
+
+/* ---------- Patička webu ---------- */
+
+body > footer {
+  padding: 1.5rem var(--okraj);
+  background: var(--bezova-tmavsi);
+  border-top: 1px solid var(--bezova-linka);
+  color: var(--text-slaby);
+  font-size: 1rem;
+}
+
+body > footer p {
+  margin: 0;
+}
+
+body > footer p + p {
+  margin-top: 0.5rem;
+}
+
+
+/* ---------- Tisk: jen recept ---------- */
+
+@media print {
+  body { background: white; font-size: 11pt; }
+  body > header, body > footer, .hledani, .podobne, .komentare { display: none; }
+  main { padding: 0; }
+}
