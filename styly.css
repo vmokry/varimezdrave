@@ -121,6 +121,11 @@ strong {
   font-weight: 700;
 }
 
+/* Kurzíva Alegreya Sans je tenčí než běžný text, jemný obrys ji dorovná */
+em {
+  -webkit-text-stroke: 0.01em;
+}
+
 /* Každý odkaz je cihlový a podtržený, podtržení má poloviční sílu */
 a {
   color: var(--cihlova);
