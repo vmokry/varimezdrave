@@ -1,0 +1,710 @@
+/* Vaříme zdravě: the only stylesheet, shared by the whole site */
+
+
+/* ---------- Fonts ---------- */
+
+/* Same family as in the logo: Alegreya Sans for text, Alegreya for H1 and H2 */
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-Regular.woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* The italic is stretched to 112.5% (semi-expanded) so its strokes look as heavy as the regular text */
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-Italic-wide.woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-BoldItalic-wide.woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("fonts/AlegreyaSans-Bold.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya";
+  src: url("fonts/Alegreya-Bold.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+/* ---------- Colors and sizes: change the look of the whole site here ---------- */
+
+:root {
+  color-scheme: light;
+
+  --beige: #faf5ea;
+  --beige-dark: #f0e7d3;
+  --beige-line: #ddcfb1;
+  --green: #3f6a2c;
+  --green-dark: #2b4a1e;
+  --green-light: #dcebc8;        /* green beans from the book cover */
+  --carrot: #e2622a;             /* carrot from the book cover */
+  --brick: #a63a1e;              /* all links */
+  --brick-dark: #7d2912;
+  --sage: #e6ebda;               /* info box */
+  --text: #2c2a24;
+  --text-muted: #655e4e;
+
+  /* Font sizes: the site uses no others */
+  --font-size: 1.0625rem;        /* all text, including lists, boxes and the footer */
+  --heading-1: 2rem;
+  --heading-2: 1.5rem;
+  --heading-3: 1.25rem;
+
+  /* Spacing: use other values only where the shape of an element needs it */
+  --space-small: 0.5rem;
+  --space: 1rem;
+  --space-large: 1.5rem;
+  --space-section: 2.5rem;
+
+  --radius: 0.5rem;              /* rounded corners of photos, boxes, buttons and chips */
+  --border: 1px solid var(--beige-line);
+
+  --page-width: 62rem;
+  --page-margin: max(1.25rem, calc(50% - var(--page-width) / 2));
+  --golden-ratio: 1.618fr 1fr;
+}
+
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--text);
+  font-family: "Alegreya Sans", sans-serif;
+  font-size-adjust: 0.522;            /* Alegreya has a low x-height, this makes it look bigger */
+  font-variant-numeric: lining-nums;  /* all digits have the same height, easier to read in recipes */
+  font-size: var(--font-size);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  margin: var(--space-section) 0 var(--space-small);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1, h2 {
+  font-family: "Alegreya", Georgia, serif;
+  line-height: 1.25;
+}
+
+h1 { margin-top: 0; font-size: var(--heading-1); }
+h2 { font-size: var(--heading-2); }
+h3, aside h2 { font-size: var(--heading-3); }
+h4, .ingredients h3:not(:first-child), .comments h3 { font-size: var(--font-size); }
+
+p, ul, ol, figure, address {
+  margin: 0 0 var(--space);
+  font-style: normal;
+}
+
+/* The browser wraps paragraphs so that the last line is never a single word */
+p, li {
+  text-wrap: pretty;
+}
+
+ul, ol {
+  padding-left: var(--space-large);
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* Every link is brick red and underlined, the underline has half the strength */
+a {
+  color: var(--brick);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--brick-dark);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+/* Small photos from the original site are not stretched, so they stay sharp */
+figure img:is([width="130"], [width="150"], [width="200"], [width="250"]) {
+  width: auto;
+}
+
+figure img + img {
+  margin-top: var(--space);
+}
+
+/* Button: big enough for a finger. A button that is a link is brick red. */
+.button,
+button {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: var(--space-small) var(--space);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--green);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--green-dark);
+}
+
+.button {
+  background: var(--brick);
+}
+
+.button:hover {
+  background: var(--brick-dark);
+  color: white;
+}
+
+/* Chips to choose from: categories, categories above the results and related searches */
+.categories li,
+#results button {
+  padding: var(--space-small) var(--space);
+  border-radius: var(--radius);
+  background: var(--beige-dark);
+  color: var(--green-dark);
+  font-weight: 400;
+}
+
+#results button:hover,
+.categories li:has([aria-current]) {
+  background: var(--green-light);
+}
+
+#results button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+
+.categories ul,
+.related-searches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-small);
+  padding: 0;
+  list-style: none;
+}
+
+/* The whole chip is clickable, not just its text */
+.categories li {
+  position: relative;
+}
+
+.categories a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+
+/* ---------- Boxes: ingredients, information and notices ---------- */
+
+.ingredients,
+.info,
+.notice {
+  margin: var(--space-large) 0;
+  padding: var(--space);
+  border-radius: var(--radius);
+  background: var(--sage);
+}
+
+.ingredients {
+  background: var(--beige-dark);
+}
+
+/* Caption attached to a photo */
+figcaption.info {
+  margin: var(--space) 0 0;
+}
+
+:is(.ingredients, .info, .notice) > :first-child {
+  margin-top: 0;
+}
+
+:is(.ingredients, .info, .notice) > :last-child {
+  margin-bottom: 0;
+}
+
+/* The notice in health articles has an icon next to the text */
+.notice {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: var(--space);
+  margin-top: 0;
+}
+
+.ingredients h3:not(:first-child) {
+  margin-top: var(--space-large);
+}
+
+.ingredients li {
+  margin-bottom: 0.4rem;
+}
+
+.ingredients li::marker {
+  color: var(--carrot);
+}
+
+
+/* ---------- Site header ---------- */
+
+/* White logo on a green tablecloth. The photo blends softly with the background color. */
+body > header > a {
+  display: flex;
+  align-items: center;
+  height: 9.25rem;
+  padding: 0 var(--page-margin);
+  background: #315620 url("images/tablecloth.jpg") 50% 24% / cover;
+  background-blend-mode: soft-light;
+  border-bottom: 0.3rem solid var(--carrot);
+}
+
+/* The shadow follows the shape of the logo */
+body > header > a img {
+  width: 19.8rem;
+  height: auto;
+  filter: drop-shadow(0 1px 2px rgb(20 40 12 / 55%));
+}
+
+@media (max-width: 43.99rem) {
+  body > header > a {
+    height: 8.25rem;
+    background-size: 44rem auto;
+  }
+}
+
+body > header > a:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--beige);
+}
+
+body > header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  min-height: 4.5rem;
+  padding: 0.25rem var(--page-margin);
+}
+
+body > header nav a {
+  padding: 0.35rem 0;
+}
+
+/* The page we are on */
+body > header a[aria-current] {
+  font-weight: 700;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+
+/* ---------- Search ---------- */
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  padding: var(--space) var(--page-margin);
+  background: var(--beige-dark);
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+
+.search input[type="search"] {
+  flex: 1 1 100%;
+  height: 3.25rem;
+  margin: 0;
+  padding: 0 1rem 0 3.1rem;
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  background: white url("images/icons/search.svg") 0.8rem center / 1.6rem no-repeat;
+  color: var(--text);
+  font: inherit;
+  appearance: none;
+}
+
+.search input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* Labels that can be switched on and off */
+.search label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  background: var(--beige);
+  color: var(--green-dark);
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Same icons as in recipes */
+.search label img {
+  flex: none;
+  width: 1.5rem;
+  margin-right: var(--space-small);
+}
+
+/* On a phone the icon is above the text so that three labels fit side by side. The longest one has two lines of text. */
+@media (max-width: 43.99rem) {
+  .search label {
+    position: relative;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.4rem 0.25rem;
+    text-align: center;
+  }
+
+  .search label img { margin: 0; }
+
+  .search label span {
+    width: min-content;
+    white-space: normal;
+  }
+}
+
+/* The icon is white on a green, switched-on label */
+.search label:has(:checked) img {
+  filter: brightness(0) invert(1);
+}
+
+.search label:has(:checked) {
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+}
+
+.search label:has(:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.search input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.search label:has(:checked)::before {
+  content: "✓";
+  margin-right: var(--space-small);
+}
+
+/* On a phone the check mark sits in the corner so that the labels stay on one line */
+@media (max-width: 43.99rem) {
+  .search label:has(:checked) { font-weight: 400; }
+
+  .search label:has(:checked)::before {
+    position: absolute;
+    top: -0.55rem;
+    right: 0;
+    width: 1.2rem;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2rem;
+    text-align: center;
+  }
+}
+
+#results {
+  min-height: 60vh;
+  padding: var(--space-large) var(--page-margin) var(--space-section);
+}
+
+#results h2 {
+  margin-top: 0;
+}
+
+
+/* Categories above the results: a single row, scrolls sideways on a phone */
+.result-categories {
+  display: flex;
+  gap: var(--space-small);
+  margin: 0 calc(-1 * var(--page-margin)) var(--space);
+  padding: 0.25rem var(--page-margin) var(--space-small);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.result-categories button {
+  flex: none;
+}
+
+
+/* ---------- Layout: stacked on a phone, side by side in the golden ratio on an iPad ---------- */
+
+main {
+  padding: var(--space-large) var(--page-margin) var(--space-section);
+}
+
+main > aside {
+  margin-top: var(--space-section);
+}
+
+main > aside h2:first-child {
+  margin-top: 0;
+}
+
+main > aside section + section {
+  margin-top: var(--space-section);
+}
+
+@media (min-width: 44rem) {
+  :root { --heading-1: 2.375rem; }
+
+  main {
+    display: grid;
+    grid-template-columns: var(--golden-ratio);
+    gap: 0 var(--space-section);
+    align-items: start;
+    padding-top: var(--space-section);
+  }
+
+  main > aside {
+    margin-top: 0;
+  }
+
+  .search input[type="search"] { flex: 1 1 12rem; }
+}
+
+
+/* ---------- List of recipes and articles: small photo, title and facts ---------- */
+
+/* Looks the same in search, categories, related recipes and the sidebar */
+.listing {
+  max-width: 46rem;
+  margin-top: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing > li {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: var(--space);
+  align-items: center;
+  padding: var(--space) 0;
+  border-bottom: var(--border);
+}
+
+.listing > li > img {
+  width: 6rem;
+  height: 6rem;
+  border-radius: var(--radius);
+}
+
+/* A recipe or article without a photo */
+.listing > li > .no-photo {
+  padding: 1.75rem;
+  background: var(--green-light);
+  opacity: 0.55;
+}
+
+.listing a {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.listing p {
+  margin: 0.25rem 0 0;
+}
+
+.listing .facts {
+  gap: 0 var(--space);
+  margin: 0.25rem 0 0;
+  line-height: 1.35;
+}
+
+.listing .facts img {
+  width: 1.25rem;
+}
+
+.listing > li:first-child {
+  padding-top: 0;
+}
+
+/* The photo is smaller in a narrow column */
+aside .listing > li {
+  grid-template-columns: 4.5rem 1fr;
+}
+
+aside .listing > li > img {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+aside .listing > li > .no-photo {
+  padding: 1.3rem;
+}
+
+
+/* ---------- Recipe ---------- */
+
+/* Servings, time, oven temperature and labels with icons */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small) var(--space-large);
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-small);
+}
+
+.facts img {
+  flex: none;
+  width: 1.75rem;
+}
+
+.recipe article > h2:first-child {
+  margin-top: 0;
+}
+
+.recipe > .ingredients {
+  margin-bottom: var(--space-section);
+}
+
+@media (min-width: 44rem) {
+  .recipe > * { grid-column: 1; }
+
+  /* Ingredients stay visible next to the steps while cooking */
+  .recipe > .ingredients {
+    position: sticky;
+    top: 1.25rem;
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    max-height: calc(100vh - 2.5rem);
+    margin: 0;
+    overflow-y: auto;
+  }
+}
+
+
+/* ---------- Collapsible parts and the comment archive ---------- */
+
+details {
+  margin-top: var(--space-section);
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+
+summary {
+  padding: var(--space) 0;
+  color: var(--green);
+  font-size: var(--heading-3);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details > :last-child {
+  margin-bottom: var(--space-large);
+}
+
+.comments article {
+  margin: var(--space) 0 var(--space-large);
+}
+
+.comments h3 {
+  margin: 0;
+}
+
+/* Year below the name */
+.comments h3 + p {
+  margin-bottom: var(--space-small);
+}
+
+.comments .reply {
+  margin-left: var(--space-large);
+}
+
+
+/* ---------- Site footer ---------- */
+
+body > footer {
+  padding: var(--space-large) var(--page-margin);
+  background: var(--beige-dark);
+  border-top: var(--border);
+}
+
+body > footer p {
+  margin: 0;
+}
+
+body > footer p + p {
+  margin-top: var(--space-small);
+}
+
+
+/* ---------- Print: just the recipe ---------- */
+
+@media print {
+  body { background: white; font-size: 11pt; }
+  body > header, body > footer, .search, .related, .comments { display: none; }
+  main { padding: 0; }
+}

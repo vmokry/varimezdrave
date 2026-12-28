@@ -7,15 +7,15 @@
   <title>Besedy a přednášky · Vaříme zdravě</title>
   <meta name="description" content="Večerní online besedy o zdravém vaření a stravě: témata, která už proběhla.">
   <link rel="canonical" href="https://www.varimezdrave.cz/besedy-a-prednasky/">
-  <link rel="stylesheet" href="../styly.css">
-  <link rel="icon" href="../obrazky/znak.svg">
-  <script src="../hledani.js" defer></script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../images/symbol.svg">
+  <script src="../search.js" defer></script>
 </head>
 
 <body>
 
   <header>
-    <a href="../"><img src="../obrazky/logo-svetle.svg" alt="Vaříme zdravě"></a>
+    <a href="../"><img src="../images/logo-light.svg" alt="Vaříme zdravě"></a>
     <nav>
       <a href="../recepty/">Recepty</a>
       <a href="../clanky/">Články</a>
@@ -27,14 +27,14 @@
     </nav>
   </header>
 
-  <form class="hledani" role="search">
+  <form class="search" role="search">
     <input type="search" id="hledat" aria-label="Hledat recepty a články" placeholder="Hledat recepty a články" autocomplete="off">
-    <label><input type="checkbox" value="bez-lepku"> <img src="../obrazky/ikony/bez-lepku.svg" alt=""> Bez lepku</label>
-    <label><input type="checkbox" value="bez-laktozy"> <img src="../obrazky/ikony/bez-laktozy.svg" alt=""> Bez laktózy</label>
-    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../obrazky/ikony/slinivka.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
+    <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
+    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
   </form>
 
-  <section id="vysledky" aria-live="polite" hidden></section>
+  <section id="results" aria-live="polite" hidden></section>
 
 
   <main>
@@ -141,30 +141,30 @@
     <aside>
       <section>
         <h2>K tématům besed</h2>
-        <ul class="vypis">
+        <ul class="listing">
           <li>
-            <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+            <img class="no-photo" src="../images/symbol.svg" alt="">
             <div>
               <a href="../zasady-pro-zdravi/">Zásady pro zdraví</a>
               <p>Pro zdraví</p>
             </div>
           </li>
           <li>
-            <img src="../obrazky/nahledy/chvala-cervene-repe.jpg" alt="" width="150" height="150" loading="lazy">
+            <img src="../images/thumbnails/chvala-cervene-repe.jpg" alt="" width="150" height="150" loading="lazy">
             <div>
               <a href="../chvala-cervene-repe/">Chvála červené řepě</a>
               <p>Pro zdraví</p>
             </div>
           </li>
           <li>
-            <img src="../obrazky/nahledy/bylinky-a-ruzna-koreni.jpg" alt="" width="150" height="150" loading="lazy">
+            <img src="../images/thumbnails/bylinky-a-ruzna-koreni.jpg" alt="" width="150" height="150" loading="lazy">
             <div>
               <a href="../bylinky-a-ruzna-koreni/">Bylinky a různá koření</a>
               <p>Suroviny</p>
             </div>
           </li>
           <li>
-            <img src="../obrazky/nahledy/jarni-ocista-pro-nase-jatra.jpg" alt="" width="150" height="150" loading="lazy">
+            <img src="../images/thumbnails/jarni-ocista-pro-nase-jatra.jpg" alt="" width="150" height="150" loading="lazy">
             <div>
               <a href="../jarni-ocista-pro-nase-jatra/">Jarní očista pro naše játra</a>
               <p>Pro zdraví</p>
@@ -176,7 +176,7 @@
       <section>
         <h2>Přednáška pro vaši skupinu</h2>
         <p>Klubům a organizacím nabízím přednášky na míru. Cena je dohodou.</p>
-        <p><a class="tlacitko" href="../poradna/#cena">Domluvit v Poradně</a></p>
+        <p><a class="button" href="../poradna/#cena">Domluvit v Poradně</a></p>
       </section>
     </aside>
 

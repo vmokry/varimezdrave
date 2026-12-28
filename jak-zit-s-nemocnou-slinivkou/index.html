@@ -7,15 +7,15 @@
   <title>Jak žít s nemocnou slinivkou? · Vaříme zdravě</title>
   <meta name="description" content="Oslabená a nemocná slinivka nebývá v současnosti již ojedinělým onemocněním. Mnoho let problémů s ní spojených mne přivedlo k zamyšlení nad tím, jak…">
   <link rel="canonical" href="https://www.varimezdrave.cz/jak-zit-s-nemocnou-slinivkou/">
-  <link rel="stylesheet" href="../styly.css">
-  <link rel="icon" href="../obrazky/znak.svg">
-  <script src="../hledani.js" defer></script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../images/symbol.svg">
+  <script src="../search.js" defer></script>
 </head>
 
 <body>
 
   <header>
-    <a href="../"><img src="../obrazky/logo-svetle.svg" alt="Vaříme zdravě"></a>
+    <a href="../"><img src="../images/logo-light.svg" alt="Vaříme zdravě"></a>
     <nav>
       <a href="../recepty/">Recepty</a>
       <a href="../clanky/" aria-current="page">Články</a>
@@ -27,14 +27,14 @@
     </nav>
   </header>
 
-  <form class="hledani" role="search">
+  <form class="search" role="search">
     <input type="search" id="hledat" aria-label="Hledat recepty a články" placeholder="Hledat recepty a články" autocomplete="off">
-    <label><input type="checkbox" value="bez-lepku"> <img src="../obrazky/ikony/bez-lepku.svg" alt=""> Bez lepku</label>
-    <label><input type="checkbox" value="bez-laktozy"> <img src="../obrazky/ikony/bez-laktozy.svg" alt=""> Bez laktózy</label>
-    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../obrazky/ikony/slinivka.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
+    <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
+    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
   </form>
 
-  <section id="vysledky" aria-live="polite" hidden></section>
+  <section id="results" aria-live="polite" hidden></section>
 
 
   <main>
@@ -43,8 +43,8 @@
       <p><a href="../clanky/#slinivka">Slinivka</a></p>
       <h1>Jak žít s nemocnou slinivkou?</h1>
 
-      <aside class="upozorneni">
-        <img src="../obrazky/ikony/upozorneni.svg" alt="">
+      <aside class="notice">
+        <img src="../images/icons/notice.svg" alt="">
         <p><strong>Dobrý den, jsem Alemari, vlastním jménem Ing. Alena Mokrá. Vystudovala jsem makromolekulární chemii, nejsem lékařka, nutriční terapeutka ani jiná zdravotnice.</strong> Píšu tu o tom, co jsem sama vyzkoušela a co pomohlo mně. Berte to prosím jako mou osobní zkušenost, vyšetření, diagnózu ani léčbu nenahrazuje. Nejde o zdravotní službu podle zákona č. 372/2011 Sb.</p>
       </aside>
 
@@ -67,7 +67,7 @@
       <p>Moc bych si přála, aby vám mé poznatky alespoň v něčem pomohly <strong>ulehčit vaše slinivkové potíže</strong> a recepty uvařených pokrmů třeba přinesly zpestření vašeho jídelníčku.</p>
       <p><em>Alemari</em></p>
 
-      <details class="komentare">
+      <details class="comments">
         <summary>Komentáře čtenářů (18)</summary>
 
         <article>
@@ -76,7 +76,7 @@
           <p>Jak kdybych to psala ja, taky trpim na slinivku uz deset let, abych pravdu rekla jsem vdecna, ze jsem tenhle clanek objevila. V mem okoli neni nikdo s podobnymi potizemi, takze jdu cist dal recepty. Dekuji autorce.</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2014</em></p>
           <p>Děkuji též. Zdravím. Alemari</p>
@@ -88,7 +88,7 @@
           <p>Som tiez rada, ze som objavila tuto stranku. Ochorenie mi diagnostikovali len teraz, som z toho totalne nestastna a vobec neviem co mam jest a dufam, ze si z Vasich receptov nieco vyberiem a hlavne, ze to budem dobre znasat. Dakujem.</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2014</em></p>
           <p><strong>Milá paní Marto</strong>, nezoufejte, vše vypadá nejdříve černě. Pročtěte si články a začínejte opatrně. Mé recepty jsou převážně pro slinivku v klidovém období, ale jsou tu i ty velice dietní. Po zánětu musí být strava volena přísněji, viz přímo <a href="../prubeh-zanetu-slinivky-a-rekonvalescence/">článek o Průběhu a rekonvalescenci</a>. Také bych doporučila svoji brožurku Zdravá strava při oslabené slinivce. Držím Vám palce. Alemari</p>
@@ -100,7 +100,7 @@
           <p>Dobrý den, moc prosím o rady a recepty při vleklém chronickém zánětu slinivky břišní a diabetu 1 typu na inzulínu. Děkuji mnohokrát Jitka K.</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2014</em></p>
           <p>Dobrý den Jitko. Prosím, pakliže potřebujete rady přímo na své tělo, prosím objednejte se ke mně <a href="../poradna/">do Poradny</a>. Přes komentáře osobní poradenství dělat nemohu. Jinak zde na webu najdete mnoho rad i receptů. Jsou zde recepty bez cukru a i pro oslabenou slinivku současně. Lze je <a href="../recepty/#pro-oslabenou-slinivku">přímo vyfiltrovat přes štítek </a>. Zkuste se tu porozhlédnout a když tak se mi ozvěte na mail. Při osobním poradenství lze probrat přesněji co by Vám sedělo za jídla i z tohoto webu. Je potřeba brát v úvahu obsah cukru v porci, což lze lehce spočítat a pak vhodnost pro slinivku. S pozdravem. Alemari</p>
@@ -113,7 +113,7 @@
           <p>Editováno Alemari</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2017</em></p>
           <p><strong>Šafránku, zdravím :-)</strong> Děkuji za komentář. Nu, pokud má člověk přímo zánět, legrace to tedy určitě není. Co se týče Wobenzymu, nemám s ním zkušenost, vím, že jsou to enzymy a ty je dobré po zánětu slinivky užívat, tělu pomáhají a strava se lépe pak i tráví. Existují ale i levnější varianty enzymů nebo přímo pro trávení jsou i na předpis. Je pravda ale, že se člověku po zánětu slinivky poněkud přeskládají životní hodnoty a začne si vážit i toho, že je mu již třeba lépe a může jíst svou dietní stravu. Po zklidnění slinivky a změně jídelníčku lze docílit i klidového stavu, který může trvat roky. Osobně jsem již skoro deset let bez akutního zánětu, jen s několikerým podrážděním, které jsem vždy po kontrole u lékaře tak cca do šesti neděl zvládla opět uvést do klidového stavu. Takže za sebe mohu prohlásit, že lze s oslabenou slinivkou žít plnohodnotný život s dostatkem životní energie k jakékoliv práci. Já osobně věřím, že naše lidské tělo je schopné velké regenerace, ale je pravda, že především mysl je stavitel. Každý jsme jiný a každý může zaujmout ke svému oslabení jiné stanovisko, tak pak je i ta údržba těla velice individuální. I já všem těm co si již prožili zánět slinivky a zvládají držím palce a přeji hodné zdraví a energie. Alemari</p>
@@ -125,7 +125,7 @@
           <p>Dobrý den, zkouším řešit problém slinivky stravou, která dlouhodobě není kyselinotvorná, ale jsem v počátku. Kyselé potraviny jak známo jej podporují. Velmi se mi líbí knihy doktora Freje ‚zánět‘ a kniha recepty proti zánětu. Máte zkušenosti s takovou léčbou? Moc děkuji.</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2020</em></p>
           <p>Zdravím pane Zdeňku. Ano, čistě jen kyselinotvorné potraviny mnoho slinivce neprospívají. Jistě lze slinivce v její práci ulehčit, i když ve Vašem případě nevím, zda Vaše slinivka prodělala již zánět nebo je jenom oslabena a vyčerpána. Abych pravdu řekla, knihy od pana doktora jsem nečetla. Sama se ale řídím staršími informace od jasnovidce Edgara Cayceho, které předběhly dobu co se týče použití vyrovnané acidobazické diety nebo z počátku přímo více zásadité stravy. Ono někdy ale může být striktní držení se zásadité stravy také na škodu, protože unavené tělo pak nemusí mít už sílu vylučovat přebytky nejen kyselin ale i zásad. Tady bych byla opatrná. Pakliže byste to chtěl probrat detailněji, můžete se na mne obrátit do <a href="../poradna/">Poradny</a> a myslím si, že najdeme mnoho shodného i s principy, které předkládá pan doktor Frej. Přeji Vám pěkný večer. Alemari</p>
@@ -137,7 +137,7 @@
           <p>Dobrý den, chtěla bych poděkovat za článek, který mi ukázal, že i s oslabenou slinivkou se dá aktivně žít a za skvělé Rady a tipy. Děkuji Marcela</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2020</em></p>
           <p>Milá Marcelo, přeji pěkný večer. Děkuji Vám za Vaše slova v komentáři. Přeji hodně zdraví a pohody. Alemari</p>
@@ -149,7 +149,7 @@
           <p>Zdravím, manželce zjistili chronickou slinivku. Ještě půjde na CT. Bojíme se…je jí 51 let…Děkuji za články, Vašek</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2020</em></p>
           <p>Dobrý večer přeji pane Vašku. Budu Vaší paní držet palce, aby CT dopadlo co nejlépe. Strach prosím rozpusťte, není dobrý. Posílám myšlenky lásky a soucítění. Budete-li potřebovat, mohu Vaší paní pomoci radou a osobní zkušeností s jídelníčkem v dny, kdy je člověku hůře a i když je mu lépe, aby tzv. „neujel“ v dietě. V případě zájmu o poradenství mi napište <a href="../kontakt/">na mail</a>. Poradnu vedu nyní přes internet. Přeji hodně klidu. Alemari</p>
@@ -161,7 +161,7 @@
           <p>Dobrý den vespolek, poslední akutní záchvat jsem měla před třemi roky, pořádné podráždění od té doby tak 3-4 a vždy to stálo za to. Já totiž ještě nesnáším lepek i laktózu a o to horší mám výběr potravin. Žijeme s manželem sami a ne vždy v něm nacházím oporu – ježíšmarjá, tak už s tím něco dělej, nebo naopak panebože tak se zkus najíst normálně, třeba to bude dobré… No uznejte, že podobné řeči člověku nepřidají. Ale jsme už dávno v důchodovém věku, máme malinkou mladou psí slečnu, které jsem slíbila, že ji neopustím. Tak musím bojovat, na světě je přece tak pěkně! Zdravím všechny podobné dietáře a nezoufejte, bojujte! Ezmy</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2021</em></p>
           <p>Milá Ezmy, srdečně Vás zdravím a děkuji za sdílení Vašeho příběhu. Ano, plně Vás chápu, člověk co má nějaké potíže, musí ještě odolávat nátlakům z venčí, aby si uhájil svou existenci bez bolesti. Nelze jíst co si druzí přejí, ale stát si za tím, co dělá dobře nám. Určitě to za to nestojí, sama jsem se také poučila. Nelze kvůli nikomu ustoupit ze svých jídel, o kterých víme, že nám neškodí a neubližují. Přeji hodně sil, optimismu a víry. Opatrujte se. S láskou a pochopením Alemari.</p>
@@ -173,7 +173,7 @@
           <p>Milá Alemari, moc děkuji za Vaši podporu a zároveň musím poděkovat za Vaši zmínku o ajurvédské kávě. Tu klasickou černou, ani kapanou, ani rozpustnou prostě už nemůže, překyseluje mě a pak trpím. Na tu ajurvédskou si velmi rychle zvyknu, dnes jsem ji ochutnala poprvé a chutnala mi skoro jako rovněž zapovězené kakao. Takže dobrý, a moc! Jen jsem měla trochu problém koupit kvalitní sušený nápoj, chtěla jsem Topnatur, ale bez lepku, nakonec jsem našla fajn lékárnu, která mi ho bude objednávat. Kávu jsem osladila třtinovým cukrem, ale cukr asi uberu, kafčo jsem vždy pila hořké a ten cukr dnes mi vadil. Ale to je maličkost. Důležité je, že díky Vaší radě jsem si zase jednou pochutnala a nikde nic nebolí!! Moc děkuji přeji Vám vše dobré, zdraví Ezmy.</p>
         </article>
 
-        <article class="odpoved">
+        <article class="reply">
           <h3>Alemari</h3>
           <p><em>2021</em></p>
           <p><strong>Milá Ezmy</strong>, děkuji za Váš komentář, Jsem ráda, že jsem Vám mohla nějak pomoci. Pěkný den přeji a mějte se krásně. Alemari</p>
@@ -185,30 +185,30 @@
     <aside>
       <section>
         <h2>Při oslabené slinivce</h2>
-        <ul class="vypis">
+        <ul class="listing">
           <li>
-            <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+            <img class="no-photo" src="../images/symbol.svg" alt="">
             <div>
               <a href="../neco-malo-o-slinivce/">Něco málo o slinivce</a>
               <p>Slinivka</p>
             </div>
           </li>
           <li>
-            <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+            <img class="no-photo" src="../images/symbol.svg" alt="">
             <div>
               <a href="../dieta-pri-oslabene-slinivce/">Dieta při oslabené slinivce</a>
               <p>Slinivka</p>
             </div>
           </li>
           <li>
-            <img src="../obrazky/nahledy/prubeh-zanetu-slinivky-a-rekonvalescence.jpg" alt="" width="150" height="150" loading="lazy">
+            <img src="../images/thumbnails/prubeh-zanetu-slinivky-a-rekonvalescence.jpg" alt="" width="150" height="150" loading="lazy">
             <div>
               <a href="../prubeh-zanetu-slinivky-a-rekonvalescence/">Průběh zánětu slinivky a rekonvalescence</a>
               <p>Slinivka</p>
             </div>
           </li>
         </ul>
-        <p><a class="tlacitko" href="#hledat" data-stitek="pro-oslabenou-slinivku">Recepty pro oslabenou slinivku</a></p>
+        <p><a class="button" href="#hledat" data-label="pro-oslabenou-slinivku">Recepty pro oslabenou slinivku</a></p>
       </section>
     </aside>
 
