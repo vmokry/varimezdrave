@@ -62,6 +62,21 @@
   --text: #2c2a24;
   --text-slaby: #655e4e;
 
+  /* Velikosti písma: jiné se na webu nepoužívají */
+  --pismo: 1.0625rem;            /* všechen text, i v seznamech, rámečcích a patičce */
+  --nadpis-1: 2rem;
+  --nadpis-2: 1.5rem;
+  --nadpis-3: 1.25rem;
+
+  /* Mezery: jiné jen tam, kde to vyžaduje tvar prvku */
+  --mezera-mala: 0.5rem;
+  --mezera: 1rem;
+  --mezera-velka: 1.5rem;
+  --mezera-oddilu: 2.5rem;
+
+  --roh: 0.5rem;                 /* zaoblení fotek, rámečků, tlačítek a políček */
+  --linka: 1px solid var(--bezova-linka);
+
   --sirka-stranky: 62rem;
   --okraj: max(1.25rem, calc(50% - var(--sirka-stranky) / 2));
   --zlaty-rez: 1.618fr 1fr;
@@ -86,13 +101,13 @@ body {
   font-family: "Alegreya Sans", sans-serif;
   font-size-adjust: 0.522;            /* Alegreya má malá písmena nízká, tohle ji opticky zvětší */
   font-variant-numeric: lining-nums;  /* všechny číslice stejně vysoké, lépe se čtou v receptech */
-  font-size: 1.0625rem;
+  font-size: var(--pismo);
   line-height: 1.6;
   overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4 {
-  margin: 2.25rem 0 0.75rem;
+  margin: var(--mezera-oddilu) 0 var(--mezera-mala);
   font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
@@ -103,17 +118,13 @@ h1, h2 {
   line-height: 1.25;
 }
 
-h1 { margin-top: 0; font-size: 2rem; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.25rem; }
-h4 { font-size: 1.0625rem; }
-
-aside h2 {
-  font-size: 1.25rem;
-}
+h1 { margin-top: 0; font-size: var(--nadpis-1); }
+h2 { font-size: var(--nadpis-2); }
+h3, aside h2 { font-size: var(--nadpis-3); }
+h4, .suroviny h3:not(:first-child), .komentare h3 { font-size: var(--pismo); }
 
 p, ul, ol, figure, address {
-  margin: 0 0 1.1rem;
+  margin: 0 0 var(--mezera);
   font-style: normal;
 }
 
@@ -123,7 +134,7 @@ p, li {
 }
 
 ul, ol {
-  padding-left: 1.3rem;
+  padding-left: var(--mezera-velka);
 }
 
 strong {
@@ -156,7 +167,7 @@ img {
 
 figure img {
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: var(--roh);
 }
 
 /* Malé fotky z původního webu se neroztahují, aby nebyly rozmazané */
@@ -165,18 +176,19 @@ figure img:is([width="130"], [width="150"], [width="200"], [width="250"]) {
 }
 
 figure img + img {
-  margin-top: 0.75rem;
+  margin-top: var(--mezera);
 }
 
 /* Tlačítko: dost velké na prst. Tlačítko, které je odkaz, je cihlové. */
 .tlacitko,
 button {
   display: inline-block;
-  padding: 0.65rem 1.1rem;
+  min-height: 2.75rem;
+  padding: var(--mezera-mala) var(--mezera);
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: var(--roh);
   background: var(--zelena);
-  color: var(--bezova);
+  color: white;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -192,7 +204,97 @@ button:hover {
 
 .tlacitko:hover {
   background: var(--cihlova-tmava);
-  color: var(--bezova);
+  color: white;
+}
+
+/* Políčka na výběr: rubriky, rubriky nad výsledky a podobná hledání */
+.rubriky li,
+#vysledky button {
+  padding: var(--mezera-mala) var(--mezera);
+  border-radius: var(--roh);
+  background: var(--bezova-tmavsi);
+  color: var(--zelena-tmava);
+  font-weight: 400;
+}
+
+#vysledky button:hover,
+.rubriky li:has([aria-current]) {
+  background: var(--zelena-svetla);
+}
+
+#vysledky button[aria-pressed="true"] {
+  background: var(--zelena);
+  color: white;
+}
+
+.rubriky ul,
+.podobne-hledani {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mezera-mala);
+  padding: 0;
+  list-style: none;
+}
+
+/* Klepnout jde na celé políčko, ne jen na text */
+.rubriky li {
+  position: relative;
+}
+
+.rubriky a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+
+/* ---------- Rámečky: ingredience, informace a upozornění ---------- */
+
+.suroviny,
+.info,
+.upozorneni {
+  margin: var(--mezera-velka) 0;
+  padding: var(--mezera);
+  border-radius: var(--roh);
+  background: var(--salvejova);
+}
+
+.suroviny {
+  background: var(--bezova-tmavsi);
+}
+
+/* Popisek přímo u fotky */
+figcaption.info {
+  margin: var(--mezera) 0 0;
+}
+
+:is(.suroviny, .info, .upozorneni) > :first-child {
+  margin-top: 0;
+}
+
+:is(.suroviny, .info, .upozorneni) > :last-child {
+  margin-bottom: 0;
+}
+
+/* Upozornění u zdravotních článků má vedle textu ikonku */
+.upozorneni {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: var(--mezera);
+  margin-top: 0;
+}
+
+.suroviny h3:not(:first-child) {
+  margin-top: var(--mezera-velka);
+}
+
+.suroviny li {
+  margin-bottom: 0.4rem;
+}
+
+.suroviny li::marker {
+  color: var(--mrkvova);
 }
 
 
@@ -254,11 +356,11 @@ body > header a[aria-current] {
 .hledani {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 1rem var(--okraj);
+  gap: var(--mezera-mala);
+  padding: var(--mezera) var(--okraj);
   background: var(--bezova-tmavsi);
-  border-top: 1px solid var(--bezova-linka);
-  border-bottom: 1px solid var(--bezova-linka);
+  border-top: var(--linka);
+  border-bottom: var(--linka);
 }
 
 .hledani input[type="search"] {
@@ -267,11 +369,10 @@ body > header a[aria-current] {
   margin: 0;
   padding: 0 1rem 0 3.1rem;
   border: 2px solid var(--zelena);
-  border-radius: 0.5rem;
+  border-radius: var(--roh);
   background: white url("obrazky/ikony/hledat.svg") 0.8rem center / 1.6rem no-repeat;
   color: var(--text);
   font: inherit;
-  font-size: 1.125rem;
   appearance: none;
 }
 
@@ -285,12 +386,11 @@ body > header a[aria-current] {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 0.8rem;
+  padding: 0 var(--mezera);
   border: 2px solid var(--zelena);
-  border-radius: 2rem;
+  border-radius: var(--roh);
   background: var(--bezova);
   color: var(--zelena-tmava);
-  font-size: 0.9375rem;
   line-height: 1.15;
   white-space: nowrap;
   cursor: pointer;
@@ -300,21 +400,17 @@ body > header a[aria-current] {
 .hledani label img {
   flex: none;
   width: 1.5rem;
-  margin-right: 0.4rem;
+  margin-right: var(--mezera-mala);
 }
 
 /* Na telefonu je ikonka nad textem, aby se tři štítky vešly vedle sebe. Nejdelší má text na dvou řádcích. */
 @media (max-width: 43.99rem) {
-  .hledani { gap: 0.6rem 0.4rem; }
-
   .hledani label {
     position: relative;
     flex: 1 1 auto;
     flex-direction: column;
     gap: 0.2rem;
-    padding: 0.4rem;
-    border-radius: 0.75rem;
-    font-size: 0.875rem;
+    padding: 0.4rem 0.25rem;
     text-align: center;
   }
 
@@ -349,7 +445,7 @@ body > header a[aria-current] {
 
 .hledani label:has(:checked)::before {
   content: "✓";
-  margin-right: 0.35rem;
+  margin-right: var(--mezera-mala);
 }
 
 /* Na telefonu je fajfka v rohu, aby štítky zůstaly na jednom řádku */
@@ -374,7 +470,7 @@ body > header a[aria-current] {
 
 #vysledky {
   min-height: 60vh;
-  padding: 1.5rem var(--okraj) 4rem;
+  padding: var(--mezera-velka) var(--okraj) var(--mezera-oddilu);
 }
 
 #vysledky h2 {
@@ -385,60 +481,26 @@ body > header a[aria-current] {
 /* Rubriky nad výsledky: jedna řada, na telefonu se posouvá do strany */
 .rubriky-vysledku {
   display: flex;
-  gap: 0.6rem;
-  margin: -0.4rem calc(-1 * var(--okraj)) 1rem;
-  padding: 0.4rem var(--okraj);
+  gap: var(--mezera-mala);
+  margin: 0 calc(-1 * var(--okraj)) var(--mezera);
+  padding: 0.25rem var(--okraj) var(--mezera-mala);
   overflow-x: auto;
   scrollbar-width: thin;
 }
 
 .rubriky-vysledku button {
   flex: none;
-  min-height: 2.75rem;
-  padding: 0 0.9rem;
-  background: var(--bezova-tmavsi);
-  color: var(--zelena-tmava);
-  font-weight: 400;
-}
-
-.rubriky-vysledku button:hover {
-  background: var(--zelena-svetla);
-}
-
-.podobne-hledani {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
-}
-
-.podobne-hledani button {
-  min-height: 2.75rem;
-  padding: 0 0.9rem;
-  background: var(--bezova-tmavsi);
-  color: var(--zelena-tmava);
-  font-weight: 400;
-}
-
-.podobne-hledani button:hover {
-  background: var(--zelena-svetla);
-}
-
-.rubriky-vysledku button[aria-pressed="true"] {
-  background: var(--zelena);
-  color: white;
 }
 
 
 /* ---------- Rozvržení: na telefonu pod sebou, na iPadu vedle sebe ve zlatém řezu ---------- */
 
 main {
-  padding: 1.75rem var(--okraj) 3.5rem;
+  padding: var(--mezera-velka) var(--okraj) var(--mezera-oddilu);
 }
 
 main > aside {
-  margin-top: 2.5rem;
+  margin-top: var(--mezera-oddilu);
 }
 
 main > aside h2:first-child {
@@ -446,24 +508,23 @@ main > aside h2:first-child {
 }
 
 main > aside section + section {
-  margin-top: 2.5rem;
+  margin-top: var(--mezera-oddilu);
 }
 
 @media (min-width: 44rem) {
+  :root { --nadpis-1: 2.375rem; }
+
   main {
     display: grid;
     grid-template-columns: var(--zlaty-rez);
-    gap: 0 3rem;
+    gap: 0 var(--mezera-oddilu);
     align-items: start;
-    padding-top: 2.5rem;
+    padding-top: var(--mezera-oddilu);
   }
 
   main > aside {
     margin-top: 0;
   }
-
-  h1 { font-size: 2.375rem; }
-  h2 { font-size: 1.625rem; }
 
   .hledani input[type="search"] { flex: 1 1 12rem; }
 }
@@ -482,16 +543,16 @@ main > aside section + section {
 .vypis > li {
   display: grid;
   grid-template-columns: 6rem 1fr;
-  gap: 1rem;
+  gap: var(--mezera);
   align-items: center;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--bezova-linka);
+  padding: var(--mezera) 0;
+  border-bottom: var(--linka);
 }
 
 .vypis > li > img {
   width: 6rem;
   height: 6rem;
-  border-radius: 0.5rem;
+  border-radius: var(--roh);
 }
 
 /* Recept nebo článek, který fotku nemá */
@@ -502,18 +563,17 @@ main > aside section + section {
 }
 
 .vypis a {
-  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .vypis p {
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
 }
 
 .vypis .udaje {
-  gap: 0.15rem 1rem;
-  margin: 0.35rem 0 0;
+  gap: 0 var(--mezera);
+  margin: 0.25rem 0 0;
   line-height: 1.35;
 }
 
@@ -528,7 +588,6 @@ main > aside section + section {
 /* V úzkém sloupci je fotka menší */
 aside .vypis > li {
   grid-template-columns: 4.5rem 1fr;
-  gap: 0.8rem;
 }
 
 aside .vypis > li > img {
@@ -540,52 +599,14 @@ aside .vypis > li > .bez-fotky {
   padding: 1.3rem;
 }
 
-aside .vypis a {
-  font-size: 1rem;
-}
-
-
-/* ---------- Rubriky ---------- */
-
-.rubriky ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0;
-  list-style: none;
-}
-
-.rubriky li {
-  position: relative;
-  padding: 0.5rem 0.9rem;
-  border-radius: 0.5rem;
-  background: var(--bezova-tmavsi);
-}
-
-/* Rubrika, ve které právě jsme */
-.rubriky li:has([aria-current]) {
-  background: var(--zelena-svetla);
-}
-
-/* Klepnout jde na celé políčko, ne jen na text */
-.rubriky a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
 
 /* ---------- Recept ---------- */
-
-.perex {
-  font-size: 1.1875rem;
-}
 
 /* Porce, čas, teplota trouby a štítky s ikonkami */
 .udaje {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.4rem;
+  gap: var(--mezera-mala) var(--mezera-velka);
   padding: 0;
   list-style: none;
 }
@@ -593,7 +614,7 @@ aside .vypis a {
 .udaje li {
   display: flex;
   align-items: flex-start;
-  gap: 0.45rem;
+  gap: var(--mezera-mala);
 }
 
 .udaje img {
@@ -601,34 +622,12 @@ aside .vypis a {
   width: 1.75rem;
 }
 
-.suroviny {
-  margin: 1.5rem 0 2.5rem;
-  padding: 1.4rem;
-  border-radius: 0.5rem;
-  background: var(--bezova-tmavsi);
-}
-
-.suroviny h2,
-.suroviny > h3:first-child,
 .recept article > h2:first-child {
   margin-top: 0;
 }
 
-.suroviny h3:not(:first-child) {
-  margin: 1.4rem 0 0.5rem;
-  font-size: 1.0625rem;
-}
-
-.suroviny ul {
-  margin: 0;
-}
-
-.suroviny li {
-  margin-bottom: 0.4rem;
-}
-
-.suroviny li::marker {
-  color: var(--mrkvova);
+.recept > .suroviny {
+  margin-bottom: var(--mezera-oddilu);
 }
 
 @media (min-width: 44rem) {
@@ -647,95 +646,50 @@ aside .vypis a {
 }
 
 
-/* ---------- Informace k receptu: rady k dietám a osobní zkušenost ---------- */
-
-.info {
-  margin: 1.5rem 0;
-  padding: 0.9rem 1.1rem;
-  border-left: 4px solid var(--zelena);
-  border-radius: 0.5rem;
-  background: var(--salvejova);
-}
-
-/* Popisek přímo u fotky */
-figcaption.info {
-  margin: 0.75rem 0 0;
-}
-
-.info p {
-  margin: 0;
-}
-
-.info p + p {
-  margin-top: 0.6rem;
-}
-
-
-/* ---------- Upozornění u zdravotních článků ---------- */
-
-.upozorneni {
-  display: grid;
-  grid-template-columns: 2.25rem 1fr;
-  gap: 0.9rem;
-  margin: 0 0 1.75rem;
-  padding: 1.1rem;
-  border: 2px solid var(--zelena);
-  border-radius: 0.5rem;
-  font-size: 1rem;
-}
-
-.upozorneni p {
-  margin: 0;
-}
-
-
 /* ---------- Rozklikávací části a archiv komentářů ---------- */
 
 details {
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--bezova-linka);
-  border-bottom: 1px solid var(--bezova-linka);
+  margin-top: var(--mezera-oddilu);
+  border-top: var(--linka);
+  border-bottom: var(--linka);
 }
 
 summary {
-  padding: 0.9rem 0;
+  padding: var(--mezera) 0;
   color: var(--zelena);
-  font-size: 1.1875rem;
+  font-size: var(--nadpis-3);
   font-weight: 700;
   cursor: pointer;
 }
 
 details > :last-child {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--mezera-velka);
 }
 
 .komentare article {
-  margin: 1rem 0 1.75rem;
+  margin: var(--mezera) 0 var(--mezera-velka);
 }
 
 .komentare h3 {
   margin: 0;
-  font-size: 1.0625rem;
 }
 
 /* Rok pod jménem */
 .komentare h3 + p {
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--mezera-mala);
 }
 
 .komentare .odpoved {
-  margin-left: 1.25rem;
+  margin-left: var(--mezera-velka);
 }
 
 
 /* ---------- Patička webu ---------- */
 
 body > footer {
-  padding: 1.5rem var(--okraj);
+  padding: var(--mezera-velka) var(--okraj);
   background: var(--bezova-tmavsi);
-  border-top: 1px solid var(--bezova-linka);
-  color: var(--text-slaby);
-  font-size: 1rem;
+  border-top: var(--linka);
 }
 
 body > footer p {
@@ -743,7 +697,7 @@ body > footer p {
 }
 
 body > footer p + p {
-  margin-top: 0.5rem;
+  margin-top: var(--mezera-mala);
 }
 
 
