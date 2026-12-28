@@ -12,10 +12,19 @@
   font-display: swap;
 }
 
+/* Kurzíva je roztažená na 112,5 % (semi-expanded), aby měla stejně silné tahy jako běžný text */
 @font-face {
   font-family: "Alegreya Sans";
-  src: url("pisma/AlegreyaSans-Italic.woff2");
+  src: url("pisma/AlegreyaSans-Italic-siroka.woff2");
   font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("pisma/AlegreyaSans-BoldItalic-siroka.woff2");
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
