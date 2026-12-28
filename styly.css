@@ -3,25 +3,43 @@
 
 /* ---------- Písmo ---------- */
 
+/* Stejná rodina jako v logu: Alegreya Sans pro text, Alegreya pro H1 a H2 */
+
 @font-face {
-  font-family: "Plex";
-  src: url("pisma/IBMPlexSans-Regular.woff2");
+  font-family: "Alegreya Sans";
+  src: url("pisma/AlegreyaSans-Regular.woff2");
   font-weight: 400;
   font-display: swap;
 }
 
+/* Kurzíva je roztažená na 112,5 % (semi-expanded), aby měla stejně silné tahy jako běžný text */
 @font-face {
-  font-family: "Plex";
-  src: url("pisma/IBMPlexSans-Italic.woff2");
+  font-family: "Alegreya Sans";
+  src: url("pisma/AlegreyaSans-Italic-siroka.woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Plex";
-  src: url("pisma/IBMPlexSans-SemiBold.woff2");
-  font-weight: 600;
+  font-family: "Alegreya Sans";
+  src: url("pisma/AlegreyaSans-BoldItalic-siroka.woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("pisma/AlegreyaSans-Bold.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya";
+  src: url("pisma/Alegreya-Bold.woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -65,7 +83,9 @@ body {
   margin: 0;
   background: var(--bezova);
   color: var(--text);
-  font-family: "Plex", sans-serif;
+  font-family: "Alegreya Sans", sans-serif;
+  font-size-adjust: 0.522;            /* Alegreya má malá písmena nízká, tohle ji opticky zvětší */
+  font-variant-numeric: lining-nums;  /* všechny číslice stejně vysoké, lépe se čtou v receptech */
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-wrap: break-word;
@@ -73,9 +93,14 @@ body {
 
 h1, h2, h3, h4 {
   margin: 2.25rem 0 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
+}
+
+h1, h2 {
+  font-family: "Alegreya", Georgia, serif;
+  line-height: 1.25;
 }
 
 h1 { margin-top: 0; font-size: 2rem; }
@@ -102,7 +127,7 @@ ul, ol {
 }
 
 strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Každý odkaz je cihlový a podtržený, podtržení má poloviční sílu */
@@ -153,7 +178,7 @@ button {
   background: var(--zelena);
   color: var(--bezova);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -168,12 +193,6 @@ button:hover {
 .tlacitko:hover {
   background: var(--cihlova-tmava);
   color: var(--bezova);
-}
-
-/* Drobný údaj */
-.udaj {
-  color: var(--text-slaby);
-  font-size: 0.9375rem;
 }
 
 
@@ -224,7 +243,7 @@ body > header nav a {
 
 /* Stránka, na které právě jsme */
 body > header a[aria-current] {
-  font-weight: 600;
+  font-weight: 700;
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
 }
@@ -315,7 +334,7 @@ body > header a[aria-current] {
 .hledani label:has(:checked) {
   background: var(--zelena);
   color: white;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .hledani label:has(:focus-visible) {
@@ -347,7 +366,7 @@ body > header a[aria-current] {
     background: var(--zelena-svetla);
     color: var(--zelena-tmava);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2rem;
     text-align: center;
   }
@@ -409,10 +428,6 @@ body > header a[aria-current] {
 .rubriky-vysledku button[aria-pressed="true"] {
   background: var(--zelena);
   color: white;
-}
-
-.rubriky-vysledku button[aria-pressed="true"] .udaj {
-  color: inherit;
 }
 
 
@@ -488,7 +503,7 @@ main > aside section + section {
 
 .vypis a {
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -499,7 +514,6 @@ main > aside section + section {
 .vypis .udaje {
   gap: 0.15rem 1rem;
   margin: 0.35rem 0 0;
-  font-size: 0.9375rem;
   line-height: 1.35;
 }
 
@@ -687,7 +701,7 @@ summary {
   padding: 0.9rem 0;
   color: var(--zelena);
   font-size: 1.1875rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -704,7 +718,8 @@ details > :last-child {
   font-size: 1.0625rem;
 }
 
-.komentare .udaj {
+/* Rok pod jménem */
+.komentare h3 + p {
   margin-bottom: 0.4rem;
 }
 

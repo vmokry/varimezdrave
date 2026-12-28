@@ -323,7 +323,7 @@ function pripravitStranku() {
       const tlacitko = prvek('button', nazev + ' ');
       tlacitko.type = 'button';
       tlacitko.setAttribute('aria-pressed', zapnuta);
-      tlacitko.append(prvek('span', String(pocet), 'udaj'));
+      tlacitko.append(String(pocet));
       tlacitko.addEventListener('click', async () => {
         vybratRubriku(adresa);
         await vypsat();
@@ -356,7 +356,7 @@ function pripravitStranku() {
     for (const [jidlo, novyDotaz, pocet] of nabidka) {
       const tlacitko = prvek('button', jidlo + ' ');
       tlacitko.type = 'button';
-      tlacitko.append(prvek('span', String(pocet), 'udaj'));
+      tlacitko.append(String(pocet));
       tlacitko.addEventListener('click', () => {
         policko.value = novyDotaz;
         znovu();
@@ -384,7 +384,7 @@ function pripravitStranku() {
       }
       text.append(udaje);
     } else {
-      text.append(prvek('p', clanek.rubrika, 'udaj'));
+      text.append(prvek('p', clanek.rubrika));
     }
 
     // Bez fotky se ukáže znak webu
