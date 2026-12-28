@@ -12,10 +12,9 @@
   font-display: swap;
 }
 
-/* The italic is stretched to 112.5% (semi-expanded) so its strokes look as heavy as the regular text */
 @font-face {
   font-family: "Alegreya Sans";
-  src: url("fonts/AlegreyaSans-Italic-wide.woff2");
+  src: url("fonts/AlegreyaSans-Italic.woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -23,7 +22,7 @@
 
 @font-face {
   font-family: "Alegreya Sans";
-  src: url("fonts/AlegreyaSans-BoldItalic-wide.woff2");
+  src: url("fonts/AlegreyaSans-BoldItalic.woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
