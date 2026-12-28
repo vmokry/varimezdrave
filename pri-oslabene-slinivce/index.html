@@ -7,15 +7,15 @@
   <title>Při oslabené slinivce · Vaříme zdravě</title>
   <meta name="description" content="Kde začít, když máte oslabenou slinivku.">
   <link rel="canonical" href="https://www.varimezdrave.cz/pri-oslabene-slinivce/">
-  <link rel="stylesheet" href="../styly.css">
-  <link rel="icon" href="../obrazky/znak.svg">
-  <script src="../hledani.js" defer></script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../images/symbol.svg">
+  <script src="../search.js" defer></script>
 </head>
 
 <body>
 
   <header>
-    <a href="../"><img src="../obrazky/logo-svetle.svg" alt="Vaříme zdravě"></a>
+    <a href="../"><img src="../images/logo-light.svg" alt="Vaříme zdravě"></a>
     <nav>
       <a href="../recepty/">Recepty</a>
       <a href="../clanky/">Články</a>
@@ -27,14 +27,14 @@
     </nav>
   </header>
 
-  <form class="hledani" role="search">
+  <form class="search" role="search">
     <input type="search" id="hledat" aria-label="Hledat recepty a články" placeholder="Hledat recepty a články" autocomplete="off">
-    <label><input type="checkbox" value="bez-lepku"> <img src="../obrazky/ikony/bez-lepku.svg" alt=""> Bez lepku</label>
-    <label><input type="checkbox" value="bez-laktozy"> <img src="../obrazky/ikony/bez-laktozy.svg" alt=""> Bez laktózy</label>
-    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../obrazky/ikony/slinivka.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
+    <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
+    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
   </form>
 
-  <section id="vysledky" aria-live="polite" hidden></section>
+  <section id="results" aria-live="polite" hidden></section>
 
 
   <main>
@@ -43,29 +43,29 @@
       <h1>Při oslabené slinivce</h1>
       <p>S oslabenou slinivkou žiji a vařím už řadu let. Co jsem se naučila, najdete ve třech článcích. Přečtěte si je v tomto pořadí a pak si vyberte z receptů.</p>
 
-      <aside class="upozorneni">
-        <img src="../obrazky/ikony/upozorneni.svg" alt="">
+      <aside class="notice">
+        <img src="../images/icons/notice.svg" alt="">
         <p><strong>Dobrý den, jsem Alemari, vlastním jménem Ing. Alena Mokrá. Vystudovala jsem makromolekulární chemii, nejsem lékařka, nutriční terapeutka ani jiná zdravotnice.</strong> Píšu tu o tom, co jsem sama vyzkoušela a co pomohlo mně. Berte to prosím jako mou osobní zkušenost, vyšetření, diagnózu ani léčbu nenahrazuje. Nejde o zdravotní službu podle zákona č. 372/2011 Sb.</p>
       </aside>
 
       <h2>Tři články na začátek</h2>
-      <ol class="vypis">
+      <ol class="listing">
         <li>
-          <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+          <img class="no-photo" src="../images/symbol.svg" alt="">
           <div>
             <a href="../neco-malo-o-slinivce/">Něco málo o slinivce</a>
             <p>Co slinivka dělá a jak se pozná zánět.</p>
           </div>
         </li>
         <li>
-          <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+          <img class="no-photo" src="../images/symbol.svg" alt="">
           <div>
             <a href="../dieta-pri-oslabene-slinivce/">Dieta při oslabené slinivce</a>
             <p>Podle čeho vybírám jídlo a co vynechávám.</p>
           </div>
         </li>
         <li>
-          <img src="../obrazky/nahledy/prubeh-zanetu-slinivky-a-rekonvalescence.jpg" alt="" width="150" height="150" loading="lazy">
+          <img src="../images/thumbnails/prubeh-zanetu-slinivky-a-rekonvalescence.jpg" alt="" width="150" height="150" loading="lazy">
           <div>
             <a href="../prubeh-zanetu-slinivky-a-rekonvalescence/">Průběh zánětu slinivky a rekonvalescence</a>
             <p>Jak se vracím k jídlu po zánětu.</p>
@@ -75,37 +75,37 @@
 
       <h2>A teď vaření</h2>
       <p>Štítek „Pro oslabenou slinivku“ má 331 receptů. Tlačítko je všechny ukáže a do políčka nahoře můžete dopsat, z čeho chcete vařit.</p>
-      <p><a class="tlacitko" href="#hledat" data-stitek="pro-oslabenou-slinivku">Najít recepty pro oslabenou slinivku</a></p>
+      <p><a class="button" href="#hledat" data-label="pro-oslabenou-slinivku">Najít recepty pro oslabenou slinivku</a></p>
     </article>
 
 
     <aside>
       <section>
         <h2>Další články</h2>
-        <ul class="vypis">
+        <ul class="listing">
           <li>
-            <img src="../obrazky/nahledy/detaily-k-slinivkove-diete.jpg" alt="" width="150" height="150" loading="lazy">
+            <img src="../images/thumbnails/detaily-k-slinivkove-diete.jpg" alt="" width="150" height="150" loading="lazy">
             <div>
               <a href="../detaily-k-slinivkove-diete/">Detaily k slinivkové dietě</a>
               <p>Slinivka</p>
             </div>
           </li>
           <li>
-            <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+            <img class="no-photo" src="../images/symbol.svg" alt="">
             <div>
               <a href="../moje-slinivkove-patalie/">Moje slinivkové patálie</a>
               <p>Slinivka</p>
             </div>
           </li>
           <li>
-            <img src="../obrazky/nahledy/bylinky-na-podporu-traveni-a-pro-slinivku.jpg" alt="" width="150" height="150" loading="lazy">
+            <img src="../images/thumbnails/bylinky-na-podporu-traveni-a-pro-slinivku.jpg" alt="" width="150" height="150" loading="lazy">
             <div>
               <a href="../bylinky-na-podporu-traveni-a-pro-slinivku/">Bylinky na podporu trávení a pro slinivku</a>
               <p>Slinivka</p>
             </div>
           </li>
           <li>
-            <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+            <img class="no-photo" src="../images/symbol.svg" alt="">
             <div>
               <a href="../jak-zit-s-nemocnou-slinivkou/">Jak žít s nemocnou slinivkou?</a>
               <p>Slinivka</p>

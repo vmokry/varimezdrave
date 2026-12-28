@@ -7,15 +7,15 @@
   <title>Poradna · Vaříme zdravě</title>
   <meta name="description" content="Osobní poradenství o zdravém vaření a změně životního stylu, v Brně i přes videohovor.">
   <link rel="canonical" href="https://www.varimezdrave.cz/poradna/">
-  <link rel="stylesheet" href="../styly.css">
-  <link rel="icon" href="../obrazky/znak.svg">
-  <script src="../hledani.js" defer></script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../images/symbol.svg">
+  <script src="../search.js" defer></script>
 </head>
 
 <body>
 
   <header>
-    <a href="../"><img src="../obrazky/logo-svetle.svg" alt="Vaříme zdravě"></a>
+    <a href="../"><img src="../images/logo-light.svg" alt="Vaříme zdravě"></a>
     <nav>
       <a href="../recepty/">Recepty</a>
       <a href="../clanky/">Články</a>
@@ -27,14 +27,14 @@
     </nav>
   </header>
 
-  <form class="hledani" role="search">
+  <form class="search" role="search">
     <input type="search" id="hledat" aria-label="Hledat recepty a články" placeholder="Hledat recepty a články" autocomplete="off">
-    <label><input type="checkbox" value="bez-lepku"> <img src="../obrazky/ikony/bez-lepku.svg" alt=""> Bez lepku</label>
-    <label><input type="checkbox" value="bez-laktozy"> <img src="../obrazky/ikony/bez-laktozy.svg" alt=""> Bez laktózy</label>
-    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../obrazky/ikony/slinivka.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
+    <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
+    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
   </form>
 
-  <section id="vysledky" aria-live="polite" hidden></section>
+  <section id="results" aria-live="polite" hidden></section>
 
 
   <main>
@@ -43,10 +43,10 @@
       <h1>Poradna Vaříme zdravě</h1>
       <p>Jestliže hledáte cestu ke zdravému vaření či řešíte zdravotní problémy související s trávením, věřím, že oceníte více než pouhé recepty a informace z článků webu <a href="../">VAŘÍME ZDRAVĚ</a>.</p>
       <p>Proto mám již od roku 2009 otevřenu též poradnu pro všechny, kteří hledají jednak pomoc, ale i pozitivní změnu životního stylu a chtějí současně začít vařit zdravěji. Všem, kteří mě potřebují a kterým mé rady a letité zkušenosti z této oblasti budou prospěšné. Tyto služby provozuji v městě Brně a též ve virtuálním prostředí přes videohovor.</p>
-      <p><a class="tlacitko" href="#cena">Cena a objednání</a></p>
+      <p><a class="button" href="#cena">Cena a objednání</a></p>
 
-      <aside class="upozorneni">
-        <img src="../obrazky/ikony/upozorneni.svg" alt="">
+      <aside class="notice">
+        <img src="../images/icons/notice.svg" alt="">
         <p><strong>Dobrý den, jsem Alemari, vlastním jménem Ing. Alena Mokrá. Vystudovala jsem makromolekulární chemii, nejsem lékařka, nutriční terapeutka ani jiná zdravotnice.</strong> Píšu tu o tom, co jsem sama vyzkoušela a co pomohlo mně. Berte to prosím jako mou osobní zkušenost, vyšetření, diagnózu ani léčbu nenahrazuje. Nejde o zdravotní službu podle zákona č. 372/2011 Sb.</p>
       </aside>
 
@@ -128,7 +128,7 @@
       <p>Veškeré služby můžete objednávat telefonicky nebo mailem, <em>přednostně v odpoledních hodinách od 16:00 do 19:00 hod.</em> Děkuji.</p>
       <p>© 2009 Poradna Vaříme zdravě – Všechna práva vyhrazena IČ: 74940741 · místo působení: 613 00 Brno, Merhautova 1075/238<br>Fyzická osoba je zapsána v Živnostenském rejstříku města Brna od 1. 9. 2009.</p>
       <figure>
-        <img src="../obrazky/recepty/kava-jasminovycaj.jpg" alt="" width="500" height="350">
+        <img src="../images/photos/kava-jasminovycaj.jpg" alt="" width="500" height="350">
       </figure>
     </article>
 
@@ -146,30 +146,30 @@
 
       <section>
         <h2>Při oslabené slinivce</h2>
-        <ul class="vypis">
+        <ul class="listing">
           <li>
-            <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+            <img class="no-photo" src="../images/symbol.svg" alt="">
             <div>
               <a href="../neco-malo-o-slinivce/">Něco málo o slinivce</a>
               <p>Slinivka</p>
             </div>
           </li>
           <li>
-            <img class="bez-fotky" src="../obrazky/znak.svg" alt="">
+            <img class="no-photo" src="../images/symbol.svg" alt="">
             <div>
               <a href="../dieta-pri-oslabene-slinivce/">Dieta při oslabené slinivce</a>
               <p>Slinivka</p>
             </div>
           </li>
           <li>
-            <img src="../obrazky/nahledy/prubeh-zanetu-slinivky-a-rekonvalescence.jpg" alt="" width="150" height="150" loading="lazy">
+            <img src="../images/thumbnails/prubeh-zanetu-slinivky-a-rekonvalescence.jpg" alt="" width="150" height="150" loading="lazy">
             <div>
               <a href="../prubeh-zanetu-slinivky-a-rekonvalescence/">Průběh zánětu slinivky a rekonvalescence</a>
               <p>Slinivka</p>
             </div>
           </li>
         </ul>
-        <p><a class="tlacitko" href="#hledat" data-stitek="pro-oslabenou-slinivku">Recepty pro oslabenou slinivku</a></p>
+        <p><a class="button" href="#hledat" data-label="pro-oslabenou-slinivku">Recepty pro oslabenou slinivku</a></p>
       </section>
     </aside>
 

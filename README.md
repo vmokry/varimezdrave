@@ -518,10 +518,10 @@ Kliknutím otevřete soubor stránky.
 | `index.html` | úvodní stránka |
 | `nazev-receptu/index.html` | jeden recept nebo článek |
 | `recepty/`, `clanky/`, `category/` | seznamy receptů a článků |
-| `styly.css` | vzhled celého webu |
-| `hledani.js` | hledání, jediný JavaScript na webu |
-| `hledani-data.json` | seznam všech receptů a článků pro hledání |
-| `obrazky/`, `pisma/` | fotky, logo, ikony a písmo |
+| `styles.css` | vzhled celého webu |
+| `search.js` | hledání, jediný JavaScript na webu |
+| `search-data.json` | seznam všech receptů a článků pro hledání |
+| `images/`, `fonts/` | fotky, logo, ikony a písmo |
 
 ## Adresy stránek
 
@@ -534,4 +534,4 @@ Složky `odkazy`, `reklama`, `podminky-pouziti` a `tag` jen přesměrovávají z
 1. Zkopírujte složku hotového receptu, třeba `jecna-buchta-s-ovocem`.
 2. Přejmenujte ji malými písmeny, bez háčků a s pomlčkami.
 3. V souboru `index.html` přepište text a fotku.
-4. Přidejte recept do seznamu v `category/recepty/` a do `hledani-data.json`.
+4. Přidejte recept do seznamu v `category/recepty/` a do `search-data.json`.
