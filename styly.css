@@ -186,12 +186,6 @@ button:hover {
   color: var(--bezova);
 }
 
-/* Drobný údaj */
-.udaj {
-  color: var(--text-slaby);
-  font-size: 0.9375rem;
-}
-
 
 /* ---------- Hlavička webu ---------- */
 
@@ -427,10 +421,6 @@ body > header a[aria-current] {
   color: white;
 }
 
-.rubriky-vysledku button[aria-pressed="true"] .udaj {
-  color: inherit;
-}
-
 
 /* ---------- Rozvržení: na telefonu pod sebou, na iPadu vedle sebe ve zlatém řezu ---------- */
 
@@ -515,7 +505,6 @@ main > aside section + section {
 .vypis .udaje {
   gap: 0.15rem 1rem;
   margin: 0.35rem 0 0;
-  font-size: 0.9375rem;
   line-height: 1.35;
 }
 
@@ -720,7 +709,8 @@ details > :last-child {
   font-size: 1.0625rem;
 }
 
-.komentare .udaj {
+/* Rok pod jménem */
+.komentare h3 + p {
   margin-bottom: 0.4rem;
 }
 
