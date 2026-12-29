@@ -316,6 +316,7 @@ function setUpPage() {
   // The row of categories above the results
   function categoryBar(found, query, selected, isSearching) {
     const bar = createElement('div', '', 'result-categories');
+    bar.tabIndex = -1;  // Firefox would stop at the scrolling bar itself with Tab, before the buttons in it
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Rubriky');
 
