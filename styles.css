@@ -148,9 +148,20 @@ a {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
   text-underline-offset: 0.2em;
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
 
-a:hover {
+/* Quiet, because links are in the middle of text: the underline gets its full strength and the text is a little darker.
+   Only with a mouse: on a touch screen it would stay after a tap. */
+@media (hover: hover) {
+  a:hover {
+    color: color-mix(in srgb, var(--brick), var(--brick-dark));
+    text-decoration-color: currentColor;
+  }
+}
+
+/* When pressed, one step darker. Nothing moves, unlike buttons. */
+a:where(:not(.button)):active {
   color: var(--brick-dark);
   text-decoration-color: currentColor;
 }
@@ -614,8 +625,16 @@ main > aside section + section {
 }
 
 /* Already opened: as dark as other links, so that it does not look disabled */
-.listing a:visited:not(:hover) {
+.listing a:visited {
   color: var(--plum);
+}
+
+@media (hover: hover) {
+  .listing a:visited:hover { color: color-mix(in srgb, var(--plum), black 13%); }
+}
+
+.listing a:visited:active {
+  color: color-mix(in srgb, var(--plum), black 26%);
 }
 
 .listing p {
