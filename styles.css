@@ -425,6 +425,7 @@ body > header a[aria-current] {
 .search label img {
   flex: none;
   width: 1.5rem;
+  max-width: none;     /* with a max-width in %, Firefox leaves the icon out of the width of the label */
   margin-right: var(--space-small);
 }
 
