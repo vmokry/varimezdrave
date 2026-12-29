@@ -456,8 +456,18 @@ body > header a[aria-current] {
   opacity: 0;
 }
 
+/* The check mark on a switched-on label or button, white like the icon next to it */
+.search label:has(:checked)::before,
+.keep-screen-on[aria-pressed="true"]::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: url("images/icons/check.svg") center / contain no-repeat;
+  filter: brightness(0) invert(1);
+}
+
 .search label:has(:checked)::before {
-  content: "✓";
   margin-right: var(--space-small);
 }
 
@@ -469,15 +479,11 @@ body > header a[aria-current] {
     position: absolute;
     top: -0.55rem;
     right: 0;
-    width: 1.2rem;
     margin: 0;
     border-radius: 50%;
-    background: var(--green-light);
-    color: var(--green-dark);
-    font-size: 0.75rem;
-    font-weight: 700;
-    line-height: 1.2rem;
-    text-align: center;
+    background-color: var(--green-light);
+    background-size: 0.85rem;
+    filter: none;
   }
 }
 
@@ -663,10 +669,6 @@ aside .listing > li > .no-photo {
 .keep-screen-on[aria-pressed="true"] {
   background: var(--green);
   color: white;
-}
-
-.keep-screen-on[aria-pressed="true"]::before {
-  content: "✓";
 }
 
 .keep-screen-on img {
