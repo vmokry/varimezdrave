@@ -399,15 +399,21 @@ body > header a[aria-current] {
   appearance: none;
 }
 
-/* One 4px border: the outline adds 2px outside and overlaps the border by 1px, so nothing moves */
-.search input[type="search"]:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: -1px;
+/* Ready to type: a darker border and a fainter hint, so that the blinking cursor stands out.
+   The transparent outline shows only in the high contrast mode of the system. */
+.search input[type="search"]:focus {
+  border-color: var(--green-dark);
+  outline: 2px solid transparent;
+}
+
+.search input:focus::placeholder {
+  opacity: 0.5;
 }
 
 .search input::placeholder {
   color: var(--text-muted);
   opacity: 1;
+  transition: opacity 0.15s;
 }
 
 /* Labels that can be switched on and off */
