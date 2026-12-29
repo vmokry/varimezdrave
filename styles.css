@@ -134,6 +134,12 @@ p, li {
   text-wrap: pretty;
 }
 
+/* An opening quotation mark hangs to the left, so that the letters line up. The indent is the width of the mark.
+   CSS can't find the first character, so the class is in the HTML (hanging-punctuation works only in Safari). */
+.hanging-quote { text-indent: -0.41em; }
+h3.hanging-quote { text-indent: -0.44em; }
+:is(h1, h2).hanging-quote { text-indent: -0.485em; }
+
 ul, ol {
   padding-left: var(--space-large);
 }
