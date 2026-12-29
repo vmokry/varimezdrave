@@ -434,8 +434,9 @@ body > header a[aria-current] {
   }
 }
 
-/* The icon is white on a green, switched-on label */
-.search label:has(:checked) img {
+/* The icon is white on a green, switched-on label or button */
+.search label:has(:checked) img,
+.keep-screen-on[aria-pressed="true"] img {
   filter: brightness(0) invert(1);
 }
 
@@ -644,6 +645,34 @@ aside .listing > li > .no-photo {
   width: 1.75rem;
 }
 
+/* Looks like the labels next to the search. Hidden where the browser can't do it, see keep-screen-on.js. */
+.keep-screen-on {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  margin-bottom: var(--space-large);
+  border: 2px solid var(--green);
+  background: var(--beige);
+  color: var(--green-dark);
+}
+
+.keep-screen-on:hover {
+  background: var(--green-light);
+}
+
+.keep-screen-on[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+
+.keep-screen-on[aria-pressed="true"]::before {
+  content: "✓";
+}
+
+.keep-screen-on img {
+  width: 1.5rem;
+}
+
 .recipe article > h2:first-child {
   margin-top: 0;
 }
@@ -731,6 +760,6 @@ body > footer p + p {
 
 @media print {
   body { background: white; font-size: 11pt; }
-  body > header, body > footer, .search, .related, .comments { display: none; }
+  body > header, body > footer, .search, .related, .comments, .keep-screen-on { display: none; }
   main { padding: 0; }
 }
