@@ -398,7 +398,7 @@ body > header a[aria-current] {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 var(--space);
+  padding: 0 0.7rem 0 0.5rem;     /* less on the left, where the round circle leaves space of its own */
   border: 2px solid var(--green);
   border-radius: var(--radius);
   background: var(--beige);
@@ -417,7 +417,6 @@ body > header a[aria-current] {
 
   .search label {
     width: min-content;
-    padding: 0 0.75rem;
     white-space: normal;
   }
 }
@@ -674,6 +673,8 @@ aside .listing > li > .no-photo {
   align-items: center;
   gap: var(--space-small);
   margin-bottom: var(--space-large);
+  padding-right: 0.7rem;
+  padding-left: 0.5rem;
   border: 2px solid var(--green);
   background: var(--beige);
   color: var(--green-dark);
