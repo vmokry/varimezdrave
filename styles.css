@@ -206,6 +206,18 @@ button:hover {
   color: white;
 }
 
+/* Lighter button that only scrolls down the same page */
+.button.scroll-down {
+  padding-right: 2.75rem;
+  background: var(--beige-dark) url("images/icons/arrow-down.svg") right 0.9rem center / 1.35rem no-repeat;
+  color: var(--brick);
+}
+
+.button.scroll-down:hover {
+  background-color: var(--beige-line);
+  color: var(--brick-dark);
+}
+
 /* Chips to choose from: categories, categories above the results and related searches */
 .categories li,
 #results button {
