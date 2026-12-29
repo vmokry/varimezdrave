@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stránka nenalezena · Vaříme zdravě</title>
+  <meta name="robots" content="noindex">
+
+  <!--
+    GitHub Pages shows this page for every address that doesn't exist, at any depth (/a/b/c/).
+    The base makes all links below start at the site root. The script is only for
+    vmokry.github.io/varimezdrave/ and can be deleted once the site runs on its own domain.
+  -->
+  <base href="/">
+  <script>
+    if (location.pathname.startsWith('/varimezdrave/')) document.querySelector('base').href = '/varimezdrave/';
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/symbol.svg">
+  <script src="search.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <a href="./"><img src="images/logo-light.svg" alt="Vaříme zdravě"></a>
+    <nav>
+      <a href="recepty/">Recepty</a>
+      <a href="clanky/">Články</a>
+      <a href="pri-oslabene-slinivce/">Při oslabené slinivce</a>
+      <a href="poradna/">Poradna</a>
+      <a href="besedy-a-prednasky/">Besedy</a>
+      <a href="o-webu-varime-zdrave/">O webu</a>
+      <a href="kontakt/">Kontakt</a>
+    </nav>
+  </header>
+
+  <form class="search" role="search">
+    <input type="search" id="hledat" aria-label="Hledat recepty a články" placeholder="Hledat recepty a články" autocomplete="off">
+    <label><input type="checkbox" value="bez-lepku"> <img src="images/icons/gluten-free.svg" alt=""> Bez lepku</label>
+    <label><input type="checkbox" value="bez-laktozy"> <img src="images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
+    <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+  </form>
+
+  <section id="results" aria-live="polite" hidden></section>
+
+
+  <main>
+
+    <article>
+      <h1>Tahle stránka tu není</h1>
+      <p>Odkaz je možná starý, nebo je v&nbsp;adrese překlep. Zkuste recept nebo článek najít v&nbsp;hledání nahoře. Třeba
+        <a href="#hledat" data-search="červená řepa">červená řepa</a>,
+        <a href="#hledat" data-search="jáhly">jáhly</a>
+        nebo <a href="#hledat" data-search="kvásek">kvásek</a>.</p>
+      <p>Můžete si také projít <a href="recepty/">všechny recepty</a> a&nbsp;<a href="clanky/">články</a>, nebo začít na <a href="./">úvodní stránce</a>.</p>
+
+      <section>
+        <h2>Oblíbené recepty</h2>
+        <ul class="listing random-three">
+          <li>
+            <img src="images/thumbnails/kvaskovy-zitny-celozrnny-chleb.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="kvaskovy-zitny-celozrnny-chleb/">Kváskový žitný celozrnný chléb</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">2 bochníčky a 2–3 dalamánky</li>
+                <li><img src="images/icons/waiting.svg" alt="">Kynutí přes noc a další den</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení 110–120 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 200 °C, pak 180 °C a 160 °C</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/bulgur-se-zeleninou.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="bulgur-se-zeleninou/">Bulgur se zeleninou</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">2 porce</li>
+                <li><img src="images/icons/cooking.svg" alt="">Vaření bulguru asi 20 minut</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/medovy-piskot-s-jahodami.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="medovy-piskot-s-jahodami/">Medový piškot s jahodami</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">1 větší dortová forma (průměr 26 cm)</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení asi 45–50 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 170–200 °C</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/makove-mleko.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="makove-mleko/">Makové „mléko“</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">3 sklenice</li>
+                <li><img src="images/icons/waiting.svg" alt="">Namáčení 2–3 hodiny</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/ovocne-knedliky-z-pohanky.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="ovocne-knedliky-z-pohanky/">Ovocné knedlíky z pohanky</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">4 porce</li>
+                <li><img src="images/icons/cooking.svg" alt="">Vaření asi 7–8 minut</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/kvaskovy-chleb-se-srdicky.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="kvaskovy-chleb-se-srdicky/">Kváskový chléb se srdíčky</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">1 hranatý bochník, asi 1 kg, forma 20 × 20 cm</li>
+                <li><img src="images/icons/waiting.svg" alt="">Kynutí asi 6 hodin</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení 60–75 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 190–200 °C, pak 160–180 °C</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/fermentovana-ovesna-kase.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="fermentovana-ovesna-kase/">Fermentovaná ovesná kaše</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">2 malé porce nebo 1 pro dospělého</li>
+                <li><img src="images/icons/waiting.svg" alt="">Namáčení 8–12 hodin</li>
+                <li><img src="images/icons/cooking.svg" alt="">Vaření asi 1 minutu</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/celozrnne-hrnkove-knedliky.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="celozrnne-hrnkove-knedliky/">Celozrnné hrnkové knedlíky</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">3 hrnky = 3 porce pro dospělé</li>
+                <li><img src="images/icons/cooking.svg" alt="">Vaření asi 35 minut</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/rychly-kvaskovy-boruvkovy-tac.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="rychly-kvaskovy-boruvkovy-tac/">Rychlý kváskový borůvkový táč</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">1 menší plech 20 × 20 cm, asi 9 řezů</li>
+                <li><img src="images/icons/waiting.svg" alt="">Kynutí několik hodin</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení 40–50 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 200 °C, pak 175 °C a 150 °C</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/medove-pernicky.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="medove-pernicky/">Medové perníčky</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">1 plech perníčků</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení asi 9–12 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 200 °C, pak zmírnit</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/psenicno-zitne-kvaskove-chlebanky.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="psenicno-zitne-kvaskove-chlebanky/">Pšenično-žitné kváskové chlebánky</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">18 chlebánků</li>
+                <li><img src="images/icons/waiting.svg" alt="">Kynutí přes noc a další den</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení 45–50 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 170–180 °C</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/jablecne-rezy-se-zazvorem.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="jablecne-rezy-se-zazvorem/">Jablečné řezy se zázvorem</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">1 plech asi 24 × 35 cm</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení asi 45–50 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 200 °C, pak asi 180 °C</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/tvarohove-knedliky-s-boruvkami.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="tvarohove-knedliky-s-boruvkami/">Tvarohové knedlíky s borůvkami</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">3 porce</li>
+                <li><img src="images/icons/cooking.svg" alt="">Vaření asi 11 minut</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/okarove-zakusky.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="okarove-zakusky/">Okarové zákusky</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">Dortová forma o průměru 26 cm nebo plech asi 35 × 20 cm</li>
+                <li><img src="images/icons/time.svg" alt="">Pečení asi 50 minut</li>
+                <li><img src="images/icons/oven.svg" alt="">Trouba 180–190 °C</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img src="images/thumbnails/ryzovy-puding-s-kokosem.jpg" alt="" width="150" height="150" loading="lazy">
+            <div>
+              <a href="ryzovy-puding-s-kokosem/">Rýžový puding s kokosem</a>
+              <ul class="facts">
+                <li><img src="images/icons/servings.svg" alt="">2 porce</li>
+                <li><img src="images/icons/cooking.svg" alt="">Vaření 2 minuty</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <script src="random-recipes.js"></script>
+      </section>
+    </article>
+
+  </main>
+
+
+  <footer>
+    <p>Recepty a články vycházejí z vlastních zkušeností autorky a nenahrazují radu lékaře.</p>
+    <p>Autorka: Alemari (Alena Mokrá).</p>
+    <p><a href="kontakt/#provozovatel">Údaje o provozovateli</a></p>
+  </footer>
+
+</body>
+
+</html>
