@@ -393,16 +393,20 @@ body > header a[aria-current] {
   padding: 0 1rem 0 3.1rem;
   border: 2px solid var(--green);
   border-radius: var(--radius);
-  background: white url("images/icons/search.svg") 0.8rem center / 1.6rem no-repeat;
+  /* The black icon is for focus. Size 0 hides it but loads it in advance. */
+  background: white 0.8rem center no-repeat;
+  background-image: url("images/icons/search.svg"), url("images/icons/search-black.svg");
+  background-size: 1.6rem, 0;
   color: var(--text);
   font: inherit;
   appearance: none;
 }
 
-/* Ready to type: a darker border and a fainter hint, so that the blinking cursor stands out.
+/* Ready to type: a black border and icon and a fainter hint, so that the blinking cursor stands out.
    The transparent outline shows only in the high contrast mode of the system. */
 .search input[type="search"]:focus {
-  border-color: var(--green-dark);
+  border-color: black;
+  background-size: 0, 1.6rem;
   outline: 2px solid transparent;
 }
 
