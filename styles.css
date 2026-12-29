@@ -596,6 +596,11 @@ main > aside section + section {
   padding-top: 0;
 }
 
+/* Oblíbené recepty: only 3 are visible, favorites.js picks them at random */
+.favorites > li:nth-child(n+4) {
+  display: none;
+}
+
 /* The photo is smaller in a narrow column */
 aside .listing > li {
   grid-template-columns: 4.5rem 1fr;

@@ -519,7 +519,8 @@ Kliknutím otevřete soubor stránky.
 | `nazev-receptu/index.html` | jeden recept nebo článek |
 | `recepty/`, `clanky/`, `category/` | seznamy receptů a článků |
 | `styles.css` | vzhled celého webu |
-| `search.js` | hledání, jediný JavaScript na webu |
+| `search.js` | hledání |
+| `favorites.js` | tři náhodné oblíbené recepty na úvodu a na stránce Recepty |
 | `search-data.json` | seznam všech receptů a článků pro hledání |
 | `images/`, `fonts/` | fotky, logo, ikony a písmo |
 
