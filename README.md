@@ -520,7 +520,7 @@ Kliknutím otevřete soubor stránky.
 | `recepty/`, `clanky/`, `category/` | seznamy receptů a článků |
 | `styles.css` | vzhled celého webu |
 | `search.js` | hledání |
-| `favorites.js` | tři náhodné oblíbené recepty na úvodu a na stránce Recepty |
+| `random-recipes.js` | tři náhodné recepty v seznamech Oblíbené recepty a Podobné recepty |
 | `search-data.json` | seznam všech receptů a článků pro hledání |
 | `images/`, `fonts/` | fotky, logo, ikony a písmo |
 
