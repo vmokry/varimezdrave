@@ -167,9 +167,12 @@ a:where(:not(.button)):active {
   text-decoration-color: currentColor;
 }
 
-:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 3px;
+/* Black means "focus is here", the same as in the search field. Mostly seen when moving with the keyboard. */
+:focus-visible,
+.search label:has(:focus-visible),
+.categories a:focus-visible::after {
+  outline: 2px solid black;
+  outline-offset: 2px;
 }
 
 img {
@@ -264,11 +267,6 @@ button {
 /* The keyboard focus goes around the whole chip */
 .categories a:focus-visible {
   outline: 0;
-}
-
-.categories a:focus-visible::after {
-  outline: 3px solid var(--green);
-  outline-offset: 3px;
 }
 
 
@@ -489,11 +487,6 @@ body > header a[aria-current] {
 .search label:has(:checked) {
   background: var(--green);
   color: white;
-}
-
-.search label:has(:focus-visible) {
-  outline: 3px solid var(--green);
-  outline-offset: 2px;
 }
 
 .search input[type="checkbox"] {
