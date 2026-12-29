@@ -393,6 +393,11 @@ body > header a[aria-current] {
   opacity: 1;
 }
 
+/* All on one line only where all three labels fit next to the search */
+@media (min-width: 56rem) {
+  .search input[type="search"] { flex: 1 1 12rem; }
+}
+
 /* Labels that can be switched on and off */
 .search label {
   display: flex;
@@ -443,7 +448,6 @@ body > header a[aria-current] {
 .search label:has(:checked) {
   background: var(--green);
   color: white;
-  font-weight: 700;
 }
 
 .search label:has(:focus-visible) {
@@ -456,35 +460,40 @@ body > header a[aria-current] {
   opacity: 0;
 }
 
-/* The check mark on a switched-on label or button, white like the icon next to it */
-.search label:has(:checked)::before,
-.keep-screen-on[aria-pressed="true"]::before {
+/* A circle on labels and buttons that switch on and off: empty when off, with a check mark when on.
+   It is always there so that the size does not change. */
+.search label::before,
+.keep-screen-on::before {
   content: "";
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  background: url("images/icons/check.svg") center / contain no-repeat;
-  filter: brightness(0) invert(1);
+  box-sizing: border-box;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: white center / 1rem no-repeat;
 }
 
-.search label:has(:checked)::before {
+.search label:has(:checked)::before,
+.keep-screen-on[aria-pressed="true"]::before {
+  border-color: white;
+  background-image: url("images/icons/check.svg");
+}
+
+.search label::before {
   margin-right: var(--space-small);
 }
 
-/* On a phone the check mark sits in the corner so that the labels stay on one line */
+/* On a phone the circle and the icon are side by side above the text */
 @media (max-width: 43.99rem) {
-  .search label:has(:checked) { font-weight: 400; }
-
-  .search label:has(:checked)::before {
+  .search label::before {
     position: absolute;
-    top: -0.55rem;
-    right: 0;
+    top: 0.45rem;
+    left: calc(50% - 1.65rem);
     margin: 0;
-    border-radius: 50%;
-    background-color: var(--green-light);
-    background-size: 0.85rem;
-    filter: none;
   }
+
+  .search label img { margin-left: 1.8rem; }
 }
 
 #results {
@@ -544,8 +553,6 @@ main > aside section + section {
   main > aside {
     margin-top: 0;
   }
-
-  .search input[type="search"] { flex: 1 1 12rem; }
 }
 
 
