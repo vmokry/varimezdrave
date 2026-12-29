@@ -393,11 +393,6 @@ body > header a[aria-current] {
   opacity: 1;
 }
 
-/* All on one line only where all three labels fit next to the search */
-@media (min-width: 56rem) {
-  .search input[type="search"] { flex: 1 1 12rem; }
-}
-
 /* Labels that can be switched on and off */
 .search label {
   display: flex;
@@ -411,6 +406,20 @@ body > header a[aria-current] {
   line-height: 1.15;
   white-space: nowrap;
   cursor: pointer;
+}
+
+/* The search and all three labels in one row, the labels with two lines of text to leave more room for the search */
+@media (min-width: 50rem) {
+  .search input[type="search"] {
+    flex: 1 1 12rem;
+    height: 3.75rem;
+  }
+
+  .search label {
+    width: min-content;
+    padding: 0 0.75rem;
+    white-space: normal;
+  }
 }
 
 /* Same icons as in recipes */
@@ -471,13 +480,14 @@ body > header a[aria-current] {
   height: 1.4rem;
   border: 2px solid var(--green);
   border-radius: 50%;
-  background: white center / 1rem no-repeat;
+  /* Size 0 hides the check mark but loads it in advance, so that it shows right after the first click */
+  background: white url("images/icons/check.svg") center / 0 no-repeat;
 }
 
 .search label:has(:checked)::before,
 .keep-screen-on[aria-pressed="true"]::before {
   border-color: white;
-  background-image: url("images/icons/check.svg");
+  background-size: 1rem;
 }
 
 .search label::before {
