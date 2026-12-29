@@ -497,4 +497,8 @@ function setUpPage() {
   }));
 }
 
-if (typeof document !== 'undefined') setUpPage();
+if (typeof document !== 'undefined') {
+  setUpPage();
+  // Safari on iPhone and iPad shows :active (a pressed button) only on pages that listen to touches
+  document.addEventListener('touchstart', () => {}, { passive: true });
+}

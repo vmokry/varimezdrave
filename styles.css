@@ -194,17 +194,8 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: var(--green-dark);
-}
-
 .button {
   background: var(--brick);
-}
-
-.button:hover {
-  background: var(--brick-dark);
-  color: white;
 }
 
 /* Lighter button that only scrolls down the same page */
@@ -212,11 +203,6 @@ button:hover {
   padding-right: 2.75rem;
   background: var(--beige-dark) url("images/icons/arrow-down.svg") right 0.9rem center / 1.35rem no-repeat;
   color: var(--brick);
-}
-
-.button.scroll-down:hover {
-  background-color: var(--beige-line);
-  color: var(--brick-dark);
 }
 
 /* Chips to choose from: categories, categories above the results and related searches */
@@ -229,7 +215,6 @@ button:hover {
   font-weight: 400;
 }
 
-#results button:hover,
 .categories li:has([aria-current]) {
   background: var(--green-light);
 }
@@ -386,6 +371,12 @@ body > header a[aria-current] {
   color: var(--text);
   font: inherit;
   appearance: none;
+}
+
+/* One 4px border: the outline adds 2px outside and overlaps the border by 1px, so nothing moves */
+.search input[type="search"]:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -1px;
 }
 
 .search input::placeholder {
@@ -686,10 +677,6 @@ aside .listing > li > .no-photo {
   color: var(--green-dark);
 }
 
-.keep-screen-on:hover {
-  background: var(--green-light);
-}
-
 .keep-screen-on[aria-pressed="true"] {
   background: var(--green);
   color: white;
@@ -720,6 +707,46 @@ aside .listing > li > .no-photo {
     margin: 0;
     overflow-y: auto;
   }
+}
+
+
+/* ---------- Buttons, labels and chips under the mouse and when pressed ---------- */
+
+/* Only with a mouse: on a touch screen the color would stay after a tap */
+@media (hover: hover) {
+  button:hover,
+  #results button[aria-pressed="true"]:hover,
+  .search label:has(:checked):hover,
+  .keep-screen-on[aria-pressed="true"]:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+
+  .button:hover {
+    background: var(--brick-dark);
+    color: white;
+  }
+
+  .button.scroll-down:hover {
+    background-color: var(--beige-line);
+    color: var(--brick-dark);
+  }
+
+  /* The light ones turn light green, so that they don't look switched on */
+  .search label:hover,
+  .keep-screen-on:hover,
+  .categories li:hover,
+  #results button:hover {
+    background: var(--green-light);
+  }
+}
+
+.button:active,
+button:active,
+.search label:active,
+.categories li:active {
+  position: relative;
+  top: 2px;
 }
 
 
