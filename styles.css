@@ -653,6 +653,10 @@ details {
   border-bottom: var(--border);
 }
 
+details:not(:last-child) {
+  margin-bottom: var(--space-section);
+}
+
 summary {
   padding: var(--space) 0;
   color: var(--green);
