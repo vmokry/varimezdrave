@@ -341,14 +341,37 @@ figcaption.info {
 /* ---------- Site header ---------- */
 
 /* White logo on a green tablecloth. The photo blends softly with the background color. */
+body > header {
+  display: grid;
+}
+
+body > header::before,
 body > header > a {
-  display: flex;
-  align-items: center;
+  grid-area: 1 / 1;
+}
+
+body > header::before {
+  content: "";
+  box-sizing: border-box;
   height: 9.25rem;
-  padding: 0 var(--page-margin);
   background: #315620 url("images/tablecloth.jpg") 50% 24% / cover;
   background-blend-mode: soft-light;
   border-bottom: 0.3rem solid var(--carrot);
+}
+
+/* Only the logo and a bit of space around it is a link, not the whole tablecloth */
+body > header > a {
+  --around: 0.875rem;
+  place-self: center start;
+  margin: 0 calc(var(--page-margin) - var(--around)) 0.3rem;
+  padding: var(--around);
+}
+
+/* Light, because carrot would be hard to see on the tablecloth */
+body > header > a:focus-visible {
+  border-radius: var(--radius);
+  outline-color: var(--beige);
+  outline-offset: 0;
 }
 
 /* The shadow follows the shape of the logo */
@@ -359,16 +382,10 @@ body > header > a img {
 }
 
 @media (max-width: 43.99rem) {
-  body > header > a {
+  body > header::before {
     height: 8.25rem;
     background-size: 44rem auto;
   }
-}
-
-body > header > a:focus-visible {
-  outline-offset: -6px;
-  outline-color: var(--beige);
-  animation: none;
 }
 
 body > header nav {
