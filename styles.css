@@ -58,6 +58,7 @@
   --brick: #a63a1e;              /* links */
   --brick-dark: #7d2912;
   --plum: #7a3b5e;               /* links in listings that the reader has already opened */
+  --focus: #d4551c;              /* carrot, a bit darker to be easy to see: element with focus. Also in search-focus.svg */
   --sage: #e6ebda;               /* info box */
   --text: #2c2a24;
   --text-muted: #655e4e;
@@ -167,12 +168,30 @@ a:where(:not(.button)):active {
   text-decoration-color: currentColor;
 }
 
-/* Black means "focus is here", the same as in the search field. Mostly seen when moving with the keyboard. */
+/* Carrot means "focus is here", the same as in the search field. Mostly seen when moving with the keyboard. */
 :focus-visible,
 .search label:has(:focus-visible),
 .categories a:focus-visible::after {
-  outline: 2px solid black;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* The ring closes in on the element, which makes it easier to follow while pressing Tab */
+@media (prefers-reduced-motion: no-preference) {
+  :focus-visible,
+  .search label:has(:focus-visible),
+  .categories a:focus-visible::after {
+    animation: focus-ring 0.15s ease-out;
+  }
+}
+
+@keyframes focus-ring {
+  from { outline-offset: 7px; }
+}
+
+/* The ring follows the corners of the element, links have none of their own */
+a:where(:not(.button)):focus-visible {
+  border-radius: calc(var(--radius) / 2);
 }
 
 img {
@@ -349,6 +368,7 @@ body > header > a img {
 body > header > a:focus-visible {
   outline-offset: -6px;
   outline-color: var(--beige);
+  animation: none;
 }
 
 body > header nav {
@@ -361,7 +381,15 @@ body > header nav {
 }
 
 body > header nav a {
-  padding: 0.35rem 0;
+  position: relative;
+  margin: 0.35rem 0;
+}
+
+/* A bigger area for a finger, but the focus ring stays close to the text */
+body > header nav a::after {
+  content: "";
+  position: absolute;
+  inset: -0.35rem 0;
 }
 
 /* The page we are on */
@@ -391,19 +419,19 @@ body > header a[aria-current] {
   padding: 0 1rem 0 3.1rem;
   border: 2px solid var(--green);
   border-radius: var(--radius);
-  /* The black icon is for focus. Size 0 hides it but loads it in advance. */
+  /* The second icon is for focus. Size 0 hides it but loads it in advance. */
   background: white 0.8rem center no-repeat;
-  background-image: url("images/icons/search.svg"), url("images/icons/search-black.svg");
+  background-image: url("images/icons/search.svg"), url("images/icons/search-focus.svg");
   background-size: 1.6rem, 0;
   color: var(--text);
   font: inherit;
   appearance: none;
 }
 
-/* Ready to type: a black border and icon and a fainter hint, so that the blinking cursor stands out.
+/* Ready to type: a carrot border and icon and a fainter hint, so that the blinking cursor stands out.
    The transparent outline shows only in the high contrast mode of the system. */
 .search input[type="search"]:focus {
-  border-color: black;
+  border-color: var(--focus);
   background-size: 0, 1.6rem;
   outline: 2px solid transparent;
 }
@@ -623,9 +651,10 @@ main > aside section + section {
   opacity: 0.55;
 }
 
+/* A block, so that a title on two lines has one focus ring */
 .listing a {
+  display: inline-block;
   font-weight: 700;
-  line-height: 1.3;
 }
 
 /* Already opened: as dark as other links, so that it does not look disabled */
