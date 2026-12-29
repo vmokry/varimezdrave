@@ -602,8 +602,8 @@ main > aside section + section {
   padding-top: 0;
 }
 
-/* Oblíbené recepty: only 3 are visible, favorites.js picks them at random */
-.favorites > li:nth-child(n+4) {
+/* Oblíbené and Podobné recepty: only 3 are visible, random-recipes.js picks them */
+.random-three > li:nth-child(n+4) {
   display: none;
 }
 
