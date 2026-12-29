@@ -147,6 +147,7 @@ a {
   color: var(--brick);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-decoration-thickness: 1px;     /* without it, Firefox draws a hairline on a retina screen */
   text-underline-offset: 0.2em;
   transition: color 0.15s, text-decoration-color 0.15s;
 }
