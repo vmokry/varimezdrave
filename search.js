@@ -309,7 +309,7 @@ function setUpPage() {
   const selectedCategory = () => location.hash.match(/^#rubrika-([a-z-]+)$/)?.[1];
 
   const selectCategory = category => {
-    history.replaceState(history.state, '', category ? '#rubrika-' + category : location.pathname + location.search);
+    history.replaceState(history.state, '', location.pathname + location.search + (category ? '#rubrika-' + category : ''));
     refresh();
   };
 
