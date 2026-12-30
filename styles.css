@@ -886,7 +886,8 @@ aside .listing > li > .no-photo {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-large);
+  flex-wrap: wrap;                   /* on a tablet held upright the switch may not fit next to the heading */
+  gap: var(--space-small) var(--space-large);
   margin-bottom: var(--space-small);
 }
 
@@ -914,6 +915,7 @@ aside .listing > li > .no-photo {
 .ingredients li {
   position: relative;
   z-index: 0;
+  text-wrap: wrap;     /* with pretty, Chromium breaks lines in other places once the checkbox is there */
 }
 
 .ingredients li:has(> label)::marker {
