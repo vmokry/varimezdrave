@@ -3,10 +3,11 @@
   Nothing is stored: the switch is off again on the next page.
 */
 
-// The ingredients are a plain list. The switch next to their heading adds a checkbox to each of them.
+// The ingredients look like a plain list. The switch next to their heading shows a checkbox at each of them.
 {
-  const heading = document.querySelector(".ingredients h2");
-  const items = document.querySelectorAll(".ingredients li");
+  const panel = document.querySelector(".ingredients");
+  const heading = panel.querySelector("h2");
+  const checkboxes = [];
   const row = document.createElement("div");
   const button = document.createElement("button");
   row.className = "ingredients-heading";
@@ -17,26 +18,26 @@
   heading.before(row);
   row.append(heading, button);
 
-  // The text moves into a label with the checkbox. An open explanation (glossary.js) stays outside of it.
-  const addCheckbox = item => {
+  // The checkboxes are there from the start, only hidden. The switch changes nothing in the layout, so the text can't move.
+  for (const item of panel.querySelectorAll("li")) {
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
     const text = document.createElement("span");
     checkbox.type = "checkbox";
-    text.append(...[...item.childNodes].filter(node => !node.matches?.(".term-note")));
+    checkbox.disabled = true;
+    text.append(...item.childNodes);
     label.append(checkbox, text);
-    item.prepend(label);
-  };
-
-  const removeCheckbox = item => {
-    const label = item.querySelector("label");
-    label.replaceWith(...label.querySelector("span").childNodes);
-  };
+    item.append(label);
+    checkboxes.push(checkbox);
+  }
 
   button.addEventListener("click", () => {
-    const on = button.getAttribute("aria-pressed") !== "true";
+    const on = panel.classList.toggle("ticking");
     button.setAttribute("aria-pressed", on);
-    items.forEach(on ? addCheckbox : removeCheckbox);
+    for (const checkbox of checkboxes) {
+      checkbox.disabled = !on;
+      checkbox.checked = false;
+    }
   });
 }
 
