@@ -59,7 +59,7 @@
   --brick-dark: #7d2912;
   --plum: #7a3b5e;               /* links in listings that the reader has already opened */
   --focus: #d4551c;              /* carrot, a bit darker to be easy to see: element with focus. Also in search-focus.svg */
-  --sage: #e6ebda;               /* info box */
+  --sage: #e6ebda;               /* author's note */
   --text: #2c2a24;
   --text-muted: #655e4e;
 
@@ -295,10 +295,10 @@ button {
 }
 
 
-/* ---------- Boxes: ingredients, information and notices ---------- */
+/* ---------- Boxes: ingredients, author's notes and notices ---------- */
 
 .ingredients,
-.info,
+.author-note,
 .notice {
   margin: var(--space-large) 0;
   padding: var(--space);
@@ -310,16 +310,16 @@ button {
   background: var(--beige-dark);
 }
 
-/* Caption attached to a photo */
-figcaption.info {
-  margin: var(--space) 0 0;
+/* The author's experience and advice, usually right below the photo */
+.author-note {
+  margin: var(--space) 0;
 }
 
-:is(.ingredients, .info, .notice) > :first-child {
+:is(.ingredients, .author-note, .notice) > :first-child {
   margin-top: 0;
 }
 
-:is(.ingredients, .info, .notice) > :last-child {
+:is(.ingredients, .author-note, .notice) > :last-child {
   margin-bottom: 0;
 }
 
