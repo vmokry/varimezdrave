@@ -899,7 +899,7 @@ aside .listing > li > .no-photo {
   position: relative;
   flex: none;
   min-height: 2.25rem;
-  margin: -0.2rem 0;
+  margin: -3px 0;
   padding: 0 0.6rem 0 1rem;
 }
 
@@ -910,19 +910,22 @@ aside .listing > li > .no-photo {
   inset: -0.35rem -0.35rem -0.35rem -1rem;
 }
 
-/* Ingredients that can be ticked off. The text and an open explanation must not move, not even by a pixel. So the label stays
-   part of the line, the bullet is only made invisible, and the circle lies over it without taking any space. */
+/* Ingredients that can be ticked off. The text and an open explanation must not move, not even by a pixel. So the label is
+   part of the line, and the circle lies over the bullet without taking any space. The switch only changes what is visible.
+   Whole pixels, the same as with the underline of links: Firefox rounds fractions of a pixel differently for each row. */
 .ingredients li {
   position: relative;
   z-index: 0;
+  margin-bottom: round(0.4rem, 1px);
+  line-height: round(1.6em, 1px);
   text-wrap: wrap;     /* with pretty, Chromium breaks lines in other places once the checkbox is there */
 }
 
-.ingredients li:has(> label)::marker {
+.ticking li::marker {
   color: transparent;
 }
 
-.ingredients label {
+.ticking label {
   cursor: pointer;
 }
 
@@ -937,21 +940,30 @@ aside .listing > li > .no-photo {
 .ingredients input {
   appearance: none;
   position: absolute;
-  top: 0.25rem;
+  top: 4px;
   left: calc(-1 * var(--space-large));
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 19px;
+  height: 19px;
   margin: 0;
   cursor: pointer;
 }
 
+.ingredients:not(.ticking) input {
+  visibility: hidden;
+}
+
 .ingredients input:checked {
-  background-size: 0.85rem;
+  background-size: 14px;
+}
+
+/* Ticked off: fainter, but still readable for another look at the amount. A color, because opacity could move the text. */
+.ingredients label:has(:checked) :is(span, a.term) {
+  color: color-mix(in srgb, var(--text-muted) 78%, var(--beige-dark));
 }
 
 .ingredients label:has(:checked) > span {
-  color: var(--text-muted);
   text-decoration: line-through;
+  text-decoration-thickness: 1px;
 }
 
 /* Tips picked from the author's replies to readers */
@@ -1035,6 +1047,7 @@ a.term[aria-expanded="true"]::after {
 
 .ingredients .term-note {
   margin: 0.25rem 0 var(--space-small);
+  padding: 10px 0.75rem;     /* whole pixels, see Ingredients that can be ticked off */
 }
 
 .term-note p {
@@ -1179,8 +1192,8 @@ body > footer p + p {
   /* Ingredients in two columns, with bullets instead of the circles */
   .recipe > .ingredients { position: static; clear: both; max-height: none; margin: 0.3cm 0; padding: 0.3cm 0.4cm; columns: 2; overflow: visible; }
   .recipe > .ingredients :is(h2, h3) { break-after: avoid; }
-  .recipe > .ingredients li { margin: 0; list-style: disc; break-inside: avoid; }
-  .ingredients li:has(> label)::marker { color: var(--carrot); }
-  .ingredients label:has(:checked) > span { color: inherit; text-decoration: none; }
+  .recipe > .ingredients li { margin: 0; line-height: inherit; list-style: disc; break-inside: avoid; }
+  .ticking li::marker { color: var(--carrot); }
+  .ingredients label:has(:checked) :is(span, a.term) { color: inherit; text-decoration: none; }
   .ingredients input { display: none; }
 }
