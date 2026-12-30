@@ -581,12 +581,12 @@ body > header a[aria-current] {
 
 .search label:has(:checked)::before,
 .keep-screen-on[aria-pressed="true"]::before {
-  border-color: white;
   background-size: 1rem;
 }
 
 /* The circle sits in the middle of the left border, half of it outside, to leave more room for the search */
-.search label::before {
+.search label::before,
+.keep-screen-on::before {
   position: absolute;
   top: calc(50% - 0.7rem);
   left: calc(-0.7rem - 1px);
@@ -595,8 +595,6 @@ body > header a[aria-current] {
 @media (min-width: 44rem) {
   .search { column-gap: 0.1rem; }
   .search label { margin-left: 0.7rem; }     /* for the half outside */
-
-  .search label:has(:checked)::before { border-color: var(--green); }
 }
 
 /* On a tablet the border of the first label in a row lines up with the search above it, its circle is in the page margin */
@@ -611,6 +609,8 @@ body > header a[aria-current] {
     top: 0.45rem;
     left: calc(50% - 1.65rem);
   }
+
+  .search label:has(:checked)::before { border-color: white; }
 
   .search label img { margin-left: 1.8rem; }
 }
@@ -861,7 +861,12 @@ aside .listing > li > .no-photo {
   width: 1.5rem;
 }
 
-/* Hidden where the browser can't do it, see keep-screen-on.js */
+/* Hidden where the browser can't do it, see keep-screen-on.js. Its circle is half outside, in the page margin. */
+.recipe-actions .keep-screen-on {
+  position: relative;
+  padding-left: 1rem;
+}
+
 .recipe-actions .keep-screen-on[aria-pressed="true"] {
   background: var(--green);
   color: white;
