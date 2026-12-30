@@ -388,8 +388,7 @@ function setUpPage() {
       button.append(String(count));
       button.addEventListener('click', () => {
         input.value = newQuery;
-        refresh();
-        form.scrollIntoView();
+        refreshAndScroll();
       });
       bar.append(button);
     }
@@ -486,7 +485,13 @@ function setUpPage() {
     results.append(...related);
   }
 
-  const refresh = () => { visibleCount = RESULTS_PER_PAGE; render(); };
+  const refresh = () => { visibleCount = RESULTS_PER_PAGE; return render(); };
+
+  // For links that start a search. The page is too short to scroll all the way to the search bar until the results are in it.
+  const refreshAndScroll = async () => {
+    await refresh();
+    form.scrollIntoView();
+  };
 
   input.addEventListener('focus', () => loadData().catch(() => { data = undefined; }));
   form.addEventListener('input', refresh);
@@ -515,7 +520,7 @@ function setUpPage() {
     event.preventDefault();
     rememberSearch();
     location.hash = 'rubrika-' + toSlug(link.textContent);
-    form.scrollIntoView();
+    refreshAndScroll();
   }));
 
   // Links on the page that search right away: data-label switches a label on, data-search fills in a word
@@ -524,8 +529,7 @@ function setUpPage() {
     const { label, search } = link.dataset;
     if (label) checkboxes.find(p => p.value === label).checked = true;
     if (search) input.value = search;
-    refresh();
-    form.scrollIntoView();
+    refreshAndScroll();
   }));
 }
 
