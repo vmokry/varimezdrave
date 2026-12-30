@@ -95,6 +95,11 @@
   display: none !important;
 }
 
+/* Space above the place on the page that a link leads to, for example clanky/#navody */
+html {
+  scroll-padding-top: var(--space-large);
+}
+
 body {
   margin: 0;
   background: var(--beige);
@@ -428,6 +433,7 @@ body > header a[aria-current] {
 .search {
   display: flex;
   flex-wrap: wrap;
+  scroll-margin-top: calc(-1 * var(--space-large));  /* the bar itself goes right to the top edge, without the space */
   gap: var(--space-small);
   padding: var(--space) var(--page-margin);
   background: var(--beige-dark);
