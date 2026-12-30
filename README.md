@@ -8,8 +8,7 @@ Kliknutím otevřete soubor stránky.
 
 ### Hlavní stránky
 
-- [Úvod](index.html)
-- [Recepty](recepty/index.html)
+- [Recepty (úvodní stránka)](index.html)
 - [Články](clanky/index.html)
 - [Při oslabené slinivce](pri-oslabene-slinivce/index.html)
 - [Poradna Vaříme zdravě](poradna/index.html)
@@ -517,9 +516,9 @@ Kliknutím otevřete soubor stránky.
 
 | Soubor nebo složka | Co v ní je |
 | --- | --- |
-| `index.html` | úvodní stránka |
+| `index.html` | úvodní stránka s recepty |
 | `nazev-receptu/index.html` | jeden recept nebo článek |
-| `recepty/`, `clanky/`, `category/` | seznamy receptů a článků |
+| `clanky/`, `category/` | seznamy receptů a článků |
 | `styles.css` | vzhled celého webu |
 | `search.js` | hledání |
 | `recipe.js` | přepínač „Odškrtávat“ u ingrediencí a tlačítka „Vytisknout“ a „Poslat“ u receptů |
@@ -534,7 +533,7 @@ Kliknutím otevřete soubor stránky.
 
 Název složky je adresa stránky. Složka `makove-mleko` má adresu `varimezdrave.cz/makove-mleko/`, stejnou jako na původním webu. Proto se složky **nesmí přejmenovat**, jinak přestanou fungovat staré odkazy.
 
-Složky `odkazy`, `reklama`, `podminky-pouziti` a `tag` jen přesměrovávají ze starých adres.
+Složky `recepty`, `odkazy`, `reklama`, `podminky-pouziti` a `tag` jen přesměrovávají ze starých adres.
 
 ## Nový recept
 
