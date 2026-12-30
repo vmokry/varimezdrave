@@ -599,6 +599,12 @@ body > header a[aria-current] {
   .search label:has(:checked)::before { border-color: var(--green); }
 }
 
+/* On a tablet the border of the first label in a row lines up with the search above it, its circle is in the page margin */
+@media (min-width: 44rem) and (max-width: 61.99rem) {
+  .search { padding-left: calc(var(--page-margin) - 0.7rem); }
+  .search input[type="search"] { margin-left: 0.7rem; }
+}
+
 /* On a phone there is no room for that: the circle and the icon are side by side above the text */
 @media (max-width: 43.99rem) {
   .search label::before {
