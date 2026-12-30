@@ -8,7 +8,7 @@
   Related dishes (palačinky, omelety) are offered separately below the results.
 
   Above the results is a choice of everything, recipes or articles, each with a count.
-  Their categories show up in a second row once recipes or articles are selected.
+  Next to it are the categories of recipes, or of articles once articles are selected.
   The selection is in the page address, for example #rubrika-recepty or #rubrika-polevky,
   so the Back button works too. Everything in the address stays in Czech.
 
@@ -355,15 +355,23 @@ function setUpPage() {
     ]);
   }
 
-  // Categories of the selected section
+  // Categories of one section
   function categoryBar(found, query, section, selected) {
     const categories = countCategories(found.filter(article => toSection(article.category) === section), query);
     // The selected category stays visible even when it has no results
     const selectedName = siteCategories.get(selected);
     if (selectedName && !categories.some(([name]) => name === selectedName)) categories.unshift([selectedName, 0]);
-    const bar = choiceBar('result-categories', 'Rubriky', categories.map(([name, count]) => [name, count, toSlug(name), name === selectedName]));
+    return choiceBar('result-categories', 'Rubriky', categories.map(([name, count]) => [name, count, toSlug(name), name === selectedName]));
+  }
+
+  // Both in one row above the results
+  function filterBar(found, query, section, selected, isSearching) {
+    // Recipe and article categories are never mixed: with everything selected, only those of recipes are offered
+    const shownSection = section || (found.some(article => toSection(article.category) === 'recepty') ? 'recepty' : 'clanky');
+    const bar = createElement('div', '', 'result-filters');
     bar.tabIndex = -1;  // Firefox would stop at the scrolling bar itself with Tab, before the buttons in it
-    bar.dataset.section = section;
+    bar.dataset.section = shownSection;
+    bar.append(sectionBar(found, section, isSearching), categoryBar(found, query, shownSection, selected));
     return bar;
   }
 
@@ -447,20 +455,18 @@ function setUpPage() {
     const heading = count === 0 ? 'Nic jsme nenašli' : count === 1 ? 'Nalezen 1 výsledek' : count < 5 ? `Nalezeny ${count} výsledky` : `Nalezeno ${count} výsledků`;
     const list = createElement('ul', '', 'listing');
     list.append(...found.slice(0, visibleCount).map(row));
-    const previousBar = results.querySelector('.result-categories');
-    const scrollOffset = previousBar && previousBar.dataset.section === section ? previousBar.scrollLeft : 0;
-    const bars = everywhere.length || section ? [sectionBar(everywhere, section, isSearching)] : [];
-    const categories = section && categoryBar(everywhere, query, section, selected);
-    if (categories?.children.length) bars.push(categories);
-    results.replaceChildren(...bars, createElement('h2', heading), list);
+    const previousBar = results.querySelector('.result-filters');
+    const previousScroll = previousBar?.scrollLeft;
+    const bar = everywhere.length || section ? filterBar(everywhere, query, section, selected, isSearching) : null;
+    results.replaceChildren(...(bar ? [bar] : []), createElement('h2', heading), list);
 
-    // The row of categories keeps its scroll position and the selected category is always visible
-    if (categories) categories.scrollLeft = scrollOffset;
-    const active = categories?.querySelector('[aria-pressed="true"]');
+    // The row keeps its scroll position and the selected category is always visible
+    if (bar && previousBar?.dataset.section === bar.dataset.section) bar.scrollLeft = previousScroll;
+    const active = bar?.querySelector('.result-categories [aria-pressed="true"]');
     if (active) {
-      const bounds = categories.getBoundingClientRect();
+      const bounds = bar.getBoundingClientRect();
       const { left, right } = active.getBoundingClientRect();
-      if (left < bounds.left || right > bounds.right) categories.scrollLeft += left - bounds.left - 20;
+      if (left < bounds.left || right > bounds.right) bar.scrollLeft += left - bounds.left - 20;
     }
 
     const related = query.length > 1 ? relatedBar(query, labels, fromCategory, loaded) : [];
