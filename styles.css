@@ -471,10 +471,11 @@ body > header a[aria-current] {
 
 /* Labels that can be switched on and off */
 .search label {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 0.7rem 0 0.5rem;     /* less on the left, where the round circle leaves space of its own */
+  padding: 0 0.6rem 0 1rem;
   border: 2px solid var(--green);
   border-radius: var(--radius);
   background: var(--beige);
@@ -505,7 +506,6 @@ body > header a[aria-current] {
 /* On a phone the icon is above the text so that three labels fit side by side. The longest one has two lines of text. */
 @media (max-width: 43.99rem) {
   .search label {
-    position: relative;
     flex: 1 1 auto;
     flex-direction: column;
     padding: 0.4rem 0.25rem;
@@ -566,17 +566,24 @@ body > header a[aria-current] {
   background-size: 1rem;
 }
 
+/* The circle sits in the middle of the left border, half of it outside, to leave more room for the search */
 .search label::before {
-  margin-right: var(--space-small);
+  position: absolute;
+  top: calc(50% - 0.7rem);
+  left: calc(-0.7rem - 1px);
 }
 
-/* On a phone the circle and the icon are side by side above the text */
+@media (min-width: 44rem) {
+  .search label { margin-left: 0.7rem; }     /* for the half outside */
+
+  .search label:has(:checked)::before { border-color: var(--green); }
+}
+
+/* On a phone there is no room for that: the circle and the icon are side by side above the text */
 @media (max-width: 43.99rem) {
   .search label::before {
-    position: absolute;
     top: 0.45rem;
     left: calc(50% - 1.65rem);
-    margin: 0;
   }
 
   .search label img { margin-left: 1.8rem; }
