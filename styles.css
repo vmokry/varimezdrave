@@ -541,8 +541,9 @@ body > header a[aria-current] {
   }
 }
 
-/* "< 30 min" stays on one line, except on the narrowest phones, where the four labels would not fit side by side */
-@media (min-width: 24rem) {
+/* "< 30 min" stays on one line, except on a desktop, where all labels have two,
+   and on the narrowest phones, where the four labels would not fit side by side */
+@media (min-width: 24rem) and (max-width: 61.99rem) {
   .search .quick { white-space: nowrap; }
 }
 
@@ -592,6 +593,7 @@ body > header a[aria-current] {
 }
 
 @media (min-width: 44rem) {
+  .search { column-gap: 0.1rem; }
   .search label { margin-left: 0.7rem; }     /* for the half outside */
 
   .search label:has(:checked)::before { border-color: var(--green); }
