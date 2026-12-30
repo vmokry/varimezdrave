@@ -522,7 +522,7 @@ Kliknutím otevřete soubor stránky.
 | `recepty/`, `clanky/`, `category/` | seznamy receptů a článků |
 | `styles.css` | vzhled celého webu |
 | `search.js` | hledání |
-| `recipe.js` | odškrtávání ingrediencí a tlačítka „Vytisknout“ a „Poslat“ u receptů |
+| `recipe.js` | přepínač „Odškrtávat“ u ingrediencí a tlačítka „Vytisknout“ a „Poslat“ u receptů |
 | `keep-screen-on.js` | tlačítko „Nezhasínat displej“ u receptů |
 | `glossary.js` | vysvětlení surovin, které se otevře přímo v textu |
 | `slovnicek/index.html` | slovníček surovin, jediné místo, kde se vysvětlení upravují |
