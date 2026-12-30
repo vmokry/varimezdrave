@@ -501,7 +501,7 @@ function setUpPage() {
   const rememberSearch = () => history.replaceState({ query: input.value, labels: checkboxes.filter(p => p.checked).map(p => p.value) }, '');
   results.addEventListener('click', rememberSearch);
 
-  // A link with a label, for example recepty/#bez-lepku, or a return to the remembered search
+  // A link with a label, for example /#bez-lepku, or a return to the remembered search
   const applyAddress = () => {
     if (history.state?.labels) {
       input.value = history.state.query;
