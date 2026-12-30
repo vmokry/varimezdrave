@@ -592,28 +592,26 @@ body > header a[aria-current] {
 }
 
 
-/* Everything, recipes or articles: one joined group, because only one of them can be selected */
+/* Everything, recipes or articles: chips joined into one group, because only one of them can be selected */
 .result-sections {
   display: flex;
   flex: none;
-  border: 2px solid var(--green);
-  border-radius: var(--radius);
+  margin-right: var(--space-small);
 }
 
-#results .result-sections button {
-  border-radius: 0;
+#results .result-sections button:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
-#results .result-sections button:first-child {
-  border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px);
+#results .result-sections button:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
-#results .result-sections button:last-child {
-  border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0;
-}
-
-.result-sections button + button {
-  border-left: 2px solid var(--green);
+/* A thin line between two light chips, the selected one stands out without it */
+.result-sections button[aria-pressed="false"] + button[aria-pressed="false"] {
+  box-shadow: inset 1px 0 var(--beige-line);
 }
 
 /* Narrower on a phone, so that the first category next to it can be seen */
