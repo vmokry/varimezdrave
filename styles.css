@@ -251,6 +251,24 @@ button {
   color: var(--brick);
 }
 
+/* A group of them: Rubriky on the page Články. Two in a row, or one in the narrow sidebar on a tablet. */
+.jump-links h2 {
+  margin-top: 0;
+  font-size: var(--heading-3);
+}
+
+.jump-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: var(--space-small);
+  padding: 0;
+  list-style: none;
+}
+
+.jump-links a {
+  width: 100%;
+}
+
 /* Chips to choose from: categories, categories above the results and related searches */
 .categories li,
 #results button {
@@ -727,6 +745,29 @@ main > aside section + section {
   main > aside {
     margin-top: 0;
   }
+}
+
+/* Články: Rubriky are above the articles on a phone, so that their arrows really point down, and in the right column otherwise */
+@media (min-width: 44rem) {
+  article:has(> .jump-links) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: start;
+  }
+
+  article:has(> .jump-links) > * { grid-column: 1; }
+
+  article > .jump-links {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+  }
+
+  /* Margins don't collapse in a grid. The one above a heading is on the section, so that the arrows lead right to the heading. */
+  article:has(> .jump-links) > section { margin-top: var(--space-section); }
+  article:has(> .jump-links) > section > h2 { margin-top: 0; }
+  article:has(> .jump-links) > section > .listing,
+  article:has(> .jump-links) > h1 { margin-bottom: 0; }
 }
 
 
