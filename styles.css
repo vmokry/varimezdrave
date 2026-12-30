@@ -845,19 +845,20 @@ aside .listing > li > .no-photo {
 
 /* ---------- Buttons, labels and chips under the mouse and when pressed ---------- */
 
-/* Only with a mouse: on a touch screen the color would stay after a tap */
+/* Only with a mouse: on a touch screen the color would stay after a tap.
+   Always background-color, because background would also remove the arrow of a button. */
 @media (hover: hover) {
   button:hover,
   .categories li:has([aria-current]):hover,
   #results button[aria-pressed="true"]:hover,
   .search label:has(:checked):hover,
   .keep-screen-on[aria-pressed="true"]:hover {
-    background: var(--green-dark);
+    background-color: var(--green-dark);
     border-color: var(--green-dark);
   }
 
   .button:hover {
-    background: var(--brick-dark);
+    background-color: var(--brick-dark);
     color: white;
   }
 
@@ -871,7 +872,7 @@ aside .listing > li > .no-photo {
   .keep-screen-on:hover,
   .categories li:hover,
   #results button:hover {
-    background: var(--green-light);
+    background-color: var(--green-light);
   }
 }
 
