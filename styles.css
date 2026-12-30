@@ -592,7 +592,49 @@ body > header a[aria-current] {
 }
 
 
-/* Categories above the results: a single row, scrolls sideways on a phone */
+/* Everything, recipes or articles: one joined group, because only one of them can be selected */
+.result-sections {
+  display: flex;
+  width: fit-content;
+  margin-bottom: var(--space);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+}
+
+#results .result-sections button {
+  border-radius: 0;
+}
+
+#results .result-sections button:first-child {
+  border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px);
+}
+
+#results .result-sections button:last-child {
+  border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0;
+}
+
+.result-sections button + button {
+  border-left: 2px solid var(--green);
+}
+
+/* As wide as the screen on a phone, so that it stays on one line even on the smallest one */
+@media (max-width: 43.99rem) {
+  .result-sections { width: auto; }
+
+  #results .result-sections button {
+    flex: 1 1 auto;
+    padding: var(--space-small);
+  }
+}
+
+/* The focus ring is not covered by the next button */
+.result-sections button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Categories of the selected recipes or articles: a single row, scrolls sideways on a phone */
 .result-categories {
   display: flex;
   gap: var(--space-small);
@@ -834,9 +876,15 @@ aside .listing > li > .no-photo {
 .button:active,
 button:active,
 .search label:active,
-.categories li:active {
+.categories li:active,
+.result-sections:has(:active) {
   position: relative;
   top: 2px;
+}
+
+/* The joined group moves as a whole */
+.result-sections button:active {
+  top: 0;
 }
 
 

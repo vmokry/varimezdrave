@@ -7,8 +7,9 @@
   Fixes typos only when the typed word is nowhere on the site.
   Related dishes (palačinky, omelety) are offered separately below the results.
 
-  Above the results are the categories with matches, each with a count.
-  The selected category is in the page address, for example #rubrika-polevky,
+  Above the results is a choice of everything, recipes or articles, each with a count.
+  Their categories show up in a second row once recipes or articles are selected.
+  The selection is in the page address, for example #rubrika-recepty or #rubrika-polevky,
   so the Back button works too. Everything in the address stays in Czech.
 
   The list of articles and their words is in search-data.json.
@@ -81,6 +82,9 @@ const EXCEPTIONS = [
 
 // Words that carry no meaning in a search
 const STOP_WORDS = 'a i o u v ve z ze s se k ke na do od po pro při za bez jak co je to nebo i si mi recept recepty';
+
+// Categories of articles, all the others are categories of recipes
+const ARTICLE_CATEGORIES = ['Slinivka', 'Návody', 'Suroviny', 'Pro zdraví'];
 
 const RESULTS_PER_PAGE = 30;
 
@@ -256,6 +260,9 @@ function toSlug(category) {
   return category.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-');
 }
 
+// Recipes and articles are the two sections of the site: "Polévky" -> "recepty"
+const toSection = category => ARTICLE_CATEGORIES.includes(category) ? 'clanky' : 'recepty';
+
 // Categories of the found articles with counts: first the one being typed, then by count, Ostatní last
 function countCategories(articles, query) {
   const counts = new Map();
@@ -280,13 +287,13 @@ function setUpPage() {
   const content = document.querySelector('main');
 
   let data;
-  let siteCategories = [];
+  let siteCategories = new Map();   // "polevky" -> "Polévky"
   let visibleCount = RESULTS_PER_PAGE;
 
   const loadData = () => data ??= fetch(new URL('search-data.json', root))
     .then(response => response.json())
     .then(loaded => {
-      siteCategories = [...new Set(loaded.articles.map(article => article.category))];
+      siteCategories = new Map(loaded.articles.map(({ category }) => [toSlug(category), category]));
       return loaded;
     });
 
@@ -305,7 +312,8 @@ function setUpPage() {
     return element;
   };
 
-  // The category selected in the page address: "polevky", "vse" for all recipes and articles, or nothing
+  // The selection in the page address: a category ("polevky"), a section ("recepty", "clanky"),
+  // "vse" for all recipes and articles, or nothing
   const selectedCategory = () => location.hash.match(/^#rubrika-([a-z-]+)$/)?.[1];
 
   const selectCategory = category => {
@@ -313,36 +321,49 @@ function setUpPage() {
     refresh();
   };
 
-  // The row of categories above the results
-  function categoryBar(found, query, selected, isSearching) {
-    const bar = createElement('div', '', 'result-categories');
-    bar.tabIndex = -1;  // Firefox would stop at the scrolling bar itself with Tab, before the buttons in it
+  // One row of buttons above the results. Each button is [name, count, what it selects, is it selected].
+  function choiceBar(className, label, choices) {
+    const bar = createElement('div', '', className);
     bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', 'Rubriky');
+    bar.setAttribute('aria-label', label);
 
-    const add = (name, count, url, active) => {
+    for (const [name, count, value, active] of choices) {
       const button = createElement('button', name + ' ');
       button.type = 'button';
+      button.value = value;
       button.setAttribute('aria-pressed', active);
       button.append(String(count));
       button.addEventListener('click', async () => {
-        selectCategory(url);
+        // Another click on a selected category returns to its whole section
+        const newValue = active && value === selectedCategory() && siteCategories.has(value) ? toSection(siteCategories.get(value)) : value;
+        selectCategory(newValue);
         await render();
-        results.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+        results.querySelector(`[role="group"] button[value="${newValue}"]`)?.focus({ preventScroll: true });
       });
       bar.append(button);
-    };
-
-    const categories = countCategories(found, query);
-    const everywhere = !selected || selected === 'vse';
-    add('Vše', found.length, isSearching ? '' : 'vse', everywhere);
-
-    // The selected category stays visible even when it has no results
-    if (!everywhere && !categories.some(([name]) => toSlug(name) === selected)) {
-      const emptyCategory = siteCategories.find(name => toSlug(name) === selected);
-      if (emptyCategory) categories.unshift([emptyCategory, 0]);
     }
-    for (const [name, count] of categories) add(name, count, toSlug(name), toSlug(name) === selected);
+    return bar;
+  }
+
+  // Everything, recipes or articles
+  function sectionBar(found, section, isSearching) {
+    const countIn = name => found.filter(article => toSection(article.category) === name).length;
+    return choiceBar('result-sections', 'Recepty a články', [
+      ['Vše', found.length, isSearching ? '' : 'vse', !section],
+      ['Recepty', countIn('recepty'), 'recepty', section === 'recepty'],
+      ['Články', countIn('clanky'), 'clanky', section === 'clanky'],
+    ]);
+  }
+
+  // Categories of the selected section
+  function categoryBar(found, query, section, selected) {
+    const categories = countCategories(found.filter(article => toSection(article.category) === section), query);
+    // The selected category stays visible even when it has no results
+    const selectedName = siteCategories.get(selected);
+    if (selectedName && !categories.some(([name]) => name === selectedName)) categories.unshift([selectedName, 0]);
+    const bar = choiceBar('result-categories', 'Rubriky', categories.map(([name, count]) => [name, count, toSlug(name), name === selectedName]));
+    bar.tabIndex = -1;  // Firefox would stop at the scrolling bar itself with Tab, before the buttons in it
+    bar.dataset.section = section;
     return bar;
   }
 
@@ -415,8 +436,10 @@ function setUpPage() {
     }
     if (query !== input.value.trim() || selected !== selectedCategory()) return;       // the user has typed more in the meantime
 
-    const inCategory = selected && selected !== 'vse';
-    const fromCategory = articles => inCategory ? articles.filter(article => toSlug(article.category) === selected) : articles;
+    const inCategory = siteCategories.has(selected);
+    const section = inCategory ? toSection(siteCategories.get(selected)) : ['recepty', 'clanky'].find(name => name === selected);
+    const fromCategory = articles => articles.filter(({ category }) =>
+      inCategory ? toSlug(category) === selected : !section || toSection(category) === section);
     const found = fromCategory(everywhere);
     if (selected && query.length < 2) found.sort((a, b) => a.title.localeCompare(b.title, 'cs'));
 
@@ -424,25 +447,28 @@ function setUpPage() {
     const heading = count === 0 ? 'Nic jsme nenašli' : count === 1 ? 'Nalezen 1 výsledek' : count < 5 ? `Nalezeny ${count} výsledky` : `Nalezeno ${count} výsledků`;
     const list = createElement('ul', '', 'listing');
     list.append(...found.slice(0, visibleCount).map(row));
-    const scrollOffset = results.querySelector('.result-categories')?.scrollLeft || 0;
-    const bar = categoryBar(everywhere, query, selected, isSearching);
-    results.replaceChildren(...(everywhere.length || inCategory ? [bar] : []), createElement('h2', heading), list);
+    const previousBar = results.querySelector('.result-categories');
+    const scrollOffset = previousBar && previousBar.dataset.section === section ? previousBar.scrollLeft : 0;
+    const bars = everywhere.length || section ? [sectionBar(everywhere, section, isSearching)] : [];
+    const categories = section && categoryBar(everywhere, query, section, selected);
+    if (categories?.children.length) bars.push(categories);
+    results.replaceChildren(...bars, createElement('h2', heading), list);
 
-    // The row keeps its scroll position and the selected category is always visible
-    const active = bar.querySelector('[aria-pressed="true"]');
-    bar.scrollLeft = scrollOffset;
+    // The row of categories keeps its scroll position and the selected category is always visible
+    if (categories) categories.scrollLeft = scrollOffset;
+    const active = categories?.querySelector('[aria-pressed="true"]');
     if (active) {
-      const bounds = bar.getBoundingClientRect();
+      const bounds = categories.getBoundingClientRect();
       const { left, right } = active.getBoundingClientRect();
-      if (left < bounds.left || right > bounds.right) bar.scrollLeft += left - bounds.left - 20;
+      if (left < bounds.left || right > bounds.right) categories.scrollLeft += left - bounds.left - 20;
     }
 
     const related = query.length > 1 ? relatedBar(query, labels, fromCategory, loaded) : [];
-    if (count === 0 && inCategory && everywhere.length > 0) {
-      const allButton = createElement('button', `Hledat ve všech rubrikách (${everywhere.length})`);
+    if (count === 0 && section && everywhere.length > 0) {
+      const allButton = createElement('button', `Zobrazit všechny výsledky (${everywhere.length})`);
       allButton.type = 'button';
       allButton.addEventListener('click', () => selectCategory(''));
-      results.append(createElement('p', 'V této rubrice nic takového není.'), allButton);
+      results.append(createElement('p', inCategory ? 'V této rubrice nic takového není.' : section === 'recepty' ? 'Mezi recepty nic takového není.' : 'Mezi články nic takového není.'), allButton);
     } else if (count === 0 && related.length === 0) {
       results.append(createElement('p', 'Zkuste jiné slovo nebo vypněte některý štítek.'));
     }
