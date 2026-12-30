@@ -630,10 +630,12 @@ body > header a[aria-current] {
 /* The joined group and the categories next to it: a single row, scrolls sideways */
 .result-filters {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-small);
-  margin: 0 calc(-1 * var(--page-margin)) var(--space);
-  padding: 0.25rem var(--page-margin) var(--space-small);
+  /* A fixed height with 1rem left under the buttons for the scrollbar, so that the results stay in place without it */
+  height: 4rem;
+  margin: calc(-1 * var(--space)) calc(-1 * var(--page-margin)) var(--space-small);
+  padding: 0.25rem var(--page-margin) 0;
   overflow-x: auto;
   scrollbar-width: thin;
 }
