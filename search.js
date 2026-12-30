@@ -8,7 +8,7 @@
   Related dishes (palačinky, omelety) are offered separately below the results.
 
   Above the results is a choice of everything, recipes or articles, each with a count.
-  Next to it are the categories of recipes, or of articles once articles are selected.
+  Next to it are the categories of what is selected: first those of recipes, then those of articles.
   The selection is in the page address, for example #rubrika-recepty or #rubrika-polevky,
   so the Back button works too. Everything in the address stays in Czech.
 
@@ -360,18 +360,17 @@ function setUpPage() {
     const categories = countCategories(found.filter(article => toSection(article.category) === section), query);
     // The selected category stays visible even when it has no results
     const selectedName = siteCategories.get(selected);
-    if (selectedName && !categories.some(([name]) => name === selectedName)) categories.unshift([selectedName, 0]);
-    return choiceBar('result-categories', 'Rubriky', categories.map(([name, count]) => [name, count, toSlug(name), name === selectedName]));
+    if (selectedName && toSection(selectedName) === section && !categories.some(([name]) => name === selectedName)) categories.unshift([selectedName, 0]);
+    return choiceBar('result-categories', section === 'recepty' ? 'Rubriky receptů' : 'Rubriky článků', categories.map(([name, count]) => [name, count, toSlug(name), name === selectedName]));
   }
 
-  // Both in one row above the results
+  // All in one row above the results
   function filterBar(found, query, section, selected, isSearching) {
-    // Recipe and article categories are never mixed: with everything selected, only those of recipes are offered
-    const shownSection = section || (found.some(article => toSection(article.category) === 'recepty') ? 'recepty' : 'clanky');
     const bar = createElement('div', '', 'result-filters');
     bar.tabIndex = -1;  // Firefox would stop at the scrolling bar itself with Tab, before the buttons in it
-    bar.dataset.section = shownSection;
-    bar.append(sectionBar(found, section, isSearching), categoryBar(found, query, shownSection, selected));
+    bar.dataset.start = section === 'clanky' ? 'clanky' : 'recepty';   // which categories come first
+    const categories = (section ? [section] : ['recepty', 'clanky']).map(name => categoryBar(found, query, name, selected));
+    bar.append(sectionBar(found, section, isSearching), ...categories.filter(group => group.children.length > 0));
     return bar;
   }
 
@@ -461,7 +460,7 @@ function setUpPage() {
     results.replaceChildren(...(bar ? [bar] : []), createElement('h2', heading), list);
 
     // The row keeps its scroll position and the selected category is always visible
-    if (bar && previousBar?.dataset.section === bar.dataset.section) bar.scrollLeft = previousScroll;
+    if (bar && previousBar?.dataset.start === bar.dataset.start) bar.scrollLeft = previousScroll;
     const active = bar?.querySelector('.result-categories [aria-pressed="true"]');
     if (active) {
       const bounds = bar.getBoundingClientRect();

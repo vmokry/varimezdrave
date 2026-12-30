@@ -643,6 +643,13 @@ body > header a[aria-current] {
   gap: var(--space-small);
 }
 
+/* A line between the categories of recipes and those of articles */
+.result-categories + .result-categories {
+  margin-left: var(--space-small);
+  padding-left: var(--space);
+  border-left: 1px solid var(--beige-line);
+}
+
 .result-filters button {
   flex: none;
   white-space: nowrap;
