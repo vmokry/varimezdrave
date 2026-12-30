@@ -1159,7 +1159,7 @@ body > footer p + p {
   @page { margin: 14mm; }
 
   body { background: white; font-size: 10pt; line-height: 1.4; }
-  body > header, body > footer, .search, .related, .comments, .recipe-actions, .tick-off, .tips { display: none; }
+  body > header, body > footer, .search, .related, .comments, .recipe-actions, .tick-off, .tips, .first-steps { display: none; }
   main, main.recipe { display: block; padding: 0; }
 
   h2 { margin: 0.4cm 0 0.1cm; font-size: 14pt; }
