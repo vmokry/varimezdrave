@@ -613,11 +613,6 @@ body > header a[aria-current] {
   box-shadow: inset 1px 0 var(--beige-line);
 }
 
-/* Narrower on a phone, so that the first category next to it can be seen */
-@media (max-width: 43.99rem) {
-  #results .result-sections button { padding: var(--space-small); }
-}
-
 /* The focus ring is not covered by the next button */
 .result-sections button:focus-visible {
   position: relative;
@@ -646,12 +641,14 @@ body > header a[aria-current] {
   border-left: 1px solid var(--beige-line);
 }
 
-/* Closer together on a phone, so that the edge of the next category shows there is more to scroll to */
+/* Everything closer together on a phone, so that more categories fit */
 @media (max-width: 43.99rem) {
   .result-categories {
     margin-left: 0;
     padding-left: var(--space-small);
   }
+
+  #results .result-filters button { padding: var(--space-small); }
 }
 
 .result-filters button {
