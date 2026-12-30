@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -110,6 +112,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -134,8 +137,12 @@
         <p>Při nesnášenlivosti mléka a výrobků z něj podáváme bez našlehaného tvarohu! Buchta je pak vhodná.</p>
       </aside>
       <p>Původní kakaovo-kokosové řezy lze připravit z jiného druhu surovin a též s vyloučením rafinovaného cukru. Místo bílé mouky <strong>volíme jenom celozrnnou</strong>, kokos z velké části <em>„odlehčíme“</em> <strong>okarou</strong> a kakao nahradíme karobem. Buchtu trochu osladíme fruktózou.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -144,13 +151,13 @@
       <ul>
         <li>100 g celozrnné hrubé špaldové mouky</li>
         <li>150 g celozrnné jemné špaldové mouky</li>
-        <li>250 g okary</li>
+        <li>250 g <a class="term" href="../slovnicek/#okara">okary</a></li>
         <li>100 g kokosu</li>
         <li>4–5 vajec</li>
         <li>100 g panenského řepkového oleje</li>
         <li>100 g vody</li>
         <li>100 g rýžového nápoje nebo sojového s příchutí vanilky</li>
-        <li>20 g karobu</li>
+        <li>20 g <a class="term" href="../slovnicek/#karob">karobu</a></li>
         <li>15 g kypřícího prášku bez fosfátů</li>
         <li>50 g fruktózy</li>
         <li>6 malých rovných <em>„dávkovaček“</em> sladidla <em>„Sladký polibek“</em></li>

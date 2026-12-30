@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -92,6 +94,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -110,15 +113,19 @@
         <img src="../images/photos/robi-ovalky-v-houbove-omacce.jpg" alt="Robi oválky v houbové omáčce" width="500" height="500">
       </figure>
       <p>Kombinujeme-li robi oválky <strong>s houbovou omáčkou</strong> a s rýží, získáme opět jednoduché a chutné jídlo, které můžeme podat jako oběd nebo večeři. Pakliže nemáme právě nasbírané houby a ani možnost je koupit, můžeme použít i <strong>žampiony</strong> či jiné houby, které jsou dostupné celoročně v obchodě.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
     <aside class="ingredients">
       <h2>Ingredience</h2>
       <ul>
-        <li>4 <em>„Robi oválky“</em></li>
+        <li>4 <em>„<a class="term" href="../slovnicek/#robi">Robi</a> oválky“</em></li>
         <li>500 g vařené rýže parboiled</li>
         <li>červená paprika na oblohu</li>
         <li>čerstvá petrželová nať</li>
@@ -134,7 +141,7 @@
         <li>50 g sušeného sojového nápoje se smetanou <em>„Zajíc“</em> nebo ovesného nápoje<em> „Oves Milk“</em></li>
         <li>250–300 ml vody</li>
         <li>1 lžička panenského olivového oleje</li>
-        <li>½ lžičky sojové omáčky <em>„Tamari“</em></li>
+        <li>½ lžičky sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>2 kapky <a href="../jak-nahradit-citronovou-kuru/">citrónového aromatického oleje Just</a> (nemusí být, popř. pár kapek citrónové šťávy)</li>
       </ul>
     </aside>

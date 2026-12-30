@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -128,6 +130,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -149,8 +152,12 @@
         <img src="../images/photos/zapecene-brambory-s-repou.jpg" alt="Zapečené brambory s červenou řepou" width="500" height="500">
       </figure>
       <p>Velká zima vyvolává v lidském organizmu zvýšenou <strong>touhu po příjmu energie</strong>. Abyste se vyhnuli zbytečným sladkostem, doporučuji vám, <strong>upečte si brambory</strong>, ale tentokrát trochu jinak. Výsledný pokrm zasytí, zahřeje a přitom není moc kalorický.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -162,13 +169,13 @@
         <li>70 g cibule</li>
         <li>20 g česneku</li>
         <li>cca 30 g panenského olivového oleje</li>
-        <li>1 velká polévková lžíce sojové omáčky <em>„Tamari“</em></li>
+        <li>1 velká polévková lžíce sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>30 g sušeného obilného nápoje (<em>„Oves Milk“</em>, <em>„Zajíc sojový nápoj se smetanou“</em>) + 150 ml teplé vody… nebo přímo 180 ml ovesného či sojového tekutého nápoje (např. od <em>„Alnatury“)</em></li>
         <li>mořská sůl</li>
         <li>2 celá vejce</li>
         <li>120 g kysaného zelí bez láku</li>
-        <li>libeček, majoránka, bazalka, koření <em>„Horalka“</em>, mletý kmín, koření <em>„Maso na šalvěji“</em>,</li>
-        <li>umeocet,</li>
+        <li>libeček, majoránka, bazalka, koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em>, mletý kmín, koření <em>„Maso na šalvěji“</em>,</li>
+        <li><a class="term" href="../slovnicek/#umeocet">umeocet</a>,</li>
         <li>30 g pórku na kolečka</li>
       </ul>
     </aside>

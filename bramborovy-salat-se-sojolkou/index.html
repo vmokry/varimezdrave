@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,6 +91,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -109,8 +112,12 @@
         <img src="../images/photos/bramborovy-salat-se-sojolkou.jpg" alt="Bramborový salát se sojolkou" width="500" height="500">
       </figure>
       <p>Tato zdravější varianta <strong>bramborového salátu</strong> nebude mít vliv na náš cholesterol. Předem uvařené brambory oloupeme, <strong>nakrájíme na plátky</strong> nebo protlačíme mřížkou. Zvlášť uvaříme nakrájenou zeleninu ve slané vodě. Po uvaření vodu slijeme a tento vývar můžeme použít třeba do polévky.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -124,8 +131,8 @@
         <li>1 lžička řepkového panenského oleje</li>
         <li>80 g sojolky (sojová tatarka)</li>
         <li>75 g kysaného zelí</li>
-        <li>umeocet</li>
-        <li>koření <em>„Horalka“</em>, bazalka, saturejka</li>
+        <li><a class="term" href="../slovnicek/#umeocet">umeocet</a></li>
+        <li>koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em>, bazalka, saturejka</li>
         <li>mořská sůl</li>
       </ul>
     </aside>

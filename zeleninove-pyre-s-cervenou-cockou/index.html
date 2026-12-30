@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -114,6 +116,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -138,8 +141,12 @@
         <p>Pro oslabenou slinivku by jídlo mohlo vyhovovat <em>viz poznámka</em>.</p>
       </aside>
       <p>Občas obměňuji již vydané recepty. Je tomu tak i u tohoto pyré, kde jsem k červené čočce <strong>přidala zeleninu</strong>, kterou jsem našla v lednici. Chtěla jsem pokrm <strong>obohatit a ochutit</strong> do jiné podoby než tomu bylo u <a href="../pyre-z-cervene-cocky/">čistého pyré z červené čočky</a>.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -152,12 +159,12 @@
         <li>500 ml vody</li>
         <li>100 g promyté červené čočky</li>
         <li>1 lžička podrcené majoránky</li>
-        <li>1 lžička koření <em>„Horalka“</em></li>
+        <li>1 lžička koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em></li>
         <li>½ lžičky mletého kmínu</li>
         <li>¼ lžičky kurkumy, popř. špetka koření <em>„Pašerák“</em></li>
         <li>3 bobkové listy</li>
         <li>pár kuliček nového koření</li>
-        <li>1 lžička sojové omáčky <em>„Tamari“</em></li>
+        <li>1 lžička sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>1 lžička panenského kmínového oleje</li>
         <li>mořská sůl</li>
         <li>2–3 lžíce instantní rýžové mouky</li>

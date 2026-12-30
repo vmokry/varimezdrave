@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -118,6 +120,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -137,15 +140,19 @@
         <img src="../images/photos/robi-na-rozmarynu.jpg" alt="Robi na rozmarýnu" width="500" height="500">
       </figure>
       <p>Ráda připravuji robi maso a z něho asi nejvíce robi oválky, které jsou již naležené v marinádě a <strong>jejích další opracování je velice snadné</strong>. Tentokrát jsem zvolila jako stěžejní koření aromatický <strong>rozmarýn</strong>, bylinku našich babiček, která dá celému pokrmu přitažlivou chuť.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
     <aside class="ingredients">
       <h2>Ingredience</h2>
       <ul>
-        <li>500 g Robi oválků (marinované robi)</li>
+        <li>500 g <a class="term" href="../slovnicek/#robi">Robi</a> oválků (marinované robi)</li>
         <li>200 g cibule</li>
         <li>100 g pórku</li>
         <li>150 g rajčat</li>
@@ -158,8 +165,8 @@
         <li>250 ml zeleninového vývaru</li>
         <li>1 lžička sušeného granulovaného česneku nebo 2 stroužky čerstvého</li>
         <li>60 g mandlí</li>
-        <li>2 lžičky sojové omáčky <em>„Tamari“</em></li>
-        <li>1 lžička umeocta</li>
+        <li>2 lžičky sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
+        <li>1 lžička <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>mořská sůl</li>
       </ul>
 

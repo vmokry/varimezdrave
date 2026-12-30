@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -106,6 +108,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -129,8 +132,12 @@
         <p>Při oslabené slinivce raději bez čerstvého pórku.</p>
       </aside>
       <p>Není mým úmyslem tvořit složité recepty. Krása bývá v jednoduchosti a v našem případě i chuť. Někdy mohou být suroviny pro přípravu salátu velmi skrovné, ale přídavek <strong>aromatických bylinek</strong> udělá své. <strong>Ochucený salát</strong> se jí vždy lépe než samotné listy pekingského zeli. :-)</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -141,7 +148,7 @@
         <li>1 rovná lžička sušené bazalky</li>
         <li>1 rovná lžička sušeného libečku</li>
         <li>50 g pórku</li>
-        <li>1 lžíce umeocta</li>
+        <li>1 lžíce <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>1 lžíce panenského řepkového, popř. olivového oleje</li>
         <li>mořská sůl</li>
       </ul>

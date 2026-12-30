@@ -524,13 +524,15 @@ function setUpPage() {
   }));
 
   // Links on the page that search right away: data-label switches a label on, data-search fills in a word
-  document.querySelectorAll('[data-label], [data-search]').forEach(link => link.addEventListener('click', event => {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-label], [data-search]');
+    if (!link) return;
     event.preventDefault();
     const { label, search } = link.dataset;
     if (label) checkboxes.find(p => p.value === label).checked = true;
     if (search) input.value = search;
     refreshAndScroll();
-  }));
+  });
 }
 
 if (typeof document !== 'undefined') {

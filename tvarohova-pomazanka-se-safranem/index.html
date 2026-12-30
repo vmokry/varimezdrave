@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -125,6 +127,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -142,8 +145,12 @@
         <img src="../images/photos/tvarohova-pomazanka-se-safranem.jpg" alt="Tvarohová pomazánka se šafránem" width="500" height="500">
       </figure>
       <p>Nejen <strong>pro sváteční dny či na Silvestra</strong>, ale i pro každodenní příležitost se bude hodit tvarohová pomazánka, nevšedně ochucena <strong>kořením z Řecka</strong>. Nemáme-li přímo dovezené koření, použijeme kurkumu, do které rozetřeme trochu šafránu.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -153,19 +160,19 @@
         <li>250 g tvarohu (měkký, polotučný) ve vaničce</li>
         <li>40 g jemných ovesných vloček + 100 ml vařící vody</li>
         <li>2 g soli (k vločkám)</li>
-        <li>1 lžička koření <em>„Horalka“</em> (k vločkám)</li>
+        <li>1 lžička koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em> (k vločkám)</li>
         <li>½ lžičky mletého kmínu (k vločkám)</li>
         <li>50 g kvalitního másla (např. jihočeské)</li>
         <li>1 lžíce panenského slunečnicového (sezamového, řepkového) oleje, cca 13 g</li>
         <li>½ lžičky jemné suš. bazalky</li>
         <li>½ lžičky jemné suš. saturejky</li>
         <li>1 rovná lžička kurkumy se šafránem (nejlépe přímo koření Šafrán z Řecka)</li>
-        <li>1 rovná lžička sojové omáčky <em>„Tamari“</em></li>
+        <li>1 rovná lžička sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>1 vrchovatá lžička kvalitní hořčice bez cukru (Delikates Alnatura apod.)</li>
         <li>100 g jemně pokrájené cibulky</li>
         <li>100–130 g kvašeného zelí bez láku</li>
         <li>½ čerstvé červené papriky</li>
-        <li>1–2 lžičky umeoctu nebo voda ze zelí</li>
+        <li>1–2 lžičky <a class="term" href="../slovnicek/#umeocet">umeoctu</a> nebo voda ze zelí</li>
         <li>2 lžičky panenského lněného oleje</li>
         <li>mořská sůl</li>
       </ul>

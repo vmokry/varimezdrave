@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -101,6 +103,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -121,8 +124,12 @@
         <img src="../images/photos/fazolovy-salat-s-hraskem.jpg" alt="Salát z fazolek s hráškem a zeleninou" width="500" height="500">
       </figure>
       <p>Salát <strong>plný vitamínů a rostlinných bílkovin</strong> lze snadno připravit z fazolek, hrášku a dostupné zeleniny. Fazole si předem namočíme do vody, aby nabobtnaly. Vodu z namáčení druhý den slijeme a fazole v čerstvé vodě uvaříme společně <strong>s bazalkou a majoránkou</strong> do měkka.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -134,7 +141,7 @@
         <li>kousek pórku</li>
         <li>1 menší kedlubna</li>
         <li>5 ředkviček + pár ředkviček na ozdobu</li>
-        <li>2 lžíce octa balsamico nebo umeocta</li>
+        <li>2 lžíce octa balsamico nebo <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>50 g mraženého hrášku</li>
         <li>50 g mražené kukuřice</li>
         <li>1 kyselá okurka (nemusí být)</li>
@@ -151,7 +158,7 @@
       <h2>Příprava</h2>
       <p>Solíme až k závěru varu. Po uvaření část vody odlijeme tak, aby fazole zůstaly ještě <strong>ponořené</strong>. Fazole okyselíme octem a necháme v kyselém nálevu <strong>naležet asi 2 hodiny</strong>.</p>
       <p>Až fazole natáhnou kyselost, vodu s octem vylijeme. K fazolím přidáme nakrájenou a spařenou cibulku, dále pórek nakrájený na kolečka a rozmražený hrášek, popř. nakrájenou kyselou okurku.</p>
-      <p>Kukuřici uvařímeve slané vodě <strong>a zchladíme.</strong> Pak ji přidáme do salátu společně s hrubě nastrouhanou kedlubnou a ředkvičkami. Salát osolíme, okyselíme citrónovou šťávou, zakápneme <strong>řepkovým olejem</strong> a trochou sojové omáčky Tamari. Přidáme ještě špetku bazalky, oregana a saturejky a vše zlehka promícháme. Vychladíme.</p>
+      <p>Kukuřici uvařímeve slané vodě <strong>a zchladíme.</strong> Pak ji přidáme do salátu společně s hrubě nastrouhanou kedlubnou a ředkvičkami. Salát osolíme, okyselíme citrónovou šťávou, zakápneme <strong>řepkovým olejem</strong> a trochou sojové omáčky <a class="term" href="../slovnicek/#tamari">Tamari</a>. Přidáme ještě špetku bazalky, oregana a saturejky a vše zlehka promícháme. Vychladíme.</p>
       <p>Fazolový salát z červené ledviny s hráškemvynikne na listu z ledového salátu, ozdobený ředkvičkou.</p>
       <p>Chutná s celozrnným pečivem nebo s nekynutými celozrnnými plackami.</p>
 

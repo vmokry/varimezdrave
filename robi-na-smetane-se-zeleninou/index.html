@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -124,6 +126,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -146,15 +149,19 @@
         <p>Při oslabené slinivce vyloučíme z přílohy hrášek a kukuřici.</p>
       </aside>
       <p>Slíbila jsem, že tento recept, který jsem nyní <strong>často vařila na kurzech</strong>, také samostatně vydám, protože se <a href="../zeleninova-smes-s-robi-masem-a-bulgurem/">od původně uvedeného</a> již odlišuje. Rozdíl je nejen v množství ingrediencí, ale poněkud i v jejich složení a také v závěrečném <em>„smetanovém“</em> dochucení.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
     <aside class="ingredients">
       <h2>Ingredience</h2>
       <ul>
-        <li>1 sáček Robi <em>„nudliček“</em> (cca 300 g)</li>
+        <li>1 sáček <a class="term" href="../slovnicek/#robi">Robi</a> <em>„nudliček“</em> (cca 300 g)</li>
         <li>200 g mrkve</li>
         <li>200 g brokolice</li>
         <li>100 g cibule</li>
@@ -162,8 +169,8 @@
         <li>10 g panenského olivového oleje pod cibuli (1 lžíce)</li>
         <li>na zahuštění 135 ml vody + 25 g maizeny</li>
         <li>1 lžička sušené majoránky</li>
-        <li>1 lžička sojové omáčky <em>„Tamari“</em>, popř. polévkové koření bez glutamátu</li>
-        <li>1 lžička umeoctu na zvýraznění chuti na závěr</li>
+        <li>1 lžička sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em>, popř. polévkové koření bez glutamátu</li>
+        <li>1 lžička <a class="term" href="../slovnicek/#umeocet">umeoctu</a> na zvýraznění chuti na závěr</li>
         <li>400–500 ml vody nebo i zeleninového vývaru na podlití</li>
         <li>200 g bulguru + 600 ml vody</li>
         <li>špetku tymiánu</li>

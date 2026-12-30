@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -119,6 +121,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -144,8 +147,12 @@
         <p><strong>Osobní zkušenost:</strong> Při oslabené slinivce jen v mírném množství a dle aktuálního zdravotního stavu.</p>
       </aside>
       <p>Sytivá pomazánka z bílých fazolí je dochucena sojovou omáčkou Tamari a je vhodná i jako podklad <strong>na sváteční chlebíčky</strong>. Pro svůj obsah kvalitních škrobů i bílkovin z fazolí bude vhodnou <strong>alternativou</strong> tvarohových pomazánek, zejména pro ty co nemohou mléčnou bílkovinu.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -156,7 +163,7 @@
         <li>½ lžičky saturejky</li>
         <li>1 rovná lžička oregana</li>
         <li>4 lžíce panenského olivového oleje</li>
-        <li>1 lžíce sojové omáčky <em>„Tamari“</em></li>
+        <li>1 lžíce sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>1–1,5 rovné lžičky sušeného libečku</li>
         <li>100 g cibule</li>
         <li>100 g kysaného zelí bez nálevu</li>
@@ -174,7 +181,7 @@
       <p>V první půl hodině odebíráme při vaření lžicí tvořící se pěnu, která ještě vynese na povrch případné nečistoty. Po odebrání pěny přidáme bylinky, které pomůžou se zlepšením <strong>stravitelnosti</strong>. Po hodině varu fazole <strong>mírně osolíme</strong>, ale není moc nutné, protože přídavek dalších ingrediencí sníží potřebu slaného dochucení pomazánky.</p>
       <p>Při vaření fazolí si připravíme cibulku, kterou velice jemně <strong>nakrájíme a spaříme</strong> vařící vodou. Po chvíli vodu slijeme a cibulku necháme prochladnout. <strong>Z kysaného zelí</strong> vymačkáme tekutinu a nakrájíme ho též na velmi drobno.</p>
       <p>Uvařené fazole necháme trochu prochladnout a <strong>vodu s bylinkami slijeme, ale nevyléváme.</strong> Budeme ji ještě potřebovat.</p>
-      <p>Fazole vložíme do sekacího mixéru a spolu s olejem a postupným přidáváním fazolového vývaru s bylinkami <strong>začneme fazole mixovat</strong>. Po přídavku panenského oleje a prvních čtyř lžic horkého vývaru z fazolí přidáme sojovou omáčku Tamari a umeocet.</p>
+      <p>Fazole vložíme do sekacího mixéru a spolu s olejem a postupným přidáváním fazolového vývaru s bylinkami <strong>začneme fazole mixovat</strong>. Po přídavku panenského oleje a prvních čtyř lžic horkého vývaru z fazolí přidáme sojovou omáčku Tamari a <a class="term" href="../slovnicek/#umeocet">umeocet</a>.</p>
       <p>Teprve pak přidáváme další vývar na zředění pomazánky. <strong>Raději po lžicích</strong> a vždy jen tolik, abychom zajistili chod mixéru. Musíme počítat i s tím, že přídavek jemně krájené, spařené cibulky a pokrájeného kysaného zelí pomazánku ještě trochu naředí.</p>
       <p>Fazole nejdříve namixujeme <strong>do hladké konzistence</strong> společně se sušeným libečkem. Přídavek libečku raději kontrolujeme ochutnáním, abychom ho nedali víc než by nám pak bylo milé. Pak teprve přidáme <strong>cibulku a zelí</strong> a opět krátce promícháme. Vše stále v mixéru.</p>
       <p>Na závěr doladíme pikantní chuť pomazánky přidáním jedné nebo i dvou lžiček <strong>rajského protlaku</strong> bez přidaného cukru. Hotovou pomazánku dáme vychladit.</p>

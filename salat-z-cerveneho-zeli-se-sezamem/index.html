@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -96,6 +98,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -118,8 +121,12 @@
         <p>Při oslabené slinivce variantu bez červené papriky.</p>
       </aside>
       <p>V naší rodině milujeme <strong>saláty v různé skladbě</strong> a bývají často hlavním jídlem dne. Zeleninové saláty <strong>doplněné semínky</strong> dodají tělu kvalitní tuky a potřebnou vlákninu. Červené zelí nakrouháme, dáme do mísy a spaříme vařící vodou.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -134,10 +141,10 @@
         <li>1 lžíce loupaného bílého sezamu</li>
         <li>1 lžička zlatého lněného semínka</li>
         <li>šťáva z jednoho citrónu</li>
-        <li>umeocet</li>
+        <li><a class="term" href="../slovnicek/#umeocet">umeocet</a></li>
         <li>1 lžíce slunečnicového oleje</li>
-        <li>koření <em>„Horalka“</em>, saturejka, bazalka, oregano, rozmarýn</li>
-        <li>sojová omáčka <em>„Tamari“</em></li>
+        <li>koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em>, saturejka, bazalka, oregano, rozmarýn</li>
+        <li>sojová omáčka <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>mořská sůl</li>
       </ul>
     </aside>

@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -95,6 +97,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -115,8 +118,12 @@
         <img src="../images/photos/salat-s-rukolou.jpg" alt="Salát s rukolou" width="500" height="500">
       </figure>
       <p>Je mnoho zeleniny, kterou lze použít do salátů a <strong>rukola</strong> svou nahořklou příchutí dokáže dát pikantnost i jednoduchému salátu z čínského zelí a mrkve. Trochu pokrájeného <strong>řapíkatého celeru</strong> zase dodá specifickou součást, na kterou v salátu radí narazíte.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -127,10 +134,10 @@
         <li>50 g strouhané mrkve</li>
         <li>50 g překrájené rukoly</li>
         <li>30 g na tenké plátky nakrájeného řapíkatého celeru</li>
-        <li>umeocet</li>
+        <li><a class="term" href="../slovnicek/#umeocet">umeocet</a></li>
         <li>trochu mořské soli</li>
         <li>1 lžíce panenského olivového oleje</li>
-        <li>trochu sojové omáčky <em>„Tamari“</em></li>
+        <li>trochu sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
       </ul>
     </aside>
 

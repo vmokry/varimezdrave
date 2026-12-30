@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -90,6 +92,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -113,8 +116,12 @@
         <p>Pro bezlepkovou dietu vyloučit tekuté polévkové koření, obsahuje fermentovanou pšenici.</p>
       </aside>
       <p>Tofu natural má v kuchyni <strong>široké použití</strong>. Je z něj připravena i tato pomazánka, která <strong>neobsahuje mléčnou bílkovinu</strong> a přitom je velmi podobná <em>„klasické“</em> tvarohové. Obsahem bílkovin jí však může směle konkurovat, a tak je vhodná pro ty, kteří nemohou výrobky z mléka, nebo je z vlastní volby nekonzumují.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -124,7 +131,7 @@
         <li>200 g tofu natural</li>
         <li>2–3 lžíce tekutého sojového nápoje (např. <em>„Kalma“</em>)</li>
         <li>1 lžička tekutého polévkového koření bez glutamanu</li>
-        <li>1 lžička umeocta</li>
+        <li>1 lžička <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>1 lžíce panenského řepkového oleje</li>
         <li>mořská sůl</li>
         <li>15–20 g krájené pažitky</li>

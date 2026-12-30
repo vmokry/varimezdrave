@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -106,6 +108,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -131,8 +134,12 @@
         <p><strong>Osobní zkušenost:</strong> Moje oslabená slinivka již tento pokrm párkrát zvládla, ale bez papriky, kukuřice a hrášku.</p>
       </aside>
       <p><strong>Kuřecí řízky nakrájíme na větší kousky</strong>, osolíme a v misce zakápneme sojovou omáčkou Tamari, olivovým olejem a promícháme, aby se olejem kousky obalily. <strong>Okořeníme kořením dle chuti</strong>. Je dobré užít alespoň čtyři druhy koření. Maso necháme v chladu asi dvě hodiny marinovat.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -147,7 +154,7 @@
         <li>koření <em>„pašerák“</em>, saturejka, červená paprika, curry, oregano, bazalka, popř. šafrán a rozmarýn</li>
         <li>100 g anglické slaniny</li>
         <li>mořská sůl</li>
-        <li>trochu sojové omáčky <em>„Tamari“</em></li>
+        <li>trochu sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
       </ul>
 
       <h3>Obloha:</h3>

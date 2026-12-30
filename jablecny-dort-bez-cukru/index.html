@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -122,6 +124,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -146,8 +149,12 @@
         <p><strong>Osobní zkušenost:</strong> Pro oslabenou slinivku je velmi vhodný.</p>
       </aside>
       <p>Tento jednoduchý <strong>jablečný dort</strong> připravuji nejen pro oslabenou slinivku, ale je velice vítán i ostatními v rodině. Protože strouhaná jablka rychle oxidují a hnědnou, je dobré si nejdříve <strong>připravit formu</strong> na dort. Tuhým máslem vytřeme dobře jak stěny tak spodní část formy a poklademe ji celozrnnými Dia piškoty po dně a svisle po jejím obvodu.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -198,7 +205,7 @@
       <p><strong>Jablečná koncentrovaná šťáva</strong> je přírodní šťáva bez přidaného cukru a je velice vhodná na přípravu moštu a také na oslazení čajů a i do pečiva. Zde ji s výhodou používám k oslazení dušených jablek v duchu zásady <strong>svůj k svému</strong>. Je k dostání v prodejnách se zdravou výživou.</p>
       <p>Moje slinivka tento <strong>dietní dort</strong> snáší velice dobře a moc <strong>chutná všem</strong>. Ti, kdo mohou, si ho vylepší ušlehanou nesladkou šlehačkou.</p>
       <p>Dopsáno později: V poslední době používám na přípravu rýžového krému většinou rýžový sušený nápoj <em>„Zajíc“</em>. Krém je možné připravit i z tekutého rýžového nápoje z krabice. Potřebně množství <strong>cca 310 g (ml).</strong></p>
-      <p><strong><em>Doplněno 11. 4. 2014:</em></strong> V poslední době dělávám tento dort s malou obměnou. Místo piškotů upeču tenký korpus z poloviční dávky na <a href="../medovy-piskot-s-jahodami/">medový piškot dle receptu z mého webu</a> a místo kukuřičného škrobu neboli maizeny již nyní dávám asi tak <strong>6 g agar-agaru</strong>, dle množství jablek. Chceme-li mít dort vyšší (tak ze 600 g jablek), tak i o gram více. Agar agar povaříme současně s jablky, <strong>jablečná hmota pak tuhne až po úplném vychlazení</strong>, takže je třeba být v klidu, protože to nejdříve vypadá, že to neztuhne nikdy :-). Tato varianta však není bezlepková, na to upozorňuji. Pro bezlepkovou dietu doporučuji jedině bezlepkové piškoty.</p>
+      <p><strong><em>Doplněno 11. 4. 2014:</em></strong> V poslední době dělávám tento dort s malou obměnou. Místo piškotů upeču tenký korpus z poloviční dávky na <a href="../medovy-piskot-s-jahodami/">medový piškot dle receptu z mého webu</a> a místo kukuřičného škrobu neboli maizeny již nyní dávám asi tak <strong>6 g <a class="term" href="../slovnicek/#agar">agar-agaru</a></strong>, dle množství jablek. Chceme-li mít dort vyšší (tak ze 600 g jablek), tak i o gram více. Agar agar povaříme současně s jablky, <strong>jablečná hmota pak tuhne až po úplném vychlazení</strong>, takže je třeba být v klidu, protože to nejdříve vypadá, že to neztuhne nikdy :-). Tato varianta však není bezlepková, na to upozorňuji. Pro bezlepkovou dietu doporučuji jedině bezlepkové piškoty.</p>
       <p><em>Alemari</em></p>
     </article>
 

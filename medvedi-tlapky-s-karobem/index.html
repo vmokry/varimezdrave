@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -112,6 +114,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -136,8 +139,12 @@
         <p><strong>Osobní zkušenost:</strong> Při oslabené slinivce jenom 4–5 kousků.</p>
       </aside>
       <p>Při pečení cukroví <strong>saháme většinou po vyzkoušených receptech</strong>, ale i ty musely být jednou připraveny poprvé. Zdravější varianta receptu na medvědí tlapky je ještě <em>„v záběhu“</em>, ale já je přislíbila a vánoční svátky jsou za chvíli, vydávám jej tedy na základě prvního pečení.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -149,7 +156,7 @@
         <li>1 rovná lžička mleté skořice BIO</li>
         <li>½ lžičky mletého hřebíčku</li>
         <li>½ lžičky mletého nového koření</li>
-        <li>15 g karobu (svatojánský chléb)</li>
+        <li>15 g <a class="term" href="../slovnicek/#karob">karobu</a> (svatojánský chléb)</li>
         <li>40 g sušeného ovesného nápoje <em>„Oves Milk“</em> nebo 40 g kaštanové mouky</li>
         <li>40 g medu</li>
         <li>1 vejce</li>
