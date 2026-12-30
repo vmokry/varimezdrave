@@ -567,6 +567,7 @@ body > header a[aria-current] {
    It is always there so that the size does not change. */
 .search label::before,
 .keep-screen-on::before,
+.tick-off::before,
 .ingredients input {
   content: "";
   flex: none;
@@ -580,13 +581,15 @@ body > header a[aria-current] {
 }
 
 .search label:has(:checked)::before,
-.keep-screen-on[aria-pressed="true"]::before {
+.keep-screen-on[aria-pressed="true"]::before,
+.tick-off[aria-pressed="true"]::before {
   background-size: 1rem;
 }
 
 /* The circle sits in the middle of the left border, half of it outside, to leave more room for the search */
 .search label::before,
-.keep-screen-on::before {
+.keep-screen-on::before,
+.tick-off::before {
   position: absolute;
   top: calc(50% - 0.7rem);
   left: calc(-0.7rem - 1px);
@@ -838,7 +841,7 @@ aside .listing > li > .no-photo {
   width: 1.75rem;
 }
 
-/* The buttons Nezhasínat displej, Vytisknout and Poslat. They look like the labels next to the search. */
+/* The buttons Nezhasínat displej, Vytisknout and Poslat, and the switch Odškrtávat. They look like the labels next to the search. */
 .recipe-actions {
   display: flex;
   flex-wrap: wrap;
@@ -846,7 +849,8 @@ aside .listing > li > .no-photo {
   margin-bottom: var(--space-large);
 }
 
-.recipe-actions button {
+.recipe-actions button,
+.tick-off {
   display: flex;
   align-items: center;
   gap: var(--space-small);
@@ -867,7 +871,8 @@ aside .listing > li > .no-photo {
   padding-left: 1rem;
 }
 
-.recipe-actions .keep-screen-on[aria-pressed="true"] {
+.recipe-actions .keep-screen-on[aria-pressed="true"],
+.tick-off[aria-pressed="true"] {
   background: var(--green);
   color: white;
 }
@@ -876,7 +881,35 @@ aside .listing > li > .no-photo {
   .recipe-actions { display: none; }
 }
 
-/* Ingredients that can be ticked off, see recipe.js. The circle takes the place of the bullet. */
+/* The switch Odškrtávat at the top right of the ingredients, see recipe.js. It is not taller than the heading with its margin. */
+.ingredients-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-large);
+  margin-bottom: var(--space-small);
+}
+
+.ingredients-heading h2 {
+  margin: 0;
+}
+
+.tick-off {
+  position: relative;
+  flex: none;
+  min-height: 2.25rem;
+  margin: -0.2rem 0;
+  padding: 0 0.6rem 0 1rem;
+}
+
+/* A bigger area for a finger */
+.tick-off::after {
+  content: "";
+  position: absolute;
+  inset: -0.35rem -0.35rem -0.35rem -1rem;
+}
+
+/* Ingredients that can be ticked off. The circle takes the place of the bullet, so that the text does not move. */
 .ingredients li:has(> label) {
   margin-left: calc(-1 * var(--space-large));
   list-style: none;
@@ -884,20 +917,21 @@ aside .listing > li > .no-photo {
 
 .ingredients label {
   display: grid;
-  grid-template-columns: 1.4rem 1fr;
-  gap: 0.6rem;
-  padding: 0.15rem 0;
+  grid-template-columns: 1.2rem 1fr;
+  gap: calc(var(--space-large) - 1.2rem);
   cursor: pointer;
 }
 
 .ingredients input {
   appearance: none;
-  margin: 0.1rem 0 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.25rem 0 0;
   cursor: pointer;
 }
 
 .ingredients input:checked {
-  background-size: 1rem;
+  background-size: 0.85rem;
 }
 
 .ingredients label:has(:checked) > span {
@@ -1006,7 +1040,8 @@ a.term[aria-expanded="true"]::after {
   .categories li:has([aria-current]):hover,
   #results button[aria-pressed="true"]:hover,
   .search label:has(:checked):hover,
-  .recipe-actions .keep-screen-on[aria-pressed="true"]:hover {
+  .recipe-actions .keep-screen-on[aria-pressed="true"]:hover,
+  .tick-off[aria-pressed="true"]:hover {
     background-color: var(--green-dark);
     border-color: var(--green-dark);
   }
@@ -1024,6 +1059,7 @@ a.term[aria-expanded="true"]::after {
   /* The light ones turn light green, so that they don't look switched on */
   .search label:hover,
   .recipe-actions button:hover,
+  .tick-off:hover,
   .categories li:hover,
   #results button:hover {
     background-color: var(--green-light);
@@ -1110,7 +1146,7 @@ body > footer p + p {
   @page { margin: 14mm; }
 
   body { background: white; font-size: 10pt; line-height: 1.4; }
-  body > header, body > footer, .search, .related, .comments, .recipe-actions, .tips { display: none; }
+  body > header, body > footer, .search, .related, .comments, .recipe-actions, .tick-off, .tips { display: none; }
   main, main.recipe { display: block; padding: 0; }
 
   h2 { margin: 0.4cm 0 0.1cm; font-size: 14pt; }

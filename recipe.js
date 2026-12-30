@@ -1,17 +1,43 @@
 /*
-  Recipes: ingredients that can be ticked off and the buttons "Vytisknout" and "Poslat".
-  Nothing is stored: ticked ingredients are clear again after a reload.
+  Recipes: the switch "Odškrtávat" for ticking off ingredients and the buttons "Vytisknout" and "Poslat".
+  Nothing is stored: the switch is off again on the next page.
 */
 
-// The text of each ingredient moves into a label with a checkbox
-for (const item of document.querySelectorAll(".ingredients li")) {
-  const label = document.createElement("label");
-  const checkbox = document.createElement("input");
-  const text = document.createElement("span");
-  checkbox.type = "checkbox";
-  text.append(...item.childNodes);
-  label.append(checkbox, text);
-  item.append(label);
+// The ingredients are a plain list. The switch next to their heading adds a checkbox to each of them.
+{
+  const heading = document.querySelector(".ingredients h2");
+  const items = document.querySelectorAll(".ingredients li");
+  const row = document.createElement("div");
+  const button = document.createElement("button");
+  row.className = "ingredients-heading";
+  button.type = "button";
+  button.className = "tick-off";
+  button.textContent = "Odškrtávat";
+  button.setAttribute("aria-pressed", "false");
+  heading.before(row);
+  row.append(heading, button);
+
+  // The text moves into a label with the checkbox. An open explanation (glossary.js) stays outside of it.
+  const addCheckbox = item => {
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    const text = document.createElement("span");
+    checkbox.type = "checkbox";
+    text.append(...[...item.childNodes].filter(node => !node.matches?.(".term-note")));
+    label.append(checkbox, text);
+    item.prepend(label);
+  };
+
+  const removeCheckbox = item => {
+    const label = item.querySelector("label");
+    label.replaceWith(...label.querySelector("span").childNodes);
+  };
+
+  button.addEventListener("click", () => {
+    const on = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", on);
+    items.forEach(on ? addCheckbox : removeCheckbox);
+  });
 }
 
 document.querySelector(".print").addEventListener("click", () => window.print());
