@@ -249,7 +249,7 @@ button {
 /* Chips to choose from: categories, categories above the results and related searches */
 .categories li,
 #results button {
-  padding: var(--space-small) var(--space);
+  padding: var(--space-small) 0.75rem;     /* narrow sides, so that more of them fit in a row */
   border-radius: var(--radius);
   background: var(--beige-dark);
   color: var(--green-dark);
