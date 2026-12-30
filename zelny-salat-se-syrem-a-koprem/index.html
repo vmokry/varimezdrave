@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -91,6 +93,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -113,8 +116,12 @@
         <p>Pro oslabenou slinivku je vhodný raději bez jakéhokoliv pečiva jako dělená strava.</p>
       </aside>
       <p>Salátů z bílého zelí <strong>existuje mnoho variant</strong> a mohu říci, že se od sebe obsahem surovin liší málo. <strong>Způsob dochucení</strong> je však v závěru vždy různý. Salát změní chuť i podobu a je po každé jiný. Do tohoto salátu raději dvě třetiny z nakrouhaného množství syrového bílého zelí spaříme.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -127,7 +134,7 @@
         <li>100 g plátkového sýru <em>„30% Eidam“</em></li>
         <li>200 g bílého jogurtu</li>
         <li>kopr čerstvý, sušený, popř. mražený</li>
-        <li>1–2 lžičky umeocta</li>
+        <li>1–2 lžičky <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>mletý kmín</li>
         <li>mořská sůl</li>
       </ul>

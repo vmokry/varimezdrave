@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -93,6 +95,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -112,8 +115,12 @@
         <img src="../images/photos/rajcatovy-salat-s-paprikou.jpg" alt="Rajčatový salát s paprikou" width="500" height="500">
       </figure>
       <p>Tomuto salátu s oblibou říkávám <strong><em>„syrové lečo“</em></strong>. Je připraven téměř ze stejné zeleniny, ale v jiné konzistenci. Příprava salátu je velmi jednoduchá a rychlá. Omytou a očištěnou zeleninu nakrájíme na kousky, <strong>cibulku s pórkem na jemno</strong> a vše v míse spolu se sušenými bylinkami zlehka promícháme.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -124,10 +131,10 @@
         <li>cca 100 g červené cibulky</li>
         <li>cca 200 g zelené papriky</li>
         <li>30 g pórku</li>
-        <li>1 lžíce umeocta</li>
+        <li>1 lžíce <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>1 lžíce panenského olivového oleje</li>
         <li>sušená bazalka, oregano, saturejka</li>
-        <li>trošku sojové omáčky <em>„Tamari“</em></li>
+        <li>trošku sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>mořská sůl</li>
         <li>trochu čerstvé petrželové natě</li>
       </ul>

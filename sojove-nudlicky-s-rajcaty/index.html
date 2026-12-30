@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -126,6 +128,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -146,8 +149,12 @@
         <img src="../images/photos/sojove-nudlicky-s-rajcaty.jpg" alt="Sojové nudličky s rajčaty" width="500" height="500">
       </figure>
       <p>Obohatíme-li sojové maso o zeleninu a mandle, přidáme pokrmu <strong>na výživnosti a sytosti</strong> a lehce připravíme z jednoho sáčku nudliček dvě až tři porce. <strong>Naložené sojové</strong> nudličky, restované s rajčaty a kedlubnou získají na pikantnosti přidáním čerstvého libečku.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -161,8 +168,8 @@
         <li>30 g mandlí</li>
         <li>panenský olivový olej</li>
         <li>koření <em>„Maso na šalvěji“</em>, bazalka, saturejka</li>
-        <li>přírodně fermentovaná sojová omáčka <em>„Tamari“</em></li>
-        <li>umeocet</li>
+        <li>přírodně fermentovaná sojová omáčka <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
+        <li><a class="term" href="../slovnicek/#umeocet">umeocet</a></li>
         <li>čerstvý nebo mražený libeček – nať</li>
         <li>bramborová kaše</li>
         <li>panenský řepkový olej na omaštění kaše</li>

@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -100,6 +102,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -119,8 +122,12 @@
         <img src="../images/photos/cervena-repa-s-mrkvi-a-krenem.jpg" alt="Červená řepa s mrkví a křenem" width="500" height="500">
       </figure>
       <p>Červená řepa bývá v našem jídelníčku opomíjena, ač patří mezi <strong>levné zdroje</strong> velice cenných ochranných látek pro náš organizmus. Je <strong>silně zásaditá</strong> a jako taková patří mezi důležitou zeleninu, chránící naše tělo především proti mykózám.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -130,7 +137,7 @@
         <li>150 g očištěné čerstvé syrové červené řepy</li>
         <li>120 g očištěné mrkve</li>
         <li>½ citrónu na šťávu</li>
-        <li>½ lžičky sojové omáčky <em>„Tamari“</em></li>
+        <li>½ lžičky sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>25–30 g strouhaného křenu</li>
         <li>1 bílý jogurt (cca 150–175 g)</li>
         <li>2–3 kapky citrónového arom. oleje <em>„Just“</em></li>

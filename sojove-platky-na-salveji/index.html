@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -99,6 +101,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -119,8 +122,12 @@
         <img src="../images/photos/sojove-platky-na-salveji.jpg" alt="Sojové plátky na šalvěji" width="500" height="500">
       </figure>
       <p>Naložené sojové maso v plátcích získá přidaným kořením úplně jinou příchuť. Marináda se dostane i <strong>do vláknité struktury</strong> plátku a maso ochutí i zevnitř. Nejdříve si sojové plátky uvaříme pouze <strong>ve slané vodě</strong> dle návodu do měkka.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -130,8 +137,8 @@
         <li>80 g sojových plátků (1balíček)</li>
         <li>koření na marinádu: <em>„Maso na šalvěji“</em> a oregano</li>
         <li>olivový olej <em>„extra virgin“</em></li>
-        <li>sojová omáčka <em>„Tamari“</em></li>
-        <li>umeocet</li>
+        <li>sojová omáčka <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
+        <li><a class="term" href="../slovnicek/#umeocet">umeocet</a></li>
         <li>30 g pórku převážně zelené části</li>
         <li>200 g cibule</li>
         <li>koření <em>„pašerák“</em>, muškátový oříšek, kurkuma</li>

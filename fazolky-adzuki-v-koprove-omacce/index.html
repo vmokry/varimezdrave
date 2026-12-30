@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -103,6 +105,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -128,8 +131,12 @@
         <p>Pro bezlepkovou dietu zvolit jenom sojovou omáčku <em>„Tamari“</em>, ta je vyrobena čistě ze soji.</p>
       </aside>
       <p>Všestranně vyvážené a dobře stravitelné jídlo můžeme připravit <strong>z fazolek adzuki</strong>. Nejdříve si tyto malé hnědé fazolky, probudíme k životu tím, že je <strong>necháme 2–3 dny</strong> na mělké misce zalité vodu bobtnat a klíčit. Vodu denně vyměňujeme. Až mají fazolky malé klíčky, jsou připraveny k dalšímu zpracování.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -142,8 +149,8 @@
         <li>50 g hladké rýžové mouky</li>
         <li>700 ml vody na záklechtku</li>
         <li>1 lžíce panenského řepkového oleje</li>
-        <li>1 lžíce umeocta</li>
-        <li>1 lžička sojové omáčky <em>„Johsen Shoyu“ nebo „Tamari“</em></li>
+        <li>1 lžíce <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
+        <li>1 lžička sojové omáčky <em>„Johsen Shoyu“ nebo „<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>1 svazek kopru</li>
         <li>saturejka, bazalka, oregano</li>
         <li>mořská sůl</li>

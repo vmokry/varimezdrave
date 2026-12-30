@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -121,6 +123,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -145,8 +148,12 @@
         <p><strong>Osobní zkušenost:</strong> Pro oslabenou slinivku je jídlo vhodné, i když je lehce pikantní. Množství zázvoru viz poznámka dole.</p>
       </aside>
       <p><strong>Kurkuma</strong> tvoří hlavní složku nejen koření curry, ale dává se přímo do většiny indických jídel spolu s dalšími bylinkami. Kurkuma je považována za <strong>ajurvédské koření života</strong> a v našich krajích jsou její kvality zatím nedoceněny. Její přítomnost v rizotu nás rázem přenese do dalekých krajin.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -162,14 +169,14 @@
         <li>mořská sůl</li>
         <li>1 lžička kurkumy</li>
         <li>1 lžíce panenského kmínového oleje</li>
-        <li>1 lžička sojové omáčky <em>„Tamari“</em></li>
+        <li>1 lžička sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>1 rovná polévková lžíce ghí (přepuštěné máslo)</li>
         <li>strouhaný čerstvý zázvor dle chuti a touhy po pikantnosti (5–10 g)</li>
         <li>2 polévkové lžíce čerstvé nebo mražené petrželky</li>
         <li>200 g očištěné cukety + 300 ml vody</li>
         <li>trošku mořské soli na vaření cukety +</li>
         <li>½ lžičky mletého kmínu</li>
-        <li>½ lžičky koření <em>„Horalka“</em></li>
+        <li>½ lžičky koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em></li>
       </ul>
     </aside>
 

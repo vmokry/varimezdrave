@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -107,6 +109,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -128,8 +131,12 @@
         <img src="../images/photos/kedlubnova-polevka.jpg" alt="Kedlubnová polévka s misem" width="500" height="500">
       </figure>
       <p>Abych na chvíli odbočila od pečení, připravila jsem vám na ochutnání jemnou polévku z mladé kedlubny. <strong>S muškátovým oříškem</strong> získá úplně jinou chuť a díky přídavku misa i cenné enzymy a minerály. Takže směle do vaření!</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -139,7 +146,7 @@
         <li>220–250 g očištěné mladé kedlubny (zhruba 1 větší)</li>
         <li>500 ml kvalitní vody</li>
         <li>špetka mořské soli</li>
-        <li>1 lžička koření <em>„Horalka“</em></li>
+        <li>1 lžička koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em></li>
         <li>1 lístek čerstvého libečku</li>
         <li>trošku mletého kmínu</li>
         <li>muškátový oříšek</li>
@@ -164,7 +171,7 @@
       <h2>Poznámka</h2>
       <p><strong>Rýžové miso</strong> pochází z Japonska a řadí se mezi tradiční pokrmy japonské kuchyně. Je však k dostání již i u nás v prodejnách se zdravou výživou a může obohatit náš jídelníček o velice cenné enzymy a minerání látky. Používá se především <strong>na dochucení</strong> omáček, polévek a dalších pokrmů, ale přidává se vždy již jenom v závěru vaření anebo do hotových horkých pokrmů. Jen tak zůstanou zachovány všechny jeho výživné látky.</p>
       <p>Miso obecně patří k léčivým potravinám. Rýžové miso je fermentovaná pasta ze sojových bobů a rýže. Je dobrým <strong>zdrojem esenciálních aminokyselin</strong>, některých vitamínů a minerálů. Je nízkotučné a nízkokalorické.</p>
-      <p>Dle nových výzkumů se ukazuje, že denní konzumace misa napomáhá ke <strong>snížení cholesterolu</strong> a zvýšení celkové imunity. Také alkalizuje krev a ruší působení některých karcinogenů. Chuťově připomíná maggi a nemáte-li ho, dochuťte si polévku třeba sojovou omáčkou Tamari.</p>
+      <p>Dle nových výzkumů se ukazuje, že denní konzumace misa napomáhá ke <strong>snížení cholesterolu</strong> a zvýšení celkové imunity. Také alkalizuje krev a ruší působení některých karcinogenů. Chuťově připomíná maggi a nemáte-li ho, dochuťte si polévku třeba sojovou omáčkou <a class="term" href="../slovnicek/#tamari">Tamari</a>.</p>
       <p><em>Alemari</em></p>
     </article>
 

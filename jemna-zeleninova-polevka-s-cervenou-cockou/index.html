@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -100,6 +102,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -121,8 +124,12 @@
         <img src="../images/photos/jemna-zeleninova-polevka-s-cervenou-cockou.jpg" alt="Jemná zeleninová polévka s červenou čočkou" width="500" height="500">
       </figure>
       <p>Tato jemná polévka je velice <strong>vhodná do dietního režimu</strong> pro oslabenou slinivku, ale i do dětského jídelníčku. Obsahuje kvalitní rostlinné bílkoviny a minerály. Na přípravu není složitá, vzhledem k tomu, že <strong>červená čočka</strong> nepotřebuje žádné namáčení.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -136,7 +143,7 @@
         <li>2 vrchovaté lžičky sušené majoránky</li>
         <li>7 kuliček nového koření</li>
         <li>1 rovná lžička mletého kmínu</li>
-        <li>1 vrchovatá lžička koření <em>„Horalka“</em></li>
+        <li>1 vrchovatá lžička koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em></li>
         <li>2 l vody</li>
         <li>mořská sůl</li>
         <li>trochu panenského oleje (řepkový, slunečnicový apod.)</li>

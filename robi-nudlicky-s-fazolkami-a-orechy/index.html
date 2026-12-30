@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -122,6 +124,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -142,15 +145,19 @@
         <img src="../images/photos/robi-nudlicky-s-fazolkami.jpg" alt="Robi nudličky s fazolkami a ořechy" width="500" height="500">
       </figure>
       <p>Robi maso lze připravovat na mnoho způsobů a bude vždy chutné, pakliže ho <strong>dobře okořeníme nebo i naložíme</strong>. Vyzkoušejte si jej <strong>s fazolkami</strong> a s přídavkem vlašských ořechů. Pokrm obsahuje dostatek bílkovin, minerálních látek, vlákniny i vitamínů a tělu dobře poslouží k zasycení.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
     <aside class="ingredients">
       <h2>Ingredience</h2>
       <ul>
-        <li>1 balíček <em>„Robi nudliček“</em> (300 g)</li>
+        <li>1 balíček <em>„<a class="term" href="../slovnicek/#robi">Robi</a> nudliček“</em> (300 g)</li>
         <li>500 g očištěných zelených nebo žlutých fazolek</li>
         <li>150 g cibule</li>
         <li>50 g panenského olivového oleje (5 polévkových lžic)</li>
@@ -166,7 +173,7 @@
       <h3>Marináda na Robi:</h3>
       <ul>
         <li>1 lžíce panenského olivového oleje</li>
-        <li>1 lžička sojové omáčky (nejlépe japonské <em>„Tamari“</em>)</li>
+        <li>1 lžička sojové omáčky (nejlépe japonské <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em>)</li>
         <li>1 rovná lžička sušené bazalky</li>
         <li>1 rovná lžička sušeného estragonu</li>
         <li>1 rovná lžička jemného curry</li>
@@ -181,7 +188,7 @@
 
       <h3>Na dochucení a zvýraznění:</h3>
       <ul>
-        <li>1 lžička umeoctu</li>
+        <li>1 lžička <a class="term" href="../slovnicek/#umeocet">umeoctu</a></li>
         <li>1 lžička panenského kmínového oleje (viz poznámka dole)</li>
         <li>2 lžičky sojové omáčky <em>„Tamari“</em> nebo dle chuti</li>
         <li>čerstvá petrželka</li>

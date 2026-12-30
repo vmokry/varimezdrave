@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -99,6 +101,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -121,8 +124,12 @@
         <p><strong>Osobní zkušenost:</strong> Pro oslabenou slinivku je v malém množství též vhodná.</p>
       </aside>
       <p>Možná se vám také někdy stává, že v ledničce <strong>nemáte mnoho surovin</strong> a přemýšlíte co z dostupných udělat. Máte-li v ní tvaroh, lze vždy připravit pomazánku. Tentokrát mi zbyl i svazek ředkviček a nová pomazánka byla zanedlouho na světě. Je zajímavá <strong>svou krémovou konzistencí</strong> a jinou pikantností než jak jsme zvyklí.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -133,13 +140,13 @@
         <li>cca 50 g čerstvého másla nebo 45 g přepuštěného másla <em>„ghí“</em></li>
         <li>140 g ředkviček</li>
         <li>1 lžička mletého kmínu</li>
-        <li>koření <em>„Horalka“</em></li>
-        <li>2 lžičky umeocta</li>
+        <li>koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em></li>
+        <li>2 lžičky <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>30 g jemných ovesných vloček + 80 ml vařící vody (na nabobtnání)</li>
         <li>1 lžička kvalitní hořčice bez cukru (<em>„Delikates“</em> Alnatura apod.)</li>
         <li>15 g namixovaných lněných nebo i chia semínek</li>
         <li>1 lžička panenského kmínového nebo i jiného panenského oleje</li>
-        <li>2 lžičky sojové omáčky <em>„Tamari“</em></li>
+        <li>2 lžičky sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>40–50 g na jemno pokrájené cibulky (pro oslabenou slinivku krátce spařit vařící vodou)</li>
         <li>mořská sůl na dochucení</li>
       </ul>

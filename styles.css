@@ -491,8 +491,10 @@ body > header a[aria-current] {
   cursor: pointer;
 }
 
-/* The search and all three labels in one row, the labels with two lines of text to leave more room for the search */
-@media (min-width: 50rem) {
+/* On a tablet the search has its own row and the labels are below it */
+
+/* The search and all four labels in one row, the labels with two lines of text to leave more room for the search */
+@media (min-width: 62rem) {
   .search input[type="search"] { flex: 1 1 12rem; }
 
   .search label {
@@ -509,13 +511,17 @@ body > header a[aria-current] {
   margin-right: var(--space-small);
 }
 
-/* On a phone the icon is above the text so that three labels fit side by side. The longest one has two lines of text. */
+/* On a phone the icon is above the text and the text has two lines, so that four labels fit side by side */
 @media (max-width: 43.99rem) {
+  .search { column-gap: 0.35rem; }
+
   .search label {
-    flex: 1 1 auto;
+    flex: 1 1 min-content;
     flex-direction: column;
-    padding: 0.4rem 0.25rem;
+    width: min-content;
+    padding: 0.4rem 0.1rem;
     text-align: center;
+    white-space: normal;
   }
 
   .search label img {
@@ -535,6 +541,11 @@ body > header a[aria-current] {
   }
 }
 
+/* "< 30 min" stays on one line, except on the narrowest phones, where the four labels would not fit side by side */
+@media (min-width: 24rem) {
+  .search .quick { white-space: nowrap; }
+}
+
 /* The icon is white on a green, switched-on label or button */
 .search label:has(:checked) img,
 .keep-screen-on[aria-pressed="true"] img {
@@ -551,10 +562,11 @@ body > header a[aria-current] {
   opacity: 0;
 }
 
-/* A circle on labels and buttons that switch on and off: empty when off, with a check mark when on.
+/* A circle on labels, buttons and ingredients that switch on and off: empty when off, with a check mark when on.
    It is always there so that the size does not change. */
 .search label::before,
-.keep-screen-on::before {
+.keep-screen-on::before,
+.ingredients input {
   content: "";
   flex: none;
   box-sizing: border-box;
@@ -818,12 +830,18 @@ aside .listing > li > .no-photo {
   width: 1.75rem;
 }
 
-/* Looks like the labels next to the search. Hidden where the browser can't do it, see keep-screen-on.js. */
-.keep-screen-on {
+/* The buttons Nezhasínat displej, Vytisknout and Poslat. They look like the labels next to the search. */
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  margin-bottom: var(--space-large);
+}
+
+.recipe-actions button {
   display: flex;
   align-items: center;
   gap: var(--space-small);
-  margin-bottom: var(--space-large);
   padding-right: 0.7rem;
   padding-left: 0.5rem;
   border: 2px solid var(--green);
@@ -831,13 +849,72 @@ aside .listing > li > .no-photo {
   color: var(--green-dark);
 }
 
-.keep-screen-on[aria-pressed="true"] {
+.recipe-actions img {
+  width: 1.5rem;
+}
+
+/* Hidden where the browser can't do it, see keep-screen-on.js */
+.recipe-actions .keep-screen-on[aria-pressed="true"] {
   background: var(--green);
   color: white;
 }
 
-.keep-screen-on img {
-  width: 1.5rem;
+@media (scripting: none) {
+  .recipe-actions { display: none; }
+}
+
+/* Ingredients that can be ticked off, see recipe.js. The circle takes the place of the bullet. */
+.ingredients li:has(> label) {
+  margin-left: calc(-1 * var(--space-large));
+  list-style: none;
+}
+
+.ingredients label {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.6rem;
+  padding: 0.15rem 0;
+  cursor: pointer;
+}
+
+.ingredients input {
+  appearance: none;
+  margin: 0.1rem 0 0;
+  cursor: pointer;
+}
+
+.ingredients input:checked {
+  background-size: 1rem;
+}
+
+.ingredients label:has(:checked) > span {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Tips picked from the author's replies to readers */
+.tips {
+  margin-top: var(--space-section);
+  padding: var(--space);
+  border-radius: var(--radius);
+  background: var(--sage);
+}
+
+.tips h2 {
+  margin-top: 0;
+}
+
+.tips h3 {
+  margin: var(--space) 0 0.25rem;
+  font-size: var(--font-size);
+}
+
+.tips > :last-child {
+  margin-bottom: 0;
+}
+
+.source {
+  color: var(--text-muted);
 }
 
 .recipe article > h2:first-child {
@@ -864,6 +941,49 @@ aside .listing > li > .no-photo {
 }
 
 
+/* ---------- Glossary ---------- */
+
+/* An unusual ingredient. Green with a chevron opens an explanation right here (glossary.js), brick red links lead to another page. */
+a.term {
+  color: var(--green);
+  font-weight: 700;
+}
+
+a.term::after {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.25em;
+  background: currentColor;
+  mask: url("images/icons/caret-down.svg") center / contain no-repeat;
+  transition: transform 0.15s;
+}
+
+a.term[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.term-note {
+  margin: 0.25rem 0 var(--space);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--sage);
+}
+
+.ingredients .term-note {
+  margin: 0.25rem 0 var(--space-small) 2rem;
+}
+
+.term-note p {
+  margin-bottom: var(--space-small);
+}
+
+.term-note > :last-child {
+  margin-bottom: 0;
+}
+
+
 /* ---------- Buttons, labels and chips under the mouse and when pressed ---------- */
 
 /* Only with a mouse: on a touch screen the color would stay after a tap.
@@ -873,7 +993,7 @@ aside .listing > li > .no-photo {
   .categories li:has([aria-current]):hover,
   #results button[aria-pressed="true"]:hover,
   .search label:has(:checked):hover,
-  .keep-screen-on[aria-pressed="true"]:hover {
+  .recipe-actions .keep-screen-on[aria-pressed="true"]:hover {
     background-color: var(--green-dark);
     border-color: var(--green-dark);
   }
@@ -890,7 +1010,7 @@ aside .listing > li > .no-photo {
 
   /* The light ones turn light green, so that they don't look switched on */
   .search label:hover,
-  .keep-screen-on:hover,
+  .recipe-actions button:hover,
   .categories li:hover,
   #results button:hover {
     background-color: var(--green-light);
@@ -971,10 +1091,32 @@ body > footer p + p {
 }
 
 
-/* ---------- Print: just the recipe ---------- */
+/* ---------- Print: just the recipe, on as few pages as possible ---------- */
 
 @media print {
-  body { background: white; font-size: 11pt; }
-  body > header, body > footer, .search, .related, .comments, .keep-screen-on { display: none; }
-  main { padding: 0; }
+  @page { margin: 14mm; }
+
+  body { background: white; font-size: 10pt; line-height: 1.4; }
+  body > header, body > footer, .search, .related, .comments, .recipe-actions, .tips { display: none; }
+  main, main.recipe { display: block; padding: 0; }
+
+  h2 { margin: 0.4cm 0 0.1cm; font-size: 14pt; }
+  h3 { margin: 0.3cm 0 0.1cm; font-size: 11pt; }
+  p { margin-bottom: 0.2cm; }
+  a, a.term { color: inherit; font-weight: inherit; text-decoration: none; }
+  a.term::after, .term-note { display: none; }
+
+  /* Only the main photo, small in the corner */
+  .recipe > article figure { display: none; }
+  .author-note { margin: 0.2cm 0; padding: 0; background: none; }
+  .recipe > header h1 { margin-bottom: 0.2cm; font-size: 20pt; }
+  .recipe > header figure { float: right; width: 5cm; margin: 0 0 0.4cm 0.6cm; }
+
+  /* Ingredients in two columns, with bullets instead of the circles */
+  .recipe > .ingredients { position: static; clear: both; max-height: none; margin: 0.3cm 0; padding: 0.3cm 0.4cm; columns: 2; overflow: visible; }
+  .recipe > .ingredients :is(h2, h3) { break-after: avoid; }
+  .recipe > .ingredients li { margin: 0; list-style: disc; break-inside: avoid; }
+  .ingredients label { display: block; padding: 0; }
+  .ingredients label:has(:checked) > span { color: inherit; text-decoration: none; }
+  .ingredients input { display: none; }
 }

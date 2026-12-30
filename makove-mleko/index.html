@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -93,6 +94,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -114,8 +116,12 @@
         <img src="../images/photos/makove-mleko.jpg" alt="Makové „mléko“" width="500" height="500">
       </figure>
       <p>Ne každý <strong>snáší dobře mák</strong> a přitom je to potravina, která je svým obsahem <strong>přírodního vápníku</strong> s jinými nesrovnatelná.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -150,6 +156,18 @@
       <p>Doplněno dne 5. 10. 2014. Obdržela jsem <strong>informaci</strong> od jedné čtenářky, že dle některých zahraničních zdrojů není vhodná konzumace makového mléka ve velkém množství, vzhledem ke zbytkovému případnému možnému obsahu opiátů. Sama nepovažuji tuto informaci za poplašnou, natolik makové mléko používám již přes deset let bez újmy na zdraví ba naopak jako zásaditý pokrm, který dodává velké množství vápníku. Proto si tedy dovoluji upozornit, že i zde platí pravidlo <em>všeho s mírou</em> a jeho použití je již jen na vás samotných a na tom jak se sami svobodně rozhodnete. Určitě však strach není dobrý rádce.</p>
       <p><em>Alemari</em></p>
     </article>
+
+
+    <section class="tips">
+      <h2>Rady z komentářů</h2>
+      <h3>Nemáte mlýnek na mák?</h3>
+      <p>To je lepší si namočit přes noc mák nenamletý přímo do vody a ráno jen mixovat a zcedit a pít.</p>
+      <h3>Jak uchovávat mák?</h3>
+      <p>Osobně kupuji mák na celý rok dopředu hned po sklizni a uchovávám ho celý rok v mrazničce…</p>
+      <h3>Vydrží mléko do druhého dne?</h3>
+      <p>Skladovat nedoporučuji z důvodu, že nápoj pak oxiduje a může se zkazit.</p>
+      <p class="source">Alemari v odpovědích čtenářům.</p>
+    </section>
 
 
     <section class="related">

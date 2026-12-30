@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -121,6 +123,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -145,20 +148,24 @@
         <p>Pro oslabenou slinivku je vhodné i dýni Hokaido raději oloupat.</p>
       </aside>
       <p>S dýní Hokaido můžeme uvařit jednoduchou a <strong>rychlou večeři</strong> nebo oběd. Pakliže ji přidáme k <strong>robi masu</strong>, hned tu máme výživný a sytící pokrm, plný kvalitních bílkovin, sacharidů i minerálních látek.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
     <aside class="ingredients">
       <h2>Ingredience</h2>
       <ul>
-        <li>½ balíčku <em>„Robi nudliček“</em> (150 g)</li>
+        <li>½ balíčku <em>„<a class="term" href="../slovnicek/#robi">Robi</a> nudliček“</em> (150 g)</li>
         <li>250 g od jader očištěné dýně hokaido, popř. oloupané <em>(pro oslabené trávení)</em> a nakrájené na kostky</li>
         <li>100 g cibule</li>
         <li>30 g panenského olivového oleje (3 polévkové lžíce)</li>
         <li>½ lžičky kurkumy</li>
-        <li>trošku sojové omáčky <em>„Tamari“</em></li>
+        <li>trošku sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>trošku sušeného libečku (max. půl rovné čaj. lžičky)</li>
         <li>lžička kmínového panenského oleje</li>
         <li>mořská sůl</li>
@@ -168,7 +175,7 @@
       <ul>
         <li>panenský olivový olej</li>
         <li>sojová omáčka (nejlépe <em>„Tamari“</em>)</li>
-        <li>umeocet</li>
+        <li><a class="term" href="../slovnicek/#umeocet">umeocet</a></li>
         <li>koření <em>„Maso na šalvěji“</em></li>
         <li>trochu mořské soli</li>
       </ul>

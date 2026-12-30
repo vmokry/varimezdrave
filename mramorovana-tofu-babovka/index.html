@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -144,6 +146,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -165,8 +168,12 @@
         <img src="../images/photos/mramorovana-tofu-babovka.jpg" alt="Mramorovaná tofu bábovka" width="500" height="500">
       </figure>
       <p>Použití tofu naturalje v kuchyni velice široké. Prvotním záměrem <strong>upečení mramorované tofu bábovky</strong> bylo ověření, že i zde může tofu plnohodnotně <strong>nahradit</strong> původní tvaroh, a tak se toto pečivo stane vhodné i pro lidi s alergií na mléčnou bílkovinu.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -180,7 +187,7 @@
         <li>90 g panenského oleje (sezamový, slunečnicový, řepkový)</li>
         <li>70 g sojového nápoje (např. <em>„Linie Soja Milk“</em>+ 50 ml teplé vody)</li>
         <li>10–13 g kypřicího prášku bez fosfátů</li>
-        <li>10–15 g karobu</li>
+        <li>10–15 g <a class="term" href="../slovnicek/#karob">karobu</a></li>
         <li>25 g mletého kokosu (nemusí nutně být)</li>
         <li>3 kapky citrónového arom. oleje <em>„Just“</em></li>
         <li>olej nebo tuk na vymazání formy</li>

@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -120,6 +122,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -144,8 +147,12 @@
         <p>Pro bezlepkovou dietu použít těstoviny pohankové.</p>
       </aside>
       <p>K jakýmkoliv <strong>celozrnným těstovinám</strong> si můžeme připravit velice chutnou, jemnou a pikantní <strong>omáčku z mrkve. Ochucení křenem</strong> mírně připomíná křenovou omáčku, ale výsledná chuť je jiná. Jako obohacení celého pokrmu přidáme vařenou cizrnu, která svojí oříškovou chutí pokrm doladí.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -161,8 +168,8 @@
         <li>1 rovná lžička mořské soli</li>
         <li>30 g hladké rýžové mouky</li>
         <li>40 g sušeného sojového nápoje <em>„Zajíc“</em> s příchutí smetany</li>
-        <li>0,5–1 lžíci umeocta</li>
-        <li>1 lžička sojové omáčky <em>„Tamari“</em></li>
+        <li>0,5–1 lžíci <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
+        <li>1 lžička sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>15–20 g strouhaného křenu</li>
         <li>1 lžička panenského oleje (sezamový, slunečnicový, řepkový)</li>
         <li>100 g vařené cizrny</li>

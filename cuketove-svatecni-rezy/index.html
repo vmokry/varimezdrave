@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -139,6 +141,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -164,8 +167,12 @@
         <p><strong>Osobní zkušenost:</strong> Pro oslabenou slinivku nejlépe jen v klidovém období, v dietnější podobě a v omezeném množství, <em>viz poznámka.</em></p>
       </aside>
       <p>Určitě víte a znáte, že se z cukety <strong>může upéci i buchta.</strong> Zkoušela jsem připravit zdravější podobu této letní a podzimní dobroty, kterou by navíc mohli i lidé s dietním omezením, např. celiatici nebo alergici na laktózu. <strong>Vyšla pochoutka,</strong> která nám doma okamžitě zachutnala.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -185,7 +192,7 @@
         <li>30 g ječmenného sušeného <em>„Sladovitu“</em> (pro bezlepkovou dietu nepoužívat, dát třeba víc datlí)</li>
         <li>2 lžíce panenského oleje (sezamový, slunečnicový apod.)</li>
         <li>40 g rozmixovaných kakaových bobů</li>
-        <li>2 lžičky kakaa (popř. karobu)</li>
+        <li>2 lžičky kakaa (popř. <a class="term" href="../slovnicek/#karob">karobu</a>)</li>
         <li>50 g pokrájených sušených datlí</li>
         <li>50 g na hrubo nasekaných vlašských ořechů (do odlehčené varianty bez ořechů)</li>
         <li>20 g čerstvě namixovaných lněných semínek</li>

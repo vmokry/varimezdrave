@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -111,6 +113,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -130,15 +133,19 @@
         <img src="../images/photos/spaldove-kernoto-s-marinovanym-tofu.jpg" alt="Špaldové kernoto s marinovaným tofu" width="500" height="500">
       </figure>
       <p>Špaldové kernoto je vzhledově podobné klasickým ječným kroupám, které známe z příprav jitrnic a různých polévek. Kernoto jsou však <em>„kroupy“</em> z nejkvalitnější <strong>pšenice špaldy</strong>. Je to vlastně podoba zrna, obroušeného od tvrdé obalové vrstvy.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
     <aside class="ingredients">
       <h2>Ingredience</h2>
       <ul>
-        <li>200 g špaldového kernota</li>
+        <li>200 g špaldového <a class="term" href="../slovnicek/#kernoto">kernota</a></li>
         <li>400 ml vody na kernoto</li>
         <li>1 vrchovatá lžička koření <em>„pašerák“</em></li>
         <li>½ lžičky saturejky</li>
@@ -151,7 +158,7 @@
         <li>100 g rajského pyré <em>„Passata di pomodoro“</em></li>
         <li>10 g čerstvé petrželové natě</li>
         <li>1 rovná lžička sušeného granulovaného česneku</li>
-        <li>1 lžičky sojové omáčky <em>„Tamari“</em></li>
+        <li>1 lžičky sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>1 okurek na oblohu</li>
         <li>mořská sůl</li>
       </ul>

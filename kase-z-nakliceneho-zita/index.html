@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -109,6 +111,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -132,8 +135,12 @@
         <p>Při oslabené slinivce oříšky raději vyloučit.</p>
       </aside>
       <p>Velmi výživné kaše získáme <strong>z naklíčeného obilného zrna</strong>. Žitná kaše z takto upraveného zrna má osobitou chuť, kterou můžeme ještě pozměnit i v další variantě karobem. <strong>Žito si naklíčíme</strong> nejlépe na talíři tak, že jej zalijeme vodou, kterou dvakrát denně vyměňujeme.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -149,7 +156,7 @@
         <li>trochu vlašských, popř. lískových oříšků</li>
         <li>datlový med</li>
         <li>2 lžíce strouhaného kokosu do kaše a trochu na ozdobu</li>
-        <li>8 g karobu na tmavou variantu kaše</li>
+        <li>8 g <a class="term" href="../slovnicek/#karob">karobu</a> na tmavou variantu kaše</li>
       </ul>
     </aside>
 

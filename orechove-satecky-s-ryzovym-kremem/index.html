@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -127,6 +129,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -151,8 +154,12 @@
         <p>Pro oslabenou slinivku jsou nejvhodnější v podobě bez čokoládové polevy.</p>
       </aside>
       <p>Na první pohled se může zdát tento recept pracný, ale není tomu tak. Příprava <strong>je jednoduchá</strong> a když rádi tvoříte, výsledné dílo potěší nejen tělo, ale i duši. Celozrnné ořechové šátečky <strong>plněné rýžovým krémem</strong> jsou vhodné pro slavnostní příležitost i pro zpestření jídelníčku v podobě zdravého mlsání.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -209,7 +216,7 @@
       </figure>
 
       <h2>Poznámka</h2>
-      <p>Jako variaci můžeme také část rýžového krému obarvit i na jinou barvu. Oddělíme si trochu do samostatné misky a přidáme <strong>lžičku karobu</strong> pro hnědou barvu nebo třeba trochu kurkumy pro barvu žlutou… <em>„Tučnost“</em> rýžového krému je způsobena přidaným panenským olejem a oslazení javorovým sirupem. Množství panenského oleje lze o něco zvýšit, chceme-li mít krém mastnější a oslazení zaměnit. Lze použít <strong>i med nebo obilný sirup</strong>.</p>
+      <p>Jako variaci můžeme také část rýžového krému obarvit i na jinou barvu. Oddělíme si trochu do samostatné misky a přidáme <strong>lžičku <a class="term" href="../slovnicek/#karob">karobu</a></strong> pro hnědou barvu nebo třeba trochu kurkumy pro barvu žlutou… <em>„Tučnost“</em> rýžového krému je způsobena přidaným panenským olejem a oslazení javorovým sirupem. Množství panenského oleje lze o něco zvýšit, chceme-li mít krém mastnější a oslazení zaměnit. Lze použít <strong>i med nebo obilný sirup</strong>.</p>
       <p>Teplým krémem se zdobí velice snadno, ale jakmile vychladne, jde to již hůře. Sice vůbec nevadí, že krém je již studený a tuhne před očima, zdobit jím lze. Je pak potřeba ale ještě další pomocnou ruku na případné oddělování krému od tvořítka :-). Pomoci si lze třeba nožem či ještě lépe nůžkami.</p>
       <p>Po opakovaném zkoušení těchto šátečků jsem množství krému upravila o ⅕ tak, aby vám to tak akorát vyšlo k naplnění a nemuseli jste vyškrabávat zbytku krému ze zdobícího sáčku či z hrnce :-)</p>
       <p><strong>Sladovit</strong> sušený je vlastně výtažek ze sladu (naklíčeného ječmene). V podobě mírně nažloutlého sladkého prášku nachází využití ke slazení nápojů i pečiva nejen v makrobiotické a vegetariánské kuchyni, ale i při zdravém vaření. Přirozená sladkost může dobře nahradit původní práškový cukr.</p>

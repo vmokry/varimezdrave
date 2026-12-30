@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -113,6 +115,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -138,8 +141,12 @@
         <p>Pro bezlepkovou dietu vyloučit tekuté polévkové koření, obsahuje fermentovanou pšenici.</p>
       </aside>
       <p>Když uvidím na trhu <strong>čerstvý kopr</strong>, vždy mne to inspiruje k uvaření oblíbeného pokrmu mého mládí, kterým byla <strong>koprová omáčka</strong> s novými brambory a vajíčkem. Pozměněným postupem lze připravit toto jednoduché jídlo i bez jíšky a kravského mléka. Základem všeho jsou nové brambory.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -152,7 +159,7 @@
         <li>80 g sušeného sojového nápoje s příchutí smetany</li>
         <li>60 g hladké rýžové mouky</li>
         <li>tekuté polévkové koření bez glutamanu</li>
-        <li>1 lžička umeocta</li>
+        <li>1 lžička <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
         <li>1 lžička panenského řepkového oleje</li>
         <li>1 svazek čerstvého kopru</li>
         <li>mořská sůl</li>
@@ -186,7 +193,7 @@
       <p>Voda z nových brambor obsahuje <strong>cenné minerály</strong> a proto je ještě vhodná na polévky a omáčky.</p>
       <p>Tato <em>„koprovka“</em> s bramborem je velice rychlý a kvalitní oběd. Bez vajíček jej snese i moje oslabená slinivka a tak tento pokrm zařazuji v letním období často, protože lze jednoduše nasytit všechny.</p>
       <p>Doporučuji jídlo připravovat <strong>pouze v potřebném množství</strong>. Ohřívaná jídla ztrácí svoji hodnotu a zde navíc může při případném přejití varem omáčka zřídnout nebo se i srazit.</p>
-      <p>Pro bezlepkovou diet lze nahradit v receptu uvedené tekuté polévkové koření sojovou omáčkou Tamari, ta je bezlepková.</p>
+      <p>Pro bezlepkovou diet lze nahradit v receptu uvedené tekuté polévkové koření sojovou omáčkou <a class="term" href="../slovnicek/#tamari">Tamari</a>, ta je bezlepková.</p>
       <p><em>Alemari</em></p>
     </article>
 

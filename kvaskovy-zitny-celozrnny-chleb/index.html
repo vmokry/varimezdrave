@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -224,6 +225,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -249,8 +251,12 @@
         <p><strong>Osobní zkušenost:</strong> Při oslabené slinivce je tento druh pečiva velice vhodný.</p>
       </aside>
       <p>Chléb, základní potravina velké části lidstva, se s vývojem technologie průmyslového pečení, poněkud vzdálil od toho <strong>chleba, který pekli naši předkové</strong>. Tradiční <em>„kváskový“</em> chléb je již k dostání v prodejnách se zdravou výživou, ale upéci ho lze i doma.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -352,9 +358,23 @@
       <p>Chléb lze péci <strong>v různých obměnách</strong>, jako celožitný nebo s částí mouky pšeničné, nebo <strong>i více pšeničný</strong>, jak kdo má na co chuť. Také můžete přidat různá semínka a dochutit i dalším kořením. Vše záleží jenom na vaší fantazii.</p>
       <p>Můj postup není dogma a určitě můžete vymyslet svůj nebo máte již také svůj vyzkoušený. Netvrdím, že jsem <em>„objevila Ameriku“</em> :-), ale zkouším zde jenom ukázat, že lze péci chléb i v úplně obyčejných kuchyňských podmínkách, které nemusí být právě optimální.</p>
       <p>Časové rozestupy mezi jednotlivými kroky je možné určitě posunout třeba všechny o určitý čas a přizpůsobit vlastní potřebě a postupně, dle praxe, již nemusíte ani čas sledovat, jenom nahlídnete na těsto a budete hned <em>„v obraze“</em> :-)</p>
-      <p><strong><em>Doplněno 30. 9. 2012 po převodu receptů z původního webu na tento nový</em>:</strong> Žitný celozrnný kváskový chléb <strong>byl jedním z prvních</strong>, který jsem pekla. V dalších variantách dále vychytávám drobné nedostatky. I zde více mouky asi neuškodí, chléb také nakyne a bude se pak péci kratší dobu, ale toto vše člověk zjistí až dalším ověřováním. Postupně se dostávám k pečení větších bochníků, což je v rodině s více strávníky určitě vhodnější. Některé varianty jsou zde již na webu a <strong>některé ještě vydám</strong> :-).</p>
+      <p><strong><em>Doplněno 30. 9. 2012 po převodu receptů z původního webu na tento nový</em>:</strong> Žitný celozrnný kváskový chléb <strong>byl jedním z prvních</strong>, který jsem pekla. V dalších variantách dále vychytávám drobné nedostatky. I zde více mouky asi neuškodí, chléb také nakyne a bude se pak péci kratší dobu, ale toto vše člověk zjistí až dalším ověřováním. Postupně se dostávám k pečení větších bochníků, což je v rodině s více strávníky určitě vhodnější. Některé varianty jsou zde již na webu a některé ještě vydám :-).</p>
       <p><em>Alemari</em></p>
     </article>
+
+
+    <section class="tips">
+      <h2>Rady z komentářů</h2>
+      <h3>Pečete chléb poprvé?</h3>
+      <p>Tento recept je jeden z mých prvních, doporučuji ty další kváskové chleby, třeba se srdíčky a pod., ty jsou již více ověřeny…</p>
+      <h3>Jak dlouho má těsto kynout ve formě?</h3>
+      <p>Asi by to mělo nakynout na okraj, tak jak to mám na obrázku, ale lze říci, že hodinu by to mohlo být určitě, možná i hodinu a půl.</p>
+      <h3>Kůrka praská?</h3>
+      <p>Proto je dobré těsto po vpravení do formy navlhčit, třeba rukou namočenou ve vodě a tak i upravit do hladka a nechat teprve kynout a také před vložením do trouby ještě zvlhčit, to již jen peroutkou.</p>
+      <h3>Chléb je uvnitř vlhký?</h3>
+      <p>Když je uvnitř ještě vlhký i po vychladnutí, dám přístě více mouky nebo ho peču o trochu déle.</p>
+      <p class="source">Alemari v odpovědích čtenářům. Chléb, buchty i vánočku najdete na stránce <a href="../kvasek/">Začínáme s kváskem</a>.</p>
+    </section>
 
 
     <section class="related">

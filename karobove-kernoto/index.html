@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -95,6 +97,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -115,17 +118,21 @@
         <img src="../images/photos/karobove-kernoto.jpg" alt="Karobové kernoto" width="500" height="500">
       </figure>
       <p>Špaldové kernoto lze připravit jako výživnou snídani <strong>na sladko</strong> na způsob müsli. V ranních hodinách totiž naše tělo tráví <strong>sacharidy z obilovin</strong> nejlépe. Odvážené množství špaldového kernota propereme ve studené vodě, scedíme, zalijeme čistou vodou a dáme vařit. Lehce přisolíme.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
     <aside class="ingredients">
       <h2>Ingredience</h2>
       <ul>
-        <li>140 g špaldového kernota + 500 ml vody</li>
+        <li>140 g špaldového <a class="term" href="../slovnicek/#kernoto">kernota</a> + 500 ml vody</li>
         <li>30 g sušeného sojového nápoje <em>„Zajíc“</em> s příchutí smetany</li>
-        <li>10 g karobu</li>
+        <li>10 g <a class="term" href="../slovnicek/#karob">karobu</a></li>
         <li>30 g rozinek sultánek</li>
         <li>30 g medu (dle chuti)</li>
         <li>1 lžička (cca 5 g) panenského oleje z vlašských ořechů</li>

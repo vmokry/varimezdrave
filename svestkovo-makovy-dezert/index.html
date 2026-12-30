@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -111,6 +113,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -134,8 +137,12 @@
         <p>Pro bezlepkovou dietu zvažte použití kokosového krému, viz poznámka dole.</p>
       </aside>
       <p>Jak pro dietetické účely, tak pro <strong>dodání vápníku</strong> a ovocných cukrů, prostě pro <strong>zdravé mlsání</strong>, mohu připravený dezert z máku a švestek jenom doporučit. S vylepšením a posunem do sváteční podoby pomůže jahelný podklad a kokosový krém.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -150,7 +157,7 @@
         <li>60 g datlového medu nebo 20 g datlí a 40 ml vody a nechat bobtnat dohromady</li>
         <li>30 g rýžového sirupu (nemusí být)</li>
         <li>3 kapky citrónového aromatického oleje <em>„Just“</em></li>
-        <li>5–6 g agar-agaru</li>
+        <li>5–6 g <a class="term" href="../slovnicek/#agar">agar-agaru</a></li>
         <li>popř. <a href="../jahelne-flameri/">jahelné flameri ze 150 g jáhel</a> na spodní část</li>
       </ul>
     </aside>

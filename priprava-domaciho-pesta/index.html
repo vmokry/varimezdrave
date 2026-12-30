@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
 </head>
 
 <body>
@@ -42,6 +43,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -70,8 +72,8 @@
           <li>100 g tvrdého sýru – eidam 30%</li>
           <li>90 g panenského slunečnicového oleje</li>
           <li>30 g česneku</li>
-          <li>1 lžička sojové omáčky <em>„Tamari“</em></li>
-          <li>2 lžičky umeocta</li>
+          <li>1 lžička sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
+          <li>2 lžičky <a class="term" href="../slovnicek/#umeocet">umeocta</a></li>
           <li>špetka oregána</li>
           <li>špetka saturejky</li>
           <li>mořská sůl</li>

@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -113,6 +115,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -132,8 +135,12 @@
         <img src="../images/photos/dusene-brambory-s-robi-masem.jpg" alt="Dušené brambory s Robi masem" width="500" height="500">
       </figure>
       <p>Receptů z brambor existuje nepřeberné množství a jejich obměn též. Tentokrát jsem k dušeným bramborám <strong>přidala křehké stonky z mladého celeru</strong>, bílkovinu obstaralo pokrájené Robi maso, a na další podtržení barevnosti pokrmu posloužila sladká kukuřice a jedna červená kapie.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -141,7 +148,7 @@
       <h2>Ingredience</h2>
       <ul>
         <li>800 g očištěných syrových brambor</li>
-        <li>270 g Robi oválků (4 plátky)</li>
+        <li>270 g <a class="term" href="../slovnicek/#robi">Robi</a> oválků (4 plátky)</li>
         <li>300 g bílé cibule</li>
         <li>3–4 stroužky česneku (1 ponecháme čerstvý na závěr)</li>
         <li>170 g celerových stoků (též řapíkatý celer)</li>
@@ -155,7 +162,7 @@
         <li>1 lžička sušeného libečku,</li>
         <li>5–7 g mořské soli</li>
         <li>3 lžičky polévkového koření bez glutamanu</li>
-        <li>1–2 lžičky sojové omáčky <em>„Tamari“</em></li>
+        <li>1–2 lžičky sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>25 g bramborového škrobu + 200 ml vody na záklechku</li>
         <li>sekaný kopr</li>
       </ul>

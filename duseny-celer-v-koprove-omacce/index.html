@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -99,6 +101,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -123,8 +126,12 @@
         <p><strong>Osobní zkušenost:</strong> Pro oslabenou slinivku je jídlo vhodné, i když s oblohou to nepřehánějte, <em>viz poznámka.</em></p>
       </aside>
       <p>Pro milovníky celeru jsem připravila něco dobrého nejen pro obohacení dietního jídelníčku, ale i <strong>jako příklad zdravého oběda</strong>. Dokud máme ještě na trhu a v obchodě k dispozici celer z loňské sklizně, můžeme se pustit do vaření. Výsledný obědový <strong>talíř bude bezlepkový.</strong></p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -136,11 +143,11 @@
         <li>¼ lžičky mletého kmínu</li>
         <li>1 bobkový list</li>
         <li>3 kuličky nového koření</li>
-        <li>1 rovná lžička koření <em>„Horalka“</em></li>
+        <li>1 rovná lžička koření <em>„<a class="term" href="../slovnicek/#horalka">Horalka</a>“</em></li>
         <li>mořská sůl</li>
-        <li>trochu sojové omáčky <em>„Tamari“</em> (je bezlepková)</li>
+        <li>trochu sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em> (je bezlepková)</li>
         <li>krájený kopr dle chuti (čerstvý, mražený, sušený)</li>
-        <li>½ lžičky umeoctu</li>
+        <li>½ lžičky <a class="term" href="../slovnicek/#umeocet">umeoctu</a></li>
         <li>1 lžíce panenského kmínového nebo meruňkového, popř. slunečnicového oleje</li>
       </ul>
 

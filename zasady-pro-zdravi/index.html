@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
 </head>
 
 <body>
@@ -42,6 +43,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -116,7 +118,7 @@
       <p>O zvýšení konzumace ovoce a zeleniny asi není potřeba hovořit, ale je nutné se umět hlídat a při jídle se též nepřejídat. I zdravá strava může v neúměrném množství ublížit. Velice omezit konzumaci sladkých kompotů, marmelád a též sterilované zeleniny v nezdravém octu a cukru.</p>
       <ul>
         <li>Zavařovat kompoty bez cukru, popř. se solí dle makrobiotiky.</li>
-        <li>Marmelády a povidla lze také připravit bez cukru. Na zahuštění používat agar-agar nebo čistý jablečný pektin.</li>
+        <li>Marmelády a povidla lze také připravit bez cukru. Na zahuštění používat <a class="term" href="../slovnicek/#agar">agar-agar</a> nebo čistý jablečný pektin.</li>
       </ul>
       <p>Vyloučit z jídelníčku kupované konzervy, ať již masové nebo zeleninové či ovocné. Je potřeba se co nejvíce vyhýbat chemickým látkám jako jsou konzervanty, stabilizátory, chemická barviva, různá ochucovadla, zvýrazňovače chuti a pod.</p>
       <p>Vyzkoušela jsem a i v literatuře si ověřila, že je důležité a nejenom pro oslabenou slinivku, <strong>nejíst dohromady ovoce a zeleninu</strong> v jednom jídle. Stále se ještě hrozím pomyšlení, že jsem připravovala svým dětem mrkev s jablíčkem společně s cukrem a citrónovou nebo pomerančovou šťávou. I různé zeleninové saláty s přídavkem ovoce raději vynechat.</p>
@@ -133,7 +135,7 @@
       </ul>
       <p>Z používaných pochutin vyloučit tučné klasické majonézy a tatarské omáčky. <strong>Hořčici</strong> též omezit a nahradit ji BIO hořčicí bez cukru. Nepoužívat klasický <strong>ocet</strong>, leda na odstraňování vodního kamene z varné konvice.</p>
       <ul>
-        <li>K okyselení salátů raději používat čerstvou <strong>citrónovou šťávu, vinný ocet a nebo umeocet</strong>. Umeocet nejen že je výbornou náhražkou octa, ale je velice vhodný i pro zlepšení trávení. Není to žádný ocet, neobsahuje kyseliny, je to slanokyselá fermentovaná šťáva ze švestiček umeboši, která má i léčebné účinky na trávení.</li>
+        <li>K okyselení salátů raději používat čerstvou <strong>citrónovou šťávu, vinný ocet a nebo <a class="term" href="../slovnicek/#umeocet">umeocet</a></strong>. Umeocet nejen že je výbornou náhražkou octa, ale je velice vhodný i pro zlepšení trávení. Není to žádný ocet, neobsahuje kyseliny, je to slanokyselá fermentovaná šťáva ze švestiček umeboši, která má i léčebné účinky na trávení.</li>
       </ul>
       <p>Není na škodu zařazovat do týdenního stravovacího rytmu také <strong>postní dny</strong>. Zdravým lidem i těm co mají zažívací problémy mohou být dobře zvolené půsty velmi prospěšné.</p>
       <ul>

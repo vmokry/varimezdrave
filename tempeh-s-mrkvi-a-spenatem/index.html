@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -115,6 +117,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -136,8 +139,12 @@
         <img src="../images/photos/tempeh-s-mrkvi-a-spenatem.jpg" alt="Tempeh s mrkví a špenátem" width="500" height="500">
       </figure>
       <p>Máte-li doma zakoupený <strong>čerstvý špenát</strong>, nemusíte jej připravovat jenom klasicky jako dušený. Nechejte si trochu bokem a vyzkoušejte s ním jinou kombinaci. Výborně se vám bude hodit do pokrmu z tempehu a mrkve. <strong>Kurkuma a rozmarýn</strong> vše dochutí tak, že se nebudete chtít od jídla odtrhnout :-)</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -153,7 +160,7 @@
         <li>1 lžička kurkumy</li>
         <li>2 rovné lžičky sušeného rozmarýnu</li>
         <li>1 lžička sušeného granulovaného česneku nebo 1 stroužek čerstvého (ten rozetřít)</li>
-        <li>1,5–2 lžičky sojové omáčky <em>„Tamari“</em></li>
+        <li>1,5–2 lžičky sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
         <li>25 g hladké rýžové mouky + 150 ml vody na záklechtku</li>
         <li>mořská sůl</li>
         <li>1 lžíčka panenského kmínového oleje</li>
@@ -162,7 +169,7 @@
       <h3>Příloha:</h3>
       <ul>
         <li>rýže basmati</li>
-        <li>čerstvý hlávkový salát s koprem a umeoctem a pár kapkami panenského kmínového oleje</li>
+        <li>čerstvý hlávkový salát s koprem a <a class="term" href="../slovnicek/#umeocet">umeoctem</a> a pár kapkami panenského kmínového oleje</li>
       </ul>
     </aside>
 

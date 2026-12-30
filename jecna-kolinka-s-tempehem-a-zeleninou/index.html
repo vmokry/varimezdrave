@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../images/symbol.svg">
   <script src="../search.js" defer></script>
+  <script src="../glossary.js" defer></script>
+  <script src="../recipe.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -111,6 +113,7 @@
     <label><input type="checkbox" value="bez-lepku"> <img src="../images/icons/gluten-free.svg" alt=""> Bez lepku</label>
     <label><input type="checkbox" value="bez-laktozy"> <img src="../images/icons/lactose-free.svg" alt=""> Bez laktózy</label>
     <label><input type="checkbox" value="pro-oslabenou-slinivku"> <img src="../images/icons/pancreas.svg" alt=""> <span>Pro&nbsp;oslabenou slinivku</span></label>
+    <label class="quick" title="Vaření do 30 minut"><input type="checkbox" value="vareni-do-30-minut" aria-label="Vaření do 30 minut"> <img src="../images/icons/time.svg" alt=""> &lt;&nbsp;30 min</label>
   </form>
 
   <section id="results" aria-live="polite" hidden></section>
@@ -134,8 +137,12 @@
         <p>Pro oslabenou slinivku s malou úpravou, viz poznámka dole.</p>
       </aside>
       <p>Máte-li doma ve spíži <strong>celozrnné ječné těstoviny</strong>, v ledničce trochu <strong>zeleniny a nějaký ochucený tempeh</strong>, máte o výbornou večeři postaráno. Bude určitě chutnat nejen vegetariánům, ale všem, co rádi zkouší zdravější pokrmy.</p>
-      <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
-      <script src="../keep-screen-on.js"></script>
+      <div class="recipe-actions">
+        <button type="button" class="keep-screen-on" aria-pressed="false" hidden><img src="../images/icons/sun.svg" alt=""> Nezhasínat displej</button>
+        <script src="../keep-screen-on.js"></script>
+        <button type="button" class="print"><img src="../images/icons/printer.svg" alt=""> Vytisknout</button>
+        <button type="button" class="share"><img src="../images/icons/paper-plane-tilt.svg" alt=""> <span>Poslat</span></button>
+      </div>
     </header>
 
 
@@ -151,8 +158,8 @@
         <li>30 g panenského olivového oleje pod cibuli a trochu do vody k těstovinám</li>
         <li>2 lžičky koření „maso na šalvěji“</li>
         <li>1 lžička sušeného libečku</li>
-        <li>1–2 polévkové lžice sojové omáčky <em>„Tamari“</em></li>
-        <li>2 lžičky umeoctu na zvýraznění chutí</li>
+        <li>1–2 polévkové lžice sojové omáčky <em>„<a class="term" href="../slovnicek/#tamari">Tamari</a>“</em></li>
+        <li>2 lžičky <a class="term" href="../slovnicek/#umeocet">umeoctu</a> na zvýraznění chutí</li>
         <li>mořská sůl</li>
         <li>1 lžíce panenského slunečnicového oleje</li>
         <li>sušená bazalka</li>
