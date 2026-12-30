@@ -909,24 +909,37 @@ aside .listing > li > .no-photo {
   inset: -0.35rem -0.35rem -0.35rem -1rem;
 }
 
-/* Ingredients that can be ticked off. The circle takes the place of the bullet, so that the text does not move. */
-.ingredients li:has(> label) {
-  margin-left: calc(-1 * var(--space-large));
-  list-style: none;
+/* Ingredients that can be ticked off. The text and an open explanation must not move, not even by a pixel. So the label stays
+   part of the line, the bullet is only made invisible, and the circle lies over it without taking any space. */
+.ingredients li {
+  position: relative;
+  z-index: 0;
+}
+
+.ingredients li:has(> label)::marker {
+  color: transparent;
 }
 
 .ingredients label {
-  display: grid;
-  grid-template-columns: 1.2rem 1fr;
-  gap: calc(var(--space-large) - 1.2rem);
   cursor: pointer;
+}
+
+/* The whole row can be tapped. This area lies under the text, so links in it still work. */
+.ingredients label::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 calc(-1 * var(--space-large));
 }
 
 .ingredients input {
   appearance: none;
+  position: absolute;
+  top: 0.25rem;
+  left: calc(-1 * var(--space-large));
   width: 1.2rem;
   height: 1.2rem;
-  margin: 0.25rem 0 0;
+  margin: 0;
   cursor: pointer;
 }
 
@@ -1019,7 +1032,7 @@ a.term[aria-expanded="true"]::after {
 }
 
 .ingredients .term-note {
-  margin: 0.25rem 0 var(--space-small) 2rem;
+  margin: 0.25rem 0 var(--space-small);
 }
 
 .term-note p {
@@ -1165,7 +1178,7 @@ body > footer p + p {
   .recipe > .ingredients { position: static; clear: both; max-height: none; margin: 0.3cm 0; padding: 0.3cm 0.4cm; columns: 2; overflow: visible; }
   .recipe > .ingredients :is(h2, h3) { break-after: avoid; }
   .recipe > .ingredients li { margin: 0; list-style: disc; break-inside: avoid; }
-  .ingredients label { display: block; padding: 0; }
+  .ingredients li:has(> label)::marker { color: var(--carrot); }
   .ingredients label:has(:checked) > span { color: inherit; text-decoration: none; }
   .ingredients input { display: none; }
 }
