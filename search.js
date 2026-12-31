@@ -490,7 +490,7 @@ function setUpPage() {
   // For links that start a search. The page is too short to scroll all the way to the search bar until the results are in it.
   const refreshAndScroll = async () => {
     await refresh();
-    form.scrollIntoView();
+    form.scrollIntoView({ behavior: 'instant' });  // the page has changed, so there is nothing to glide over
   };
 
   input.addEventListener('focus', () => loadData().catch(() => { data = undefined; }));
@@ -537,6 +537,10 @@ function setUpPage() {
 
 if (typeof document !== 'undefined') {
   setUpPage();
+  // Links within a page glide to their place, see styles.css
+  document.addEventListener('click', event => {
+    if (event.target.closest('a[href^="#"]')) document.documentElement.classList.add('smooth-scroll');
+  });
   // Safari on iPhone and iPad shows :active (a pressed button) only on pages that listen to touches
   document.addEventListener('touchstart', () => {}, { passive: true });
 }
