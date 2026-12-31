@@ -269,6 +269,34 @@ button {
   width: 100%;
 }
 
+/* Smaller ones side by side: ingredients in the glossary. As many in a row as fit, so that the text below starts high. */
+.jump-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  padding: 0;
+  list-style: none;
+}
+
+.jump-row .button {
+  padding-right: 2rem;
+  padding-left: 0.75rem;
+  background-position: right 0.6rem center;
+  background-size: 1.1rem;
+}
+
+/* Tighter on a phone, so that the eight of them take three rows, not four */
+@media (max-width: 43.99rem) {
+  .jump-row ul { gap: var(--space-small) 0.35rem; }
+
+  .jump-row .button {
+    padding-right: 1.5rem;
+    padding-left: var(--space-small);
+    background-position: right 0.35rem center;
+    background-size: 1rem;
+  }
+}
+
 /* Chips to choose from: categories, categories above the results and related searches */
 .categories li,
 #results button {
