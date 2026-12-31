@@ -35,6 +35,24 @@ Continue only after a clear yes, and then change only what they asked for. The q
 
 Changing texts, headings, recipes or photos doesn't need the question.
 
+### What the colors mean
+
+**Brick red takes you somewhere. Green lets you choose or do something right here.** Readers can tell what a click will do before they click, but only if no page breaks the rule.
+
+| What | Look | Why |
+| --- | --- | --- |
+| Link in text or a list | brick red, underlined | The underline shows a link even to people who can't tell red from green. |
+| Link already opened, in lists | plum, underlined | It shows which recipes you have seen. The plum is dark because a faded link would look disabled. |
+| Link as a button (`.button`) | solid brick red | It is still a link, just the main one in its section. |
+| Button that scrolls down the page (`.scroll-down`) | beige, brick red text, arrow | It is lighter because you stay on the same page. |
+| Category chip | beige, green text, no underline | You are choosing from a set. Chips are the only links that are green without an arrow, so that they look the same on the homepage and above search results. |
+| Label or switch, for example "Bez lepku" | green border and a circle | The circle says it can be switched on and off. |
+| Anything selected or switched on | solid green, white text | One look for "on" everywhere. Labels and switches also get a check mark, so color is not the only sign. |
+| Action, for example "Vytisknout" | green border, no circle | It does something once, so there is nothing to switch on. |
+| Explained ingredient (`.term`) | green, small arrow | The explanation opens right in the text and you don't leave the recipe. |
+
+Carrot orange on a border or outline means "the keyboard is here", so don't use it for links or buttons.
+
 ## 2. Respect the author's text
 
 - Alemari can change any of her texts. Without her request, keep her wording. Never invent ingredients, amounts, times or experiences.
