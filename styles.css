@@ -108,6 +108,23 @@ html {
   }
 }
 
+/* The heading that a link leads to is highlighted for a moment. The color waits until the page has glided there. */
+@media (prefers-reduced-motion: no-preference) {
+  h2:target,
+  section:target > h2 {
+    width: fit-content;
+    border-radius: calc(var(--radius) / 2);
+    animation: arrived 1.8s ease-out;
+  }
+}
+
+@keyframes arrived {
+  0%, 45% {
+    background: var(--green-light);
+    box-shadow: -0.4rem 0 var(--green-light), 0.4rem 0 var(--green-light);   /* wider than the text, but not taller */
+  }
+}
+
 body {
   margin: 0;
   background: var(--beige);
@@ -640,6 +657,16 @@ body > header a[aria-current] {
   background-size: 1rem;
 }
 
+/* The check mark grows in its circle, which doesn't change the layout */
+@media (prefers-reduced-motion: no-preference) {
+  .search label::before,
+  .keep-screen-on::before,
+  .tick-off::before,
+  .ingredients input {
+    transition: background-size 0.15s ease-out;
+  }
+}
+
 /* The circle sits in the middle of the left border, half of it outside, to leave more room for the search */
 .search label::before,
 .keep-screen-on::before,
@@ -953,6 +980,15 @@ aside .listing > li > .no-photo {
 }
 
 /* Hidden where the browser can't do it, see keep-screen-on.js. Its circle is half outside, in the page margin. */
+/* A check mark for a moment instead of the paper plane, after the link is copied */
+@media (prefers-reduced-motion: no-preference) {
+  .share.copied img { animation: grow 0.15s ease-out; }
+}
+
+@keyframes grow {
+  from { transform: scale(0); }
+}
+
 .recipe-actions .keep-screen-on {
   position: relative;
   padding-left: 1rem;
@@ -1053,9 +1089,7 @@ aside .listing > li > .no-photo {
   text-decoration-thickness: 1px;
 }
 
-/* The check mark grows in its circle and the text fades. Neither changes the layout. */
 @media (prefers-reduced-motion: no-preference) {
-  .ingredients input { transition: background-size 0.15s ease-out; }
   .ingredients label > span { transition: color 0.2s; }
 }
 

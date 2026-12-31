@@ -47,7 +47,16 @@ document.querySelector(".print").addEventListener("click", () => window.print())
 {
   const button = document.querySelector(".share");
   const text = button.querySelector("span");
+  const icon = button.querySelector("img");
+  const plane = icon.src;
   const url = location.origin + location.pathname;
+  let timer;
+
+  const showCopied = copied => {
+    button.classList.toggle("copied", copied);
+    icon.src = copied ? plane.replace("paper-plane-tilt", "check") : plane;
+    text.textContent = copied ? "Odkaz zkopírován" : "Kopírovat odkaz";
+  };
 
   if (!navigator.share) {
     text.textContent = "Kopírovat odkaz";
@@ -60,8 +69,9 @@ document.querySelector(".print").addEventListener("click", () => window.print())
         await navigator.share({ title: document.querySelector("h1").textContent, url });
       } else {
         await navigator.clipboard.writeText(url);
-        text.textContent = "Odkaz zkopírován";
-        setTimeout(() => { text.textContent = "Kopírovat odkaz"; }, 3000);
+        showCopied(true);
+        clearTimeout(timer);
+        timer = setTimeout(showCopied, 3000, false);
       }
     } catch {
       // The reader closed the menu, or the browser refused
