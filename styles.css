@@ -763,10 +763,8 @@ body > header a[aria-current] {
   display: flex;
   align-items: flex-start;
   gap: var(--space-small);
-  /* A fixed height with 1rem left under the buttons for the scrollbar, so that the results stay in place without it */
-  height: 4rem;
   margin: 0 calc(-1 * var(--overhang));
-  padding: 0.25rem var(--overhang) 0;
+  padding: 0.25rem var(--overhang) var(--space);     /* room for the scrollbar at the bottom */
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -783,6 +781,14 @@ body > header a[aria-current] {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /* The arrows replace the scrollbar */
+  .result-filters {
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .result-scroller { margin-bottom: var(--space); }
+
   /* Wide enough for the whole arrow to be outside the content */
   @media (min-width: 69rem) {
     .result-scroller { --overhang: 3rem; }
@@ -791,10 +797,10 @@ body > header a[aria-current] {
   #results .result-arrow {
     position: absolute;
     top: 0;
+    bottom: 0;
     right: calc(-1 * var(--overhang));
     display: block;
     width: 3rem;
-    height: 3.25rem;     /* the scrollbar stays free */
     padding: 0;
     border-radius: 0;
     background: linear-gradient(to right, transparent, var(--beige) 60%);
