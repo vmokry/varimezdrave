@@ -249,6 +249,11 @@ figure img + img {
   margin-top: var(--space);
 }
 
+figcaption {
+  margin-top: var(--space-small);
+  color: var(--text-muted);
+}
+
 /* Button: big enough for a finger. A button that is a link is brick red. */
 .button,
 button {
