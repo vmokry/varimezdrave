@@ -866,16 +866,6 @@ main > aside section + section {
   opacity: 0.55;
 }
 
-/* The photo lifts a little under the mouse. Only the photo, because text could get blurred or move by a pixel. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .listing > li > img { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
-
-  .listing > li:hover > img {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 12px rgb(43 74 30 / 30%);
-  }
-}
-
 /* A block, so that a title on two lines has one focus ring */
 .listing a {
   display: inline-block;
