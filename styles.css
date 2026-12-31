@@ -643,10 +643,18 @@ body > header a[aria-current] {
   background: white url("images/icons/check.svg") center / 0 no-repeat;
 }
 
+/* The circle has the color of the button's border, also under the mouse. The darker check mark for that is loaded in advance too. */
+.search label::before,
+.keep-screen-on::before,
+.tick-off::before {
+  border-color: inherit;
+  background-image: url("images/icons/check.svg"), url("images/icons/check-hover.svg");
+}
+
 .search label:has(:checked)::before,
 .keep-screen-on[aria-pressed="true"]::before,
 .tick-off[aria-pressed="true"]::before {
-  background-size: 1rem;
+  background-size: 1rem, 0;
 }
 
 /* The check mark grows in its circle, which doesn't change the layout */
@@ -1181,6 +1189,12 @@ a.term[aria-expanded="true"]::after {
   .tick-off[aria-pressed="true"]:hover {
     background-color: var(--green-dark);
     border-color: var(--green-dark);
+  }
+
+  .search label:hover::before,
+  .keep-screen-on:hover::before,
+  .tick-off:hover::before {
+    background-image: url("images/icons/check-hover.svg"), url("images/icons/check.svg");
   }
 
   .button:hover {
