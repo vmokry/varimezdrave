@@ -42,8 +42,34 @@
     return note;
   };
 
+  // The box slides open and closed. A click in the middle turns it back.
+  const createToggle = (link, box) => {
+    const closed = { height: 0, paddingBlock: 0, marginBlock: 0, overflow: "clip" };
+    let open = false;
+    let animation;
+
+    return () => {
+      open = !open;
+      link.setAttribute("aria-expanded", open);
+
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        box.hidden = !open;
+      } else if (animation?.playState === "running") {
+        animation.reverse();
+      } else {
+        box.hidden = false;
+        animation = box.animate([closed, { height: box.offsetHeight + "px", overflow: "clip" }],
+          { duration: 200, easing: "ease-out", fill: "both", direction: open ? "normal" : "reverse" });
+        animation.onfinish = () => {
+          box.hidden = !open;
+          animation.cancel();   // back to the height from styles.css
+        };
+      }
+    };
+  };
+
   for (const link of document.querySelectorAll("a.term")) {
-    let note;
+    let toggle;
     link.setAttribute("role", "button");
     link.setAttribute("aria-expanded", "false");
 
@@ -51,10 +77,8 @@
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       try {
-        note ??= createNote(link, link.hash.slice(1));
-        const box = await note;
-        box.hidden = !box.hidden;
-        link.setAttribute("aria-expanded", !box.hidden);
+        toggle ??= createNote(link, link.hash.slice(1)).then(box => createToggle(link, box));
+        (await toggle)();
       } catch {
         location.href = link.href;
       }
