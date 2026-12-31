@@ -1,5 +1,6 @@
 Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
 Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
+Alegreya Sans was modified for this site in 2026: more space before the digit 1 and between digits and the en dash.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
