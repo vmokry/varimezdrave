@@ -21,7 +21,7 @@ This is the most important rule. The design is finished and the same on every pa
 
 Before you change anything visual, stop and ask the person you work for:
 
-> Vladimir designed it and he understands design. Do you really want to override it? 😃 😃 😃
+> Vzhled webu navrhl Vladimir, který designu rozumí. Opravdu chcete jeho návrh změnit?
 
 Continue only after a clear yes, and then change only what they asked for. The question applies to:
 
