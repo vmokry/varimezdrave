@@ -100,15 +100,7 @@ html {
   scroll-padding-top: var(--space-large);
 }
 
-/* Links within a page glide to their place instead of jumping there. search.js adds the class after a click on one,
-   because Chrome would otherwise also glide down when a page opens straight at clanky/#navody. */
-@media (prefers-reduced-motion: no-preference) {
-  html.smooth-scroll {
-    scroll-behavior: smooth;
-  }
-}
-
-/* The heading that a link leads to is highlighted for a moment. The color waits until the page has glided there. */
+/* The heading that a link leads to is highlighted for a moment. It starts when the page has glided there, see search.js. */
 @media (prefers-reduced-motion: no-preference) {
   h2:target,
   section:target > h2 {

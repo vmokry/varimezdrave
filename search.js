@@ -535,12 +535,46 @@ function setUpPage() {
   });
 }
 
+// Links within a page glide to their place. It always takes the same short time, because scroll-behavior: smooth
+// in CSS is too slow on long pages and its speed can't be changed.
+const GLIDE_TIME = 400;  // ms
+
+function glideToTarget(event) {
+  const link = event.target.closest('a[href^="#"]');
+  const target = link && document.getElementById(link.hash.slice(1));
+  if (!target || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  event.preventDefault();
+  if (location.hash !== link.hash) history.pushState(null, '', link.href);   // now, so that Back returns to this place
+
+  const from = scrollY;
+  const start = performance.now();
+  const space = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const stopped = new AbortController();  // the reader starts scrolling or clicks elsewhere
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    addEventListener(type, () => stopped.abort(), { signal: stopped.signal, passive: true });
+  }
+
+  const step = now => {
+    if (stopped.signal.aborted) return;
+    const time = Math.min(Math.max(now - start, 0) / GLIDE_TIME, 1);
+    if (time === 1) {
+      stopped.abort();
+      location.replace(link.href);   // the browser finishes the job: exact place, :target and focus
+      return;
+    }
+    const eased = time < 0.5 ? 4 * time ** 3 : 1 - (2 - 2 * time) ** 3 / 2;
+    // Measured again every time, because photos can load on the way
+    const to = Math.min(target.getBoundingClientRect().top + scrollY - space, document.documentElement.scrollHeight - innerHeight);
+    scrollTo(0, from + (to - from) * eased);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 if (typeof document !== 'undefined') {
   setUpPage();
-  // Links within a page glide to their place, see styles.css
-  document.addEventListener('click', event => {
-    if (event.target.closest('a[href^="#"]')) document.documentElement.classList.add('smooth-scroll');
-  });
+  document.addEventListener('click', glideToTarget);
   // Safari on iPhone and iPad shows :active (a pressed button) only on pages that listen to touches
   document.addEventListener('touchstart', () => {}, { passive: true });
 }
