@@ -765,10 +765,69 @@ body > header a[aria-current] {
   gap: var(--space-small);
   /* A fixed height with 1rem left under the buttons for the scrollbar, so that the results stay in place without it */
   height: 4rem;
-  margin: calc(-1 * var(--space)) calc(-1 * var(--page-margin)) var(--space-small);
-  padding: 0.25rem var(--page-margin) 0;
+  margin: 0 calc(-1 * var(--overhang));
+  padding: 0.25rem var(--overhang) 0;
   overflow-x: auto;
   scrollbar-width: thin;
+}
+
+.result-scroller {
+  --overhang: 1.25rem;     /* how far the row reaches into the margins of the page */
+  position: relative;
+  margin: calc(-1 * var(--space)) 0 var(--space-small);
+}
+
+/* Arrows that scroll the row, with the buttons fading out under them. Only with a mouse, a finger just moves the row. */
+.result-arrow {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Wide enough for the whole arrow to be outside the content */
+  @media (min-width: 69rem) {
+    .result-scroller { --overhang: 3rem; }
+  }
+
+  #results .result-arrow {
+    position: absolute;
+    top: 0;
+    right: calc(-1 * var(--overhang));
+    display: block;
+    width: 3rem;
+    height: 3.25rem;     /* the scrollbar stays free */
+    padding: 0;
+    border-radius: 0;
+    background: linear-gradient(to right, transparent, var(--beige) 60%);
+    color: var(--green);
+  }
+
+  /* The same arrow turned to the left */
+  #results .result-filters + .result-arrow {
+    right: auto;
+    left: calc(-1 * var(--overhang));
+    transform: scaleX(-1);
+  }
+
+  #results .result-arrow:hover {
+    background-color: transparent;
+    color: var(--green-dark);
+  }
+
+  .result-arrow::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 0.625rem);
+    right: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: currentColor;
+    mask: url("images/icons/caret-down.svg") center / contain no-repeat;
+    transform: rotate(-90deg);
+  }
+
+  .result-arrow:active::before {
+    translate: 2px 0;
+  }
 }
 
 /* The line on the left separates them from the joined group, and categories of articles from those of recipes */

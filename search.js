@@ -374,6 +374,33 @@ function setUpPage() {
     return bar;
   }
 
+  // The row with an arrow at each end that has more to scroll to. The arrows are only for a mouse:
+  // a keyboard moves through the buttons themselves, and styles.css hides the arrows on touch screens.
+  function withArrows(bar) {
+    const wrapper = createElement('div', '', 'result-scroller');
+    const arrow = direction => {
+      const button = createElement('button', '', 'result-arrow');
+      button.type = 'button';
+      button.tabIndex = -1;
+      button.setAttribute('aria-hidden', 'true');
+      button.addEventListener('click', () => bar.scrollBy({
+        left: direction * bar.clientWidth * 0.7,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      }));
+      return button;
+    };
+    const back = arrow(-1);
+    const forward = arrow(1);
+    const update = () => {
+      back.hidden = bar.scrollLeft < 2;
+      forward.hidden = bar.scrollLeft + bar.clientWidth > bar.scrollWidth - 2;
+    };
+    bar.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(bar);    // also runs once the row is on the page
+    wrapper.append(bar, back, forward);
+    return wrapper;
+  }
+
   // Links to related dishes with counts, or nothing
   function relatedBar(query, labels, fromCategory, loaded) {
     const suggestions = relatedSearches(query)
@@ -456,7 +483,7 @@ function setUpPage() {
     const previousBar = results.querySelector('.result-filters');
     const previousScroll = previousBar?.scrollLeft;
     const bar = everywhere.length || section ? filterBar(everywhere, query, section, selected, isSearching) : null;
-    results.replaceChildren(...(bar ? [bar] : []), createElement('h2', heading), list);
+    results.replaceChildren(...(bar ? [withArrows(bar)] : []), createElement('h2', heading), list);
 
     // The row keeps its scroll position and the selected category is always visible
     if (bar && previousBar?.dataset.start === bar.dataset.start) bar.scrollLeft = previousScroll;
@@ -464,7 +491,8 @@ function setUpPage() {
     if (active) {
       const bounds = bar.getBoundingClientRect();
       const { left, right } = active.getBoundingClientRect();
-      if (left < bounds.left || right > bounds.right) bar.scrollLeft += left - bounds.left - 20;
+      const edge = parseFloat(getComputedStyle(bar).paddingLeft);   // where the arrows are
+      if (left < bounds.left + edge || right > bounds.right - edge) bar.scrollLeft += left - bounds.left - edge;
     }
 
     const related = query.length > 1 ? relatedBar(query, labels, fromCategory, loaded) : [];
