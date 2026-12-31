@@ -156,7 +156,7 @@ Kliknutím otevřete soubor stránky.
 - [Jemná špenátová polévka](jemna-spenatova-polevka/index.html)
 - [Jemná zeleninová polévka s červenou čočkou](jemna-zeleninova-polevka-s-cervenou-cockou/index.html)
 - [Jemné rizoto z rýže Basmati](jemne-rizoto-z-ryze-basmati/index.html)
-- [Jemný hlávkový salát s mozarellou](jemny-hlavkovy-salat-s-mozarellou/index.html)
+- [Jemný hlávkový salát s mozzarellou](jemny-hlavkovy-salat-s-mozarellou/index.html)
 - [Jemný salát s ricottou](jemny-salat-s-ricottou/index.html)
 - [Jemný zelný salát](jemny-zelny-salat/index.html)
 - [Jetelíčky bez cukru](jetelicky-bez-cukru/index.html)
