@@ -57,7 +57,7 @@ Carrot orange on a border or outline means "the keyboard is here", so don't use 
 
 - Alemari can change any of her texts. Without her request, keep her wording. Never invent ingredients, amounts, times or experiences.
 - Texts for readers are in Czech. Code, file names and comments in code are in English. Page addresses and photo names stay in Czech.
-- The site is always written "Vaříme zdravě". Recipes and articles are signed "Alemari", without a date.
+- The site is always written "Vaříme zdravě". Recipes and articles are signed "Alemari" in italics (`<em>`), never bold and without a date.
 - Health remarks are the author's own experience, not medical advice. Keep the notices on pages about the pancreas.
 - Use the labels "Bez lepku", "Bez laktózy" and "Pro oslabenou slinivku" only when Alemari confirms them. People with health problems rely on them.
 - The site takes no new comments. The old ones are an archive, so leave them as they are.
