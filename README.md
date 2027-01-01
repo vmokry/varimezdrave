@@ -525,7 +525,7 @@ Kliknutím otevřete soubor stránky.
 | `keep-screen-on.js` | tlačítko „Nezhasínat displej“ u receptů |
 | `glossary.js` | vysvětlení surovin, které se otevře přímo v textu |
 | `slovnicek/index.html` | slovníček surovin, jediné místo, kde se vysvětlení upravují |
-| `random-recipes.js` | tři náhodné recepty v seznamech Oblíbené recepty a Podobné recepty |
+| `random-recipes.js` | náhodné recepty v seznamech Oblíbené recepty a Podobné recepty |
 | `search-data.json` | seznam všech receptů a článků pro hledání |
 | `images/`, `fonts/` | fotky, logo, ikony a písmo |
 

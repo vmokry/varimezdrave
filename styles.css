@@ -994,8 +994,9 @@ main > aside section + section {
   padding-top: 0;
 }
 
-/* Oblíbené and Podobné recepty: only 3 are visible, random-recipes.js picks them */
-.random-three > li:nth-child(n+4) {
+/* Oblíbené and Podobné recepty: only the first 3 or 5 are visible, random-recipes.js picks them */
+.random-three > li:nth-child(n+4),
+.random-five > li:nth-child(n+6) {
   display: none;
 }
 
