@@ -86,7 +86,7 @@ Copy a similar finished recipe, for example `jecna-buchta-s-ovocem/`, and keep i
 - [ ] **Lists of pages:** the page is in `sitemap.xml` and `README.md`.
 - [ ] **English:** see section 5.
 
-An **article** works the same way. Copy an existing article, and add it to its category and count in `clanky/index.html` instead of `category/recepty/`. Articles have no ingredients, recipe data or similar recipes.
+An **article** works the same way. Copy an existing article, and add it to its category and count in `clanky/index.html` instead of `category/recepty/`. Articles have no ingredients, recipe data or similar recipes. Articles in the category "Slinivka" have the label `pro-oslabenou-slinivku` in `search-data.json`, other articles have no labels.
 
 When you **edit** a page, update every place that repeats the changed text: lists, search, `og:` tags and recipe data.
 
