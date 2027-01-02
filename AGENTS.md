@@ -78,7 +78,7 @@ Copy a similar finished recipe, for example `jecna-buchta-s-ovocem/`, and keep i
 - [ ] **Folder:** lowercase, no diacritics, hyphens. The folder name is the page address. Never rename an existing one, because old links would break.
 - [ ] **Page:** title, ingredients, steps, facts (servings, time, oven) and labels are all replaced. Nothing is left from the copied recipe, including its comments and `data-date-written`.
 - [ ] **Head:** `title`, `description`, `canonical`, the `og:` tags and the recipe data for Google (`application/ld+json`) match the new page.
-- [ ] **Photos:** the main photo is in `images/photos/` and a square thumbnail is in `images/thumbnails/`. `width`, `height` and `alt` are right.
+- [ ] **Photos:** the main photo is in `images/photos/`: 1200 × 900 px (or 900 × 1200), close to the food, rather from the side than from above, with the logo in the bottom right corner. A square crop of it, 300 × 300 px and without the logo, is in `images/thumbnails/`. Photos of products stay small (`width="200"`) and have no logo. `width`, `height` and `alt` are right. Full-size photos don't belong in this repository.
 - [ ] **Links:** other recipes mentioned in the text are linked. The first mention of a word from `slovnicek/` links there with `class="term"`. "Podobné recepty" has 5 to 15 recipes that really are similar and have all the labels of this one.
 - [ ] **Category:** the recipe is in its list in `category/recepty/`, in alphabetical order.
 - [ ] **Search:** the recipe is in `search-data.json` (see below).
