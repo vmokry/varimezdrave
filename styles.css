@@ -235,14 +235,11 @@ img {
   height: auto;
 }
 
-figure img {
-  width: 100%;
-  border-radius: var(--radius);
-}
+figure img { border-radius: var(--radius); }
 
-/* Small photos from the original site are not stretched, so they stay sharp */
-figure img:is([width="130"], [width="150"], [width="200"], [width="250"]) {
-  width: auto;
+/* Photos fill the column. The exceptions are photos of products and a few small photos from the original site. */
+figure img:not([width="130"], [width="150"], [width="200"], [width="250"]) {
+  width: 100%;
 }
 
 figure img + img {
